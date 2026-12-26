@@ -1,58 +1,62 @@
-# 用 OpenAI 的方法检验望月新一的推论 3.12
+# Testing Shinichi Mochizuki’s Corollary 3.12 with OpenAI’s method
 
-2026 年 12 月 26 日 · 研究稿
+**English** · [简体中文](REPORT.zh-CN.md) · [English index](README.md) · [Reproduction guide](REPRODUCING.md)
 
-**本研究没有补全 IUT III 推论 3.12，也没有给出原推论的无条件反例。** 我们在第 184 页从 (xi-e) 到 (xi-f) 的论证中，未能找到所需的数值比较。在下文列出的原文解读下，两组算术输入表明第三篇的下界与第四篇证明中的中间上界不能同时成立。若要单独判定第三篇，还需确定原定义允许哪些像。
+26 December 2026 · Research draft · [Supporting notes in Chinese](README.md#supporting-notes-in-chinese)
 
-## 一　问题出在哪里
+**This study neither completes the proof of Corollary 3.12 of IUT III nor gives an unconditional counterexample to the original corollary.** We could not locate the numerical comparison needed to pass from (xi-e) to (xi-f) on page 184. Under the reading of the source texts set out below, two arithmetic examples show that the lower bound in IUT III and an intermediate upper bound in IUT IV cannot both hold. To assess IUT III on its own, we still need to determine which images the original definitions allow.
 
-记 $Q=-|\log(q)|<0$，$B_\Theta=-|\log(\Theta)|$。后者是对所有可能像取并，再取全纯包和标号平均得到的有符号对数体积。目标为 $Q\le B_\Theta$。见 [IUT III 第 173–175 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=173)。
+## 1. Where the difficulty arises
 
-[第 183–184 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=183) 把问题放在同一条实数轴上。给定输入的值是 $Q$，允许的输出落在 $(-\infty,B_\Theta]$。在固定输入的条件下可执行一套运算，并且输出与输入通过所说的同构联系，如何保证**这个指定实数 $Q$** 在这个区间里？
+Write $`Q=-|\log(q)|<0`$ and $`B_\Theta=-|\log(\Theta)|`$. The latter is the signed log-volume obtained by taking the union of all possible images, forming the holomorphic hull, and averaging over the labels. The aim is to show $`Q\le B_\Theta`$. See [IUT III, pp. 173–175](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=173).
 
-[伸缩检验](SCALE.md) 在原有实化范畴上给出了实在的同构。全局除子同乘 $t>0$，局部对象不动，局部与全局的换算同除以 $t$。按固定的算术次数坐标读数，标记成为 $tQ$。$t>1$ 时它严格小于 $Q$。所以若只调用可执行性与这种同构，就缺少一步。若把数值覆盖本身读进 (xi-e)，则需要在更早的输入与输出比较中证明它。这个伸缩并未被证明是第 161 页指定 Kummer 复合产生的实际分支。
+[Pages 183–184](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=183) place the two quantities on the same real line. The given input has value $`Q`$, and the admissible outputs lie in $`(-\infty,B_\Theta]`$. One can perform a sequence of operations with the input fixed, and the stated isomorphism relates the output to the input. What guarantees that **the specified real number $`Q`$** lies in this interval?
 
-## 二　为什么需要定量检验
+The [scaling test](SCALE.md) constructs isomorphisms in the original realified category. Multiply all global divisors by $`t>0`$, leave the local objects unchanged, and divide the global-to-local conversion factors by $`t`$. In the fixed arithmetic degree coordinate, the marked value becomes $`tQ`$. For $`t>1`$ this is strictly less than $`Q`$. Thus the ability to perform the operations and the existence of such an isomorphism alone leave a step unaccounted for. If one reads (xi-e) as already asserting that the output range contains the input value, one must establish that assertion earlier in the comparison of inputs and outputs. We have not shown that this scaling occurs as an actual branch of the specific Kummer composite on page 161.
 
-[原生乘法](ACTION.md) 在第 $j$ 个标号的坏位使用 $q_v^{j^2}$。平均平方为 $\ell(\ell+1)/12$，故取并与取包**之前**的乘法体积位移是
-$$
+## 2. Why a quantitative test is needed
+
+At a place of bad reduction, the [original multiplication](ACTION.md) for label $`j`$ uses $`q_v^{j^2}`$. The mean of the squares is $`\ell(\ell+1)/12`$. Thus **before** taking the union and the hull, multiplication shifts the log-volume by
+
+```math
  \eta=\ell(\ell+1)Q/12 .
-$$
-它与 $Q$ 可以相差极大。推论能否成立，取决于取包等步骤能把 $\eta$ 增大多少。直接把 $B_\Theta$ 写成 $\eta$ 会漏掉这个问题。
+```
 
-[IV 定理 1.10 证明第 26–30 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20IV.pdf#page=26) 明指同一推论的体积。第 28 页开头说可以用所列最右端分式理想的体积上界控制全纯包。按该规则把各处结果求和记为 $U$。若两篇的步骤都成立，必须有 $Q\le B_\Theta\le U$。这使我们能消掉最有争议的中间量，检验只涉及普通数域算术的两个端点。
+This quantity can differ enormously from $`Q`$. The comparison in the corollary depends on how much taking the hull and the other operations can increase $`\eta`$. Identifying $`B_\Theta`$ with $`\eta`$ would leave that question unanswered.
 
-**主结果。** 两条曲线均取模域 $\mathbb Q$ 和 $\ell=6000000001$，$A'=(\ell+1)/4$。下表的数值已经在 $(U-Q)/A'$ 上额外加了 $(\log2)/2$ 的复位容差。若原比较成立，各行都应非负。
+The [proof of Theorem 1.10 in IUT IV, pp. 26–30](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20IV.pdf#page=26) explicitly refers to the volume in the same corollary. The opening of page 28 states that an upper bound on the volume of the rightmost fractional ideal in the displayed chain suffices to bound the holomorphic hull. Let $`U`$ be the sum over all places obtained by this rule. If the steps in both papers are valid, then $`Q\le B_\Theta\le U`$. We can therefore eliminate the disputed middle term and compare the two endpoints using only ordinary number field arithmetic.
 
-| 输入 | 所用中间界 | 经放宽的差额仍严格小于 |
+**Main result.** For both curves the field of moduli is $`\mathbb Q`$. We take $`\ell=6000000001`$ and $`A'=(\ell+1)/4`$. The table includes an extra allowance of $`(\log2)/2`$ for the complex place, added to $`(U-Q)/A'`$. If the comparison holds, the adjusted difference must be nonnegative in every row.
+
+| Input | Intermediate bound used | Adjusted difference is strictly less than |
 |---|---|---:|
-| A | 原分式理想，坏位保留取整平均 | −0.301547 |
-| B | 坏位只用第 28 页松标量，分歧好位用第 14 页中间界 | −1.393531 |
-| B | 原分式理想并保留取整平均，另计 5 处分歧 | −5.126864 |
+| A | Original fractional ideal, retaining the average of the floor terms at bad places | −0.301547 |
+| B | Looser scalar bound on p. 28 at bad places, intermediate bound on p. 14 at ramified places of good reduction, with a refined estimate at 5 | −1.393531 |
+| B | Original fractional ideal, retaining the average of the floor terms and accounting separately for ramification at 5 | −5.126864 |
 
-详见 [原始数据、算术证明、复算步骤和运行记录](RAW.md)。以上表第二行的 B 组为例，$A'=(6000000001+1)/4$，故该上界离所需下界还差超过 $20.9$ 亿个自然对数单位。用四次倍点高度上界代入 $|Q|=(6H_0+\log(PR))/(2\ell)$，有 $|Q|<5.495501$。所以差额超过 $3.8$ 亿倍的 $|Q|$。这只量化两端点的分离，不增加对原定义的解释假设。**这针对第四篇证明的中间推理。** 仅用 IV 后来放宽的标量常数，差额的上界可以变成正数，见 [压力检验](PRESSURE.md) 空集一行。因此没有据此推翻 IV 的最终定理陈述。
+The [data, arithmetic proofs, reproduction steps, and run logs](RAW.md) give the details. For input B in the second row, $`A'=(6000000001+1)/4`$, so the upper bound falls short of the required lower bound by more than 2.09 billion natural logarithm units. Substituting the height bound obtained by four doublings into $`|Q|=(6H_0+\log(PR))/(2\ell)`$ gives $`|Q|<5.495501`$. The gap therefore exceeds 380 million times $`|Q|`$. These figures quantify the separation of the endpoints without adding any assumptions about how to interpret the definitions. **The test concerns an intermediate inference in the proof in IUT IV.** With only the looser scalar constants used later in IUT IV, the upper bound on the difference can become positive, as the empty-set row of the [sensitivity analysis](PRESSURE.md) shows. We therefore draw no conclusion against the final statement of the theorem in IUT IV.
 
-原文范围有两项须说明。第一，页码采用作者官网的 III、IV 稿，未与订阅版逐字校对。第二，IV 第 22 页的 $F$ 按定义等号和紧接的文字用一个 Legendre 模型构造。若额外要求这个域等于某个有理模型的实际满 30 扭点域添 $i$，主例不满足该额外合取。两个实际域分别计算及在共同扩域计算仍有负差，见 [数域核查](FIELDS.md)。关于初始剧场等前置结构，沿用 IUT 的存在性构造，未逐项重新证明整套前置理论。
+Two qualifications concern the source texts. First, page numbers refer to the versions of IUT III and IV on the author’s website. We have not compared them word for word with the subscription edition. Second, we construct $`F`$ on page 22 of IUT IV from a single Legendre model, following the defining equality and the text immediately after it. If one also requires this field to coincide with the actual full 30-torsion field of a model over the rationals with $`i`$ adjoined, the main example does not satisfy that additional requirement. The difference remains negative when calculated over each of the two fields separately and over their compositum. See the [number field checks](FIELDS.md). For the initial theaters and other prerequisite structures, we rely on the existence constructions in IUT. We have not re-established all the prerequisites individually.
 
-## 三　离单独否定第三篇还差什么
+## 3. What is still needed to assess IUT III on its own
 
-[直接证明](DIRECT.md) 独立于第四篇的全纯包估计。单位分支可以从整个对数壳张量或全纯整闭包开始，坏位按原标号乘入指定赋值，允许任意保格线性同构，最终取共同包。即使另给好位一次额外的单槽乘法，采用很松的不同指数，归一化差额在 A、B 上仍分别小于 $-0.2985203,-0.3255603$。用好约化扭点的初等导数估计，还可对两条曲线分别覆盖区间 $[2800000000,6000000001]$ 的 144,275,111 个辅助素数。它们共用曲线和支撑数据。
+The [direct argument](DIRECT.md) is independent of the holomorphic hull estimate in IUT IV. In the class of operations considered here, a unit branch may start from the entire tensor product of log-shells or the full integral closure. At bad places one multiplies by an element of the valuation prescribed for the original label. Arbitrary lattice-preserving linear isomorphisms are allowed, and a common hull is taken at the end. Even allowing one extra multiplication in a single tensor factor at good places and using very loose bounds on the exponents of the different, the normalized differences for A and B are strictly less than $`-0.2985203`$ and $`-0.3255603`$, respectively. An elementary derivative estimate for torsion points at places of good reduction extends the argument to all 144,275,111 auxiliary primes in $`[2800000000,6000000001]`$ for each curve. As the auxiliary prime varies, the curve and the support data remain fixed.
 
-[III 第 11–18 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=11)、[第 124–125 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=124)、[第 154–156 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=154) 支持这种解释。第 174 页对最后的并明确写的是包含在有理张成空间中。**当前未证明，原定义允许的每一条路径都满足上述范围，或至少满足相同的体积上界。** 具体需核实坏位对每个标号是否始终保留指定收缩，以及是否存在额外的分母、随分支变化的整体代表或改变取包次序的操作。
+[IUT III, pp. 11–18](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=11), [pp. 124–125](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=124), and [pp. 154–156](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=154) support this interpretation. The explicit containment on page 174 places the final union in the rational span. **We have yet to show that every path allowed by the original definitions falls within the class above or at least satisfies the same volume bound.** In particular, does each label retain the prescribed contraction at every bad place? Do the operations allow additional denominators, global representatives that vary from branch to branch, or changes in the order of taking hulls?
 
-这个限制可以量化。保留 B 的 III 下界及 IV 在其余位置的松标量上界，在好位 $p=\ell$ 至少有一个分支必须逸出 $p^{-10^9}M$，其中 $M$ 是相应的整对数壳张量。见 [单个好位](PRESSURE.md)、[全秩格的另一项估计](PACKET.md) 和 [取包次序](HULL_ORDER.md)。若只以更换全局有理代表解释差额，[直接证明第 5 节](DIRECT.md) 给出了最低高度要求。
+One can quantify this restriction. For B, retain the lower bound of IUT III and the looser scalar upper bounds of IUT IV at all other places. Then at the good place $`p=\ell`$, at least one branch must extend outside $`p^{-10^9}M`$, where $`M`$ is the corresponding tensor product of integral log-shells. See the [test at a single good place](PRESSURE.md), [an alternative estimate for full-rank lattices](PACKET.md), and [the order of taking hulls](HULL_ORDER.md). If changes of global rational representatives alone are to account for the gap, [Section 5 of the direct argument](DIRECT.md) gives a lower bound on the height required.
 
-## 四　第三个发现和 OpenAI 方法
+## 4. Power vectors and OpenAI’s method
 
-令 $\tau_s(x)=(x,x^p,\ldots,x^{p^{s-1}})$，$B_s$ 为这些向量的 $\mathbb Z_{(p)}$ 线性张成，$M_s$ 为长度 $s$ 的 Witt 鬼像。以下为本项目推导。
+Let $`\tau_s(x)=(x,x^p,\ldots,x^{p^{s-1}})`$, let $`B_s`$ be the $`\mathbb Z_{(p)}`$-linear span of these vectors, and let $`M_s`$ be the image of the Witt ghost map of length $`s`$. We obtain the following results.
 
-- 在 $W(\mathbb F_{p^d})[t]$，$B_s=M_s$ **当且仅当 $s\le d+1$**。首次失败时，$M_s/(B_s+pM_s)$ 的 $\mathbb F_p$ 维数恰为 $d p^d(p-1)$。去掉变量的未分歧整数环阈值为 $d+2$，分歧整数环回到 $d+1$。见 [阈值证明](POWERS.md)、[多项式精确余维](POLYNOMIAL.md)、[分歧扩张](RAMIFIED.md)。
-- 缺少的整方向不能直接增加全纯包。两个格的每一投影都整且含 1，逐坐标取包完全一样。即使引入额外读数，受局部单位逐槽相容性约束时，主例坏位每个读数至多得到一层一致化元分母。见 [单位作用](EQUIVARIANCE.md) 和 [张量读数](TENSOR.md)。只要求对角相容，限制会放松。对 B 组即使第一轮允许最高 140000 次、末轮每槽允许最高 10 次的这类齐次多项式，按 [直接证明第 6 节](DIRECT.md) 的操作顺序，归一化差额仍小于 $-0.2414562$。
-- [OpenAI 定理 2.1](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L769-L850) 对同时满足多标签高阶插值与高度节省的系统给出障碍。我们把 $Q,\eta$ 清分母做成两列整数探针，证明对此编码不存在适用于任意长、充分分离表的统一固定维数小坐标证书。修改极化证明中的符号矩阵估计后，在允许足够高次数时，最坏表的输入维数为 $\Theta(\log N)$。只用头两个 Witt 槽做插值时，本文探针的渐近次数阈值为 $\sqrt2\,\rho$，等号另议。见 [定理的具体调用及改动](OBSTRUCTION.md) 和 [两槽插值](WITT_INTERPOLATION.md)。
-- 这两列保留了原生次数，缺少取包后的区域资料。OpenAI 定理中的检验素数、IUT 的辅助素数和曲线的坏素数也不能直接混同。以上计算既没有从 abc 倒推出推论，也未排除其他桥梁。[MIT 的独立核验记录](https://math.mit.edu/~drew/abc/) 适用于其列明的 OpenAI 形式命题，与本研究稿的验证范围分开。
+- Over $`W(\mathbb F_{p^d})[t]`$, we have $`B_s=M_s`$ **if and only if $`s\le d+1`$**. At the first length where equality fails, the dimension of $`M_s/(B_s+pM_s)`$ over $`\mathbb F_p`$ is exactly $`d p^d(p-1)`$. Removing the variable gives the unramified ring of integers, where the threshold is $`d+2`$. For a ramified ring of integers the threshold returns to $`d+1`$. See the [threshold proof](POWERS.md), [exact codimension for the polynomial ring](POLYNOMIAL.md), and [ramified extensions](RAMIFIED.md).
+- The missing integral directions do not directly enlarge the holomorphic hull. Every coordinate projection of either lattice is integral and contains 1, so the coordinatewise hulls coincide. Even if we introduce additional maps, compatibility with local units in each tensor factor allows at most one power of a uniformizer in the denominator of each output at the bad places of the main examples. See [unit actions](EQUIVARIANCE.md) and [maps on tensor products](TENSOR.md). Requiring only diagonal compatibility relaxes this restriction. For B, allow homogeneous polynomials of this kind of degree up to 140000 in the first round and up to 10 in each factor in the final round. With the order of operations in [Section 6 of the direct argument](DIRECT.md), the normalized difference is still less than $`-0.2414562`$.
+- [OpenAI’s Theorem 2.1](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L769-L850) gives an obstruction to achieving both high-order interpolation across multiple labels and a saving in height. By clearing denominators in the exponents associated with $`Q,\eta`$, we construct two columns of integer probes. For this encoding, we show that no uniform family of certificates of fixed dimension and small coordinates works for arbitrarily long, sufficiently separated tables. After modifying the sign-matrix estimate in the polarization argument, we obtain a worst-case input dimension of $`\Theta(\log N)`$ for tables of length $`N`$ when sufficiently high degrees are allowed. For interpolation with only the first two Witt coordinates, the asymptotic degree threshold for our probes is $`\sqrt2\,\rho`$, with the equality case left open. See the [application and modification of the theorem](OBSTRUCTION.md) and [two-coordinate interpolation](WITT_INTERPOLATION.md).
+- The two columns retain the original arithmetic degrees but omit information about the regions after taking hulls. The test primes in OpenAI’s theorem, the auxiliary primes in IUT, and the primes of bad reduction of the curve play distinct roles. We cannot simply identify them. The calculations neither deduce the corollary from abc nor rule out other connections. [MIT’s independent verification record](https://math.mit.edu/~drew/abc/) covers the formal statements from OpenAI listed there. Its scope does not extend to this draft.
 
-## 五　复核入口与可信度
+## 5. How to check the results and assess the evidence
 
-1. 较短的 [GEN50 算例](COMPACT.md) 可用单个 [compact.py](compact.py) 复核其算术。它还给出针对 [LANA 的具体集合版本](https://github.com/lana-agents/iut/blob/f1d9708eefeb26de1c79638a944c658bce1b605a/Iut/Concrete/ThetaRegion.lean#L370-L385) 和 [Zhou 第二版的两个显式不等式](https://arxiv.org/pdf/2503.14510v2#page=11) 的书面反例推导。另一组见 [GEN41](ZHOU.md)。这些版本的命题各有自己的定义。
-2. 原 III 与 IV 的端点检验应复算 [RAW.md 第 9 节](RAW.md)。两种筛法各自对每组在 $[100001,60000000011]$ 内检查了 2,524,028,563 个素数，另有小素数和故意失败的对照。次数、不同指数和体积解释还需要数学审读，运行通过只能核对脚本所检查的算术。
-3. [复算说明](REPRODUCING.md) 列明运行条件、参数和预期输出。本研究由同一 AI 系统的 50 个智能体分批参与，交叉核查也在该系统内完成。研究稿未经外部同行评议，本次推导未在 Lean 中形式化。各阶段探索稿若有更强的猜测，结论按本页与所链接的最终条件定理为准。
+1. The shorter [GEN50 example](COMPACT.md) requires just one script, [compact.py](compact.py), to verify its arithmetic. The accompanying text also derives counterexamples to [LANA’s concrete set formulation](https://github.com/lana-agents/iut/blob/f1d9708eefeb26de1c79638a944c658bce1b605a/Iut/Concrete/ThetaRegion.lean#L370-L385) and [two explicit inequalities in the second version of Zhou’s paper](https://arxiv.org/pdf/2503.14510v2#page=11). See [GEN41](ZHOU.md) for another example. Each formulation has its own definitions.
+2. To reproduce the endpoint comparison for the original IUT III and IV, follow [Section 9 of RAW.md](RAW.md). For each input, each of the two sieves checked 2,524,028,563 primes in $`[100001,60000000011]`$. Separate tests covered the small primes and deliberately failing controls. The interpretation of the degrees, the exponents of the different, and the volumes still requires mathematical review. Successful runs verify only the arithmetic the scripts check.
+3. The [reproduction guide](REPRODUCING.md) gives the prerequisites, parameters, and expected output. Fifty agents from the same AI system participated in batches, and the cross-checks took place within that system. This draft has not undergone external peer review. We have not formalized these derivations in Lean. Where exploratory notes suggest stronger conjectures, the conclusions to use are those stated here and in the linked conditional theorems.

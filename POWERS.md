@@ -1,113 +1,115 @@
-# 第三个发现的边界与局部指数
+# Power spans in Witt ghost coordinates · Generation thresholds and local indices
 
-以下仅讨论代数生成与对数体积。$p$ 为素数，$d,s\ge1$，$q=p^d$，$k=\mathbb F_q$，$O=W(k)$。对无 $p$ 挠的 $\mathbb Z_{(p)}$ 代数 $A$，取
-$$
+**English** · [简体中文](POWERS.zh-CN.md) · [English index](README.md) · [Research report](REPORT.md) · [Reproduction guide](REPRODUCING.md)
+
+This note concerns algebraic generation and logarithmic volume. Let $`p`$ be a prime, $`d,s\ge1`$, $`q=p^d`$, $`k=\mathbb F_q`$, and $`O=W(k)`$. For a $`p`$-torsion-free $`\mathbb Z_{(p)}`$-algebra $`A`$, put
+```math
  \tau_s(x)=(x,x^p,\ldots,x^{p^{s-1}}),\qquad
  B_s=\mathbb Z_{(p)}[\tau_s(x):x\in A]\subset A^s ,
-$$
-$$
+```
+```math
  M_s=w(W_s(A)),\qquad w_j(x_0,\ldots,x_{s-1})=\sum_{i=0}^j p^i x_i^{p^{j-i}}.
-$$
-乘积满足 $\tau_s(x)\tau_s(y)=\tau_s(xy)$，故 $B_s$ 也是所列向量的线性张成。鬼映射 $w$ 单射，$\tau_s(x)=w([x])$。因 $\mathbb Z_{(p)}$ 映入 Witt 环，$B_s\subseteq M_s$。本篇的 $M_s$ 不等于任意增量在剩余域取值后的鬼坐标。有关形式增量的另一个结论见 JETS.md。
+```
+Since $`\tau_s(x)\tau_s(y)=\tau_s(xy)`$, the ring $`B_s`$ is also the linear span of the displayed vectors. The ghost map $`w`$ is injective and $`\tau_s(x)=w([x])`$. The map from $`\mathbb Z_{(p)}`$ into the Witt ring gives $`B_s\subseteq M_s`$. Here $`M_s`$ is the ghost image over $`A`$ and should be distinguished from the ghost coordinates of arbitrary increments evaluated in the residue field. For a separate result on formal increments, see [JETS.md](JETS.md).
 
-## 1　有变量时的充要条件
+## 1. A necessary and sufficient condition with a polynomial variable
 
-**定理。** 对 $A=O[T]$，$B_s=M_s$ 当且仅当 $s\le d+1$。对剩余域为 $k$、绝对分歧指数大于 1 的混合特征局部域的整数环，同样成立。
+**Theorem.** For $`A=O[T]`$, the equality $`B_s=M_s`$ holds if and only if $`s\le d+1`$. The same criterion holds for the ring of integers of a mixed-characteristic local field with residue field $`k`$ and absolute ramification index greater than one.
 
-**充分性。** 可对任意无 $p$ 挠 $O$ 代数使用。长度从 $r$ 加到 $r+1$，鬼像投影的核为 $(0,\ldots,0,p^r A)$。当 $1\le r\le d$，写 $P=p^r,n=q-1$。取 $n$ 次单位根的平均
-$$
+**Sufficiency.** The argument works for every $`p`$-torsion-free $`O`$-algebra. When the length increases from $`r`$ to $`r+1`$, the projection of ghost images onto the first $`r`$ coordinates has kernel $`(0,\ldots,0,p^r A)`$. For $`1\le r\le d`$ write $`P=p^r,n=q-1`$. Average over the $`n`$th roots of unity to obtain
+```math
  \frac1n\sum_{\zeta\in\mu_n}
  \left(\tau_{r+1}(\zeta+\zeta^{1-P}x)-\tau_{r+1}(\zeta)-\tau_{r+1}(\zeta^{1-P}x)\right).
-$$
-第 $j$ 坐标恰保留 $1\le h<p^j$ 且 $p^j-Ph\equiv0\bmod n$ 的二项式项。当 $j<r$，要求 $h\equiv p^{d+j-r}\bmod n$。若 $n>1$，右侧介于 $p^j$ 和 $n-1$ 之间，无解。当 $j=r$，只有 $h=1$。$n=1$ 时直接展开 $(1+x)^2$ 即可。均值得到 $(0,\ldots,0,p^r x)$。由长度归纳即得充分性。
+```
+In coordinate $`j`$, the surviving binomial terms are precisely those for which $`1\le h<p^j`$ and $`p^j-Ph\equiv0\bmod n`$. For $`j<r`$ this requires $`h\equiv p^{d+j-r}\bmod n`$. If $`n>1`$, the representative on the right lies between $`p^j`$ and $`n-1`$ inclusive, so there is no solution. For $`j=r`$, only $`h=1`$ survives. If $`n=1`$, expand $`(1+x)^2`$ directly. In every case the average is $`(0,\ldots,0,p^r x)`$. Induction on the length proves sufficiency.
 
-**必要性。** 设给定剩余映射 $\rho:A\to k$ 以及非零导子 $\partial:A\to k$。在 $M_s$ 上取
-$$
+**Necessity.** Suppose we have a residue map $`\rho:A\to k`$ and a nonzero derivation $`\partial:A\to k`$ with respect to this map. On $`M_s`$ define
+```math
  L_j(w(x))=\sum_{i=0}^j\rho(x_i)^{p^{j-i}-1}\partial(x_i).
-$$
-末项恒为 $\partial(x_j)$。这是加性映射。对整系数 Witt 加法的鬼分量恒等式先在通用多项式环微分，约去 $p^j$，再专门化，可直接证明。对所有 $j\ge1$，$\rho(y)^{p^j-1}=\rho(y)^{p^{j+d}-1}$，包括 $\rho(y)=0$。所以每个 $b\in B_s$ 都满足 $L_j(b)=L_{j+d}(b)$，只要两个下标都在范围内。$s\ge d+2$ 时，把任意 $\partial(y)\ne0$ 填进 Witt 第 $d+1$ 槽，其他全零，便违反 $j=1$ 的关系。
+```
+The last summand is always $`\partial(x_j)`$. To see that the map is additive, differentiate the ghost-component identity for the integral Witt addition polynomials in the universal polynomial ring, cancel $`p^j`$, and then specialize. For all $`j\ge1`$ we have $`\rho(y)^{p^j-1}=\rho(y)^{p^{j+d}-1}`$, even when $`\rho(y)=0`$. Thus every $`b\in B_s`$ satisfies $`L_j(b)=L_{j+d}(b)`$ whenever both indices are in range. For $`s\ge d+2`$, put an element $`y`$ with $`\partial(y)\ne0`$ in Witt coordinate $`d+1`$ and set all other coordinates to zero. This violates the relation for $`j=1`$.
 
-对 $O[T]$ 可在任何 $a\in k$ 约化取值并对 $T$ 求导。对分歧整数环 $\mathcal O$，取一致化元 $\pi$。$\mathcal O/(\pi^2)$ 等于 $k[\epsilon]/(\epsilon^2)$，这里通过最大无分歧子环嵌入剩余域。取 $\epsilon$ 的系数就是所需导子。
+For $`O[T]`$, reduce and evaluate at any $`a\in k`$, taking the derivative with respect to $`T`$. For a ramified ring of integers $`\mathcal O`$, choose a uniformizer $`\pi`$. The quotient $`\mathcal O/(\pi^2)`$ identifies with $`k[\epsilon]/(\epsilon^2)`$, with the residue field embedded via the maximal unramified subring. Taking the coefficient of $`\epsilon`$ gives the required derivation.
 
-**定量加强。** 对 $O[T]$，在全部 $q$ 个点同时取 $j=d+1,\ldots,s-1$ 的 $L_j-L_{j-d}$。第 $j$ 槽放 $(T-T^q)g_j(T)$，各 $g_j$ 可独立。各点上它的值全为零，导数为 $g_j(a)$。由三角消元及有限域插值可实现任意输出。因此
-$$
+**Quantitative refinement.** For $`O[T]`$, take the differences $`L_j-L_{j-d}`$ for $`j=d+1,\ldots,s-1`$ simultaneously at all $`q`$ points. In coordinate $`j`$ put $`(T-T^q)g_j(T)`$, choosing the $`g_j`$ independently. At every point $`a`$ the value is zero and the derivative is $`g_j(a)`$. Triangular elimination and finite-field interpolation realize arbitrary outputs. Hence
+```math
  \dim_{\mathbb F_p} M_s/(B_s+pM_s)
  \ \ge\ d q\max(s-d-1,0).
-$$
+```
 
-## 2　去掉变量后无分歧情形的不同答案
+## 2. The unramified case without a polynomial variable
 
-**定理。** 当 $A=O$，$B_s=M_s$ 当且仅当 $s\le d+2$。更精确地，
-$$
+**Theorem.** For $`A=O`$, the equality $`B_s=M_s`$ holds if and only if $`s\le d+2`$. More precisely,
+```math
  \dim_{\mathbb F_p}M_s/(B_s+pM_s)=d\max(s-d-2,0).
-$$
+```
 
-令 $\sigma$ 为 $O$ 上的 Frobenius 提升，$C_j=\sigma^{-j}(b_j)$。在此坐标下 $M_s$ 的条件为 $C_j\equiv C_{j-1}\bmod p^j$。确实，对每个 $a\in O$，$a^p\equiv\sigma(a)\bmod p$，再取 $p$ 次方依次提高精度。应用到逐项鬼式得到必要性，反向逐次解出 $x_j$ 即可。故可用 $C_0$ 和 $z_j=(C_{j-1}-C_j)/p^j$ 为自由坐标。
+Let $`\sigma`$ be the Frobenius lift on $`O`$ and set $`C_j=\sigma^{-j}(b_j)`$. In these coordinates, membership in $`M_s`$ is equivalent to $`C_j\equiv C_{j-1}\bmod p^j`$. Indeed, every $`a\in O`$ satisfies $`a^p\equiv\sigma(a)\bmod p`$, and each successive $`p`$th power raises the precision. Applying this observation term by term to the ghost polynomials proves necessity. For the converse, solve successively for $`x_j`$. Thus $`C_0`$ and $`z_j=(C_{j-1}-C_j)/p^j`$ are free coordinates.
 
-先说明由全部幂图得到的群是开闭格。取 $s$ 个输入，映射为它们的 $\tau_s$ 之和。在输入 $x_i=p^i$（$0\le i<s$）处，Jacobi 矩阵为 $p^j(p^{p^j-1})^i$。这是行缩放后的 Vandermonde 矩阵，可逆。局部域上的逆函数定理给出值域内一个开球。取差得 $B_s$ 含某个 $p^N O^s$。所以取极限没有将线性张成换成更大的对象。在 $C$ 坐标中，$\tau_s([a])$ 成为对角常数 $[a]$。取一组模 $p$ 的基的 Teichmüller 提升，利用闭性，得到 $B_s$ 是 $O$ 模。
+We first show that the group generated by the power vectors is an open and closed lattice. Consider the map that sends $`s`$ inputs to the sum of their images under $`\tau_s`$. At $`x_i=p^i`$ for $`0\le i<s`$, the Jacobian has entries $`p^j(p^{p^j-1})^i`$. This is a Vandermonde matrix with scaled rows, hence invertible. By the inverse function theorem over local fields the image contains an open ball. Taking differences shows that $`B_s`$ contains $`p^N O^s`$ for some $`N`$. Thus passing to limits leaves the linear span unchanged. In the $`C`$ coordinates, $`\tau_s([a])`$ becomes the constant diagonal vector with entry $`[a]`$. Taking Teichmüller lifts of a basis modulo $`p`$ and using closedness shows that $`B_s`$ is an $`O`$-module.
 
-写原输入 $x=[a]+p[b]+p^2w$，令奇素数时 $y_j=z_j$，二进时 $y_j=z_1+\cdots+z_j$。则在模 $p$ 坐标下
-$$
+Write the original input as $`x=[a]+p[b]+p^2w`$. Set $`y_j=z_j`$ for odd primes and $`y_j=z_1+\cdots+z_j`$ for $`p=2`$. The coordinates modulo $`p`$ are then
+```math
  (C_0,y_1,\ldots,y_{s-1})=
  \begin{cases}
  (a,\ (a\sigma^{1-j}(b/a))_{j=1}^{s-1}) & a\ne0,\\
  (0,b,0,\ldots,0)&a=0
  \end{cases}
-$$
-（按长度截断）。验证时用 $C_j=(\sigma^{-j}x)^{p^j}$。单位情形 $C_j\equiv[a]\bmod p^{j+1}$。展开 $C_{j-1}$ 至模 $p^{j+1}$，由 $\nu_p\binom{p^{j-1}}h\ge j-1-\nu_p(h)$ 可知只需保留一次项，二进 $j\ge2$ 时还要保留二次项。二次项在 $z_j$ 中模 2 等于 $a\sigma^{2-j}(b/a)$，逐项累加后抵消。非单位情形直接看 $p^{p^j}$，二进时 $z_2\bmod2=b$，也被累加抵消。
+```
+with the vector truncated to the given length. To verify the formula, use $`C_j=(\sigma^{-j}x)^{p^j}`$. For a unit, $`C_j\equiv[a]\bmod p^{j+1}`$. Expand $`C_{j-1}`$ modulo $`p^{j+1}`$. The bound $`\nu_p\binom{p^{j-1}}h\ge j-1-\nu_p(h)`$ shows that among the nonconstant terms we need only the linear term, together with the quadratic term when $`p=2`$ and $`j\ge2`$. The quadratic contribution to $`z_j`$ modulo 2 is $`a\sigma^{2-j}(b/a)`$ and cancels upon summation. For a nonunit, inspect the factor $`p^{p^j}`$ directly. At $`p=2`$ we have $`z_2\bmod2=b`$, which likewise cancels in the sum.
 
-因此从 $j=2$ 起有周期 $d$，一个周期以内各行独立，理由是不同域自同构线性无关（或用互异的次数小于 $q$ 的单项式）。$C_0$ 可单取 $x=1$，$y_1$ 可单取 $x=p$。这证明维数公式。因 $B_s$ 含开子格，模 $p$ 满射可逐次提升到等号。
+The rows are therefore periodic with period $`d`$ starting at $`j=2`$. Within a period they are independent by linear independence of distinct field automorphisms, or equivalently by considering distinct monomials of degree less than $`q`$. Taking $`x=1`$ isolates $`C_0`$, and taking $`x=p`$ isolates $`y_1`$ when present. This proves the dimension formula. Since $`B_s`$ contains an open sublattice, surjectivity modulo $`p`$ lifts successively to equality.
 
-## 3　为何指数差不能直接给出推论 3.12 的体积差
+## 3. Why the index alone cannot determine a volume gap in Corollary 3.12
 
-对任意局部域的整数环 $\mathcal O$，$B_s\subseteq M_s\subseteq\mathcal O^s$，且 $(1,\ldots,1)\in B_s$。按各个域分量取包含它们的最小分式理想，二者的包都等于 $\mathcal O^s$。对任意相同的可逆分量缩放和坐标置换，结果仍相等。即使取任意相同的一族此类变换，先并再取包仍相等，只要各投影有界。更一般地，若满足这些性质的集合分别作用于同一组纯张量，且各投影中的作用只是乘以整数，结论也一样。
+For the ring of integers $`\mathcal O`$ of any local field, $`B_s\subseteq M_s\subseteq\mathcal O^s`$ and $`(1,\ldots,1)\in B_s`$. In each field component, take the smallest fractional ideal containing the projection. Both resulting hulls are $`\mathcal O^s`$. Equality persists under any common invertible componentwise scaling and permutation of the coordinates. It also persists if we apply the same family of such transformations to both sets, take unions, and then form the hulls, provided each projection is bounded. More generally, the same conclusion holds when sets with these properties act on the same collection of pure tensors by multiplication by integral elements in each projection.
 
-这说明只靠生成失败和指数增长无法推导全纯包络的体积差。仍需独立证实在真实张量、允许的群作用与整体行列式上有何变化。
+Consequently, failure of generation and growth of the index alone do not establish a difference in the volumes of the holomorphic hulls. One still has to determine separately what changes in the actual tensor spaces, under the allowed group actions, and on the global determinant.
 
-## 4　无分歧整数环上所有初等因子的有限算法
+## 4. A finite algorithm for all elementary divisors over unramified rings of integers
 
-这里说明 witt_indices.py 中的做法。对 $x\in O$，记
-$$
+We describe the algorithm implemented in [witt_indices.py](witt_indices.py). For $`x\in O`$ put
+```math
  Y(x)_j=(\sigma^{-j}x)^{p^j},\qquad D_x=\operatorname{diag}(Y(x)_0,\ldots,Y(x)_{s-1}).
-$$
-在 $C$ 坐标下，$B_s$ 是由 $Y(x)$ 生成的 $O$ 子代数。取 $O$ 的一组 Teichmüller 整基 $\omega_i$。只需用 $Y(p),Y(1+p\omega_i)$，当 $p=2$ 时另加 $Y(1+4\omega_i)$。
+```
+In the $`C`$ coordinates, $`B_s`$ is the $`O`$-subalgebra generated by the $`Y(x)`$. Choose a Teichmüller integral basis $`\omega_i`$ of $`O`$. It suffices to use $`Y(p),Y(1+p\omega_i)`$ and, for $`p=2`$, also $`Y(1+4\omega_i)`$.
 
-理由如下。单位的 Teichmüller 部分给出对角常数。奇素数时 $\log(1+p\omega_i)/p$ 约化为一组基，通过对数得到整个主单位群的拓扑生成系。二进时同样证明 $1+4O$ 的生成性，$1+2\omega_i$ 的像生成 $(1+2O)/(1+4O)$。紧群中一个元素的逆可由其正幂逼近，在这里也可直接用 $p$ 的幂使主单位趋于 1。非单位再乘 $p$ 的幂。由于有限个向量的 $O$ 线性张成总是紧闭，下述有限截断不会漏掉极限。
+Indeed, the Teichmüller part of a unit gives a diagonal constant. For odd primes the elements $`\log(1+p\omega_i)/p`$ reduce to a basis. The logarithm thus shows that the corresponding principal units topologically generate the entire group of principal units. For $`p=2`$ the same argument applies to $`1+4O`$, and the images of $`1+2\omega_i`$ generate $`(1+2O)/(1+4O)`$. In a compact group the inverse of an element can be approximated by positive powers of that element. Here one can also use the fact that raising principal units to successive powers of $`p`$ makes them converge to 1. Multiplication by powers of $`p`$ accounts for nonunits. The $`O`$-span of finitely many vectors is compact and closed, so the finite truncation below retains all limits.
 
-从 $\mathbf 1=(1,\ldots,1)$ 出发，每步用以上有限组 $D_x$ 分别作用，然后把所有结果和原格取和。至多 $s-1$ 步就结束。事实上，任意 $s$ 个这样的算子有
-$$
+Start with the span of $`\mathbf 1=(1,\ldots,1)`$. At each step apply each of the finitely many operators $`D_x`$ above to the current lattice and add all the resulting images to it. The procedure terminates after at most $`s-1`$ steps. Indeed, any $`s`$ such operators satisfy
+```math
  \prod_{i=0}^{s-1}\big(D_{x_i}-Y(x_i)_i I\big)=0 ,
-$$
-因为第 $i$ 个对角元在第 $i$ 个因子处消失。展开可把长度 $s$ 的字写成更短的字，系数属于 $O$。递归即得。
+```
+because the $`i`$th diagonal entry vanishes in the $`i`$th factor. Expanding the product expresses a word of length $`s`$ as an $`O`$-linear combination of shorter words. Apply this reduction recursively.
 
-取 $M_s$ 的基坐标 $(C_0,z_1,\ldots,z_{s-1})$，乘法的递推式为
-$$
+In the basis coordinates $`(C_0,z_1,\ldots,z_{s-1})`$ of $`M_s`$, multiplication satisfies the recurrence
+```math
  z_j(CV)=C_jz_j(V)+z_j(C)V_{j-1},\qquad
  V_j=V_{j-1}-p^j z_j(V).
-$$
-故模 $p^N$ 运算只需多保留 $s$ 位用于初始化。每一步以最小赋值主元对列消元，保留环境坐标以便继续乘法。终步若 $s$ 个主元都可见，即全部指数都小于 $N$，由 Smith 标准形在模 $p^N$ 上的约化可知这些指数就是原格的指数。否则提高 $N$ 重试。第二节的开格论证保证过程终止。
+```
+For computation modulo $`p^N`$, it therefore suffices to retain $`s`$ extra digits at initialization. At each step perform column elimination using a pivot of least valuation, retaining the ambient coordinates for subsequent multiplications. If all $`s`$ pivots are visible at the last step, all exponents are less than $`N`$. Reduction of the Smith normal form modulo $`p^N`$ then shows that these are exactly the exponents of the original lattice. Otherwise, increase $`N`$ and repeat. The open-lattice argument in Section 2 guarantees termination.
 
-执行 `python3 -B witt_indices.py --check`，对 $p=2,3,5,7$，$1\le d\le4$，$1\le s\le 2d+5$ 共 160 组参数验证第二节的余维及若干低阶计算规律。脚本中低阶规律的断言是有限测试，不用作一般定理。单例可执行 `python3 -B witt_indices.py 3 2 10`。
+Running `python3 -B witt_indices.py --check` checks the codimension in Section 2 and several patterns at small lengths for 160 parameter triples with $`p=2,3,5,7`$, $`1\le d\le4`$, and $`1\le s\le 2d+5`$. The assertions about small lengths are finite tests and play no role in proving the general statements. For a single example, run `python3 -B witt_indices.py 3 2 10`.
 
-## 5　指数的首项
+## 5. Leading term of the length
 
-固定 $p,d$，当 $s\to\infty$，
-$$
+For fixed $`p,d`$, as $`s\to\infty`$ we have
+```math
  \operatorname{length}_{O}(M_s/B_s)=\frac{s^3}{6d}+O_{p,d}(s^2).
-$$
-以下在 $C$ 坐标中计算 $\operatorname{length}_O(O^s/B_s)$，最后减 $s(s-1)/2$。格长等于全部满阶列式赋值的最小值。令 $k_j=\lceil (s-1-j)/d\rceil$，下标 $0\le j<s$。
+```
+We compute $`\operatorname{length}_O(O^s/B_s)`$ in the $`C`$ coordinates and subtract $`s(s-1)/2`$ at the end. The length of the lattice quotient is the minimum valuation of its full-size minors. Write $`k_j=\lceil (s-1-j)/d\rceil`$ for $`0\le j<s`$.
 
-**上界。** 取 $c=1$（奇素数）或 $2$（二进），$X_i=Y(1+p^c\omega_i)-\mathbf1$，取 $\omega_1=1$，其余 $\omega_i$ 为基的补充。选择常数列和每个正整数 $n$ 对应的 $d$ 列 $X_i X_1^{n-1}$，按 $n$ 递增，最后一组只取所需的前若干列。第 $j$ 行对应列的赋值为 $(j+c)n$，约去这个幂以后剩余为 $\sigma^{-j}\bar\omega_i$。行列式的最小权分配必将大 $n$ 放在小 $j$ 的行，最低幂的系数为每一组连续行形成的 Moore 子式之积，差一个符号。这些子式非零，因为连续的逆 Frobenius 幂倒序后为连续的正向 Frobenius 幂，各组所取元素在 $\mathbb F_p$ 上独立。所以上界为 $\sum_j(j+c)k_j$。
+**Upper bound.** Set $`c=1`$ for odd primes or $`2`$ for $`p=2`$. Put $`X_i=Y(1+p^c\omega_i)-\mathbf1`$, taking $`\omega_1=1`$ and completing it to a basis with the remaining $`\omega_i`$. Choose the constant column and, for each positive integer $`n`$ in increasing order, the $`d`$ columns $`X_i X_1^{n-1}`$. Take only as many initial columns of the last group as needed. In row $`j`$, an entry of a column of degree $`n`$ has valuation $`(j+c)n`$, and after division by the corresponding power of $`p`$ its residue is $`\sigma^{-j}\bar\omega_i`$. In the determinant expansion, a minimum-weight assignment must pair larger $`n`$ with smaller $`j`$. The coefficient of the lowest power of $`p`$ is, up to sign, the product of the Moore minors on the corresponding blocks of consecutive rows. These minors are nonzero because reversing consecutive powers of inverse Frobenius gives consecutive forward powers of Frobenius and the elements chosen within each group are linearly independent over $`\mathbb F_p`$. This gives the upper bound $`\sum_j(j+c)k_j`$.
 
-**下界。** 对任意 $s$ 列 $Y(x)$，若 $x$ 非单位，第 $j$ 行赋值至少为 $p^j$。单位列可先剥去对角 Teichmüller 单位。在奇素数的所有行及二进 $j\ge1$ 的行可写成
-$$
+**Lower bound.** Take any $`s`$ columns $`Y(x)`$. If $`x`$ is a nonunit, the entry in row $`j`$ has valuation at least $`p^j`$. In a unit column, first factor out the diagonal Teichmüller unit. In all rows for odd primes, and in rows $`j\ge1`$ for $`p=2`$, the remaining entry is
+```math
  \exp(p^{j+1}\sigma^{-j}\lambda),\qquad \lambda=\log(x/[\,\bar x\,])/p\in O .
-$$
-二进 $j=0$ 行只用赋值非负。为统一记号，下界中直接删去第 0 行的贡献，对每个余子式处理其余行。按哪些行用来匹配非单位列展开。单位部分再按指数级数对每一行展开，选次数 $n$ 的代价至少为 $(j+1-1/(p-1))n\ge jn$。相同 $n>0$ 的行向量，除去标量后只有 $d$ 种，因为 $\sigma^d=1$，故超过 $d$ 行则该项行列式为零。常数项仅能用一次。级数在这里绝对收敛于局部域，可逐项使用下界。
+```
+For $`p=2`$ and $`j=0`$ we use only nonnegativity of the valuation. For uniformity, expand along row 0, disregard its contribution to the lower bound, and treat the remaining rows in each cofactor. Expand according to the choice of rows paired with the nonunit columns. In the unit block, expand each row using the exponential series. Choosing degree $`n`$ contributes at least $`(j+1-1/(p-1))n\ge jn`$ to the valuation. For fixed $`n>0`$ there are at most $`d`$ different row vectors up to scalar factors because $`\sigma^d=1`$. Thus any term using that degree in more than $`d`$ rows has zero determinant. The constant term can be used only once. The series converge absolutely in the local field, so these bounds apply term by term.
 
-去掉所有 $1\le j<J=\lceil 3\log_p(s+1)\rceil$ 的行，忽略其代价和占用的次数。对剩下的行，匹配非单位列的代价 $\ge p^j\ge(s+1)^3$。若有一个这样的代价，已超过所需下界的首项。否则只剩单位列的次数分配，以大次数配小下标，最低代价至少 $\sum_{j\ge J}j k_j$。所删各行的总目标代价为 $O(s\log^2 s)$，故足以得到下界。由于
-$$
+Discard all rows with $`1\le j<J=\lceil 3\log_p(s+1)\rceil`$, ignoring both their costs and the degrees they use. For the remaining rows, pairing with a nonunit column costs $`\ge p^j\ge(s+1)^3`$. Even one such contribution exceeds the leading term of the desired lower bound. Otherwise, only the degree assignment for unit columns remains. Pairing larger degrees with smaller indices gives a minimum cost of at least $`\sum_{j\ge J}j k_j`$. The discarded rows account for only $`O(s\log^2 s)`$ of the target sum, which suffices for the lower bound. Since
+```math
  \sum_j j k_j=\frac1d\sum_j j(s-1-j)+O(s^2)
  =\frac{s^3}{6d}+O(s^2),
-$$
-上、下界给出结论。这里使用了较粗的下界，以避开对二进第一行指数级数的额外假设。
+```
+the upper and lower bounds yield the result. The slightly coarser lower bound avoids any additional assumption on the exponential series in the first row at $`p=2`$.

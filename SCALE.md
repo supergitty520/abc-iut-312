@@ -1,71 +1,111 @@
-# 从满同构到固定次数，检验 III 第 184 页的推理
+# From a full set of isomorphisms to a fixed degree — testing the inference on page 184 of IUT III
 
-以下将 [DESCENT.md](DESCENT.md) 第 4 节的伸缩检验放到原文定义的 prime-strip 上，再将它与 [RAW.md](RAW.md) 的同一算术输入结合。文中“固定次数”是指固定同一个由算术结构给出的实数坐标。这里证明一条形式蕴涵不成立。没有把下述人为构造的算法认作 [III 第 161 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=161) 指定的 Kummer 复合。
+**English** · [简体中文](SCALE.zh-CN.md) · [English index](README.md) · [Research report](REPORT.md) · [Reproduction guide](REPRODUCING.md)
 
-## 1　命题和检验对象
+We apply the scaling test of [Section 4 of DESCENT.md](DESCENT.md) to a prime-strip as defined in the original text, then combine it with the same arithmetic inputs as in [the numerical consistency test](RAW.md). By “fixed degree” we mean that we keep the same real coordinate supplied by the arithmetic structure. We show that a particular formal implication fails. We do not identify the algorithm constructed below for this test with the Kummer composite specified on [page 161 of IUT III](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=161).
 
-记 $A$ 为一个 $\mathcal F^{\Vdash\blacktriangleright\times\mu}$-prime-strip，全局实化范畴为 $C$，$Q<0$ 为其 pilot object 在给定 Picard 实线中的次数。考虑下面三项资料。
+## 1. The claim and the inference under examination
 
-1. 固定输入 $A$、确定其算术次数的结构以及一条原有胶合 $g:T\longrightarrow A$。同构组成的集合可取为两个对象之间的全体同构。
-2. 有构造对任一中间同构副本都可执行，在输入值仍为 $Q$ 的条件下仍可执行，给出经满同构联系到输入的输出。
-3. 输出用同一 Picard 实线比较，读数集为向下闭的 $S=(-\infty,b]$。
+Let $`A`$ be an $`\mathcal F^{\Vdash\blacktriangleright\times\mu}`$-prime-strip, let $`C`$ be its global realified category, and let $`Q<0`$ be the degree of its pilot object on the given Picard real line. Consider the following three conditions.
 
-**仅这三项不能推出 $Q\in S$。** 事实上对任何 $c>1$，可以取 $b=cQ$。即使加上一个原生负标记 $c_0 Q$ 必须位于 $S$ 内的条件，只要 $c_0\ge c$ 即可。本节以下给出同构、满同构、固定胶合的具体构造。在第 4 节另给出实际局部域、张量、区域、取包和行列式的实例。任意额外条件，尤其输出必须恰由原文特殊评价产生，仍须单独检查。
+1. Fix the input $`A`$, the structure determining its arithmetic degree, and an existing gluing $`g:T\longrightarrow A`$. The collection of isomorphisms between two objects may be taken to be the full set of such isomorphisms.
+2. A construction can be carried out with any isomorphic copy of an intermediate object. It can still be carried out when the input value is fixed at $`Q`$. The output is related to the input by a full poly-isomorphism, meaning the full set of isomorphisms between them.
+3. The outputs are compared on the same Picard real line. Their values form a downward-closed set $`S=(-\infty,b]`$.
 
-检验这条推理的依据为 [III 第 182 页 (xi-b)、(xi-c)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=182) 的暂时遗忘 Θ 具体构造、第 183 页的同一实线比较，以及[第 184 页 (xi-e) 与 (xi-f)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=184) 的固定输入下可执行和输出覆盖输入。若把“相容”直接定义为同一实数满足两项条件，本文第 1–3 项就比这种定义弱。此时仍要给出在取商后保住同一实数的独立证明。
+**These three conditions alone do not imply $`Q\in S`$.** In fact, for any $`c>1`$ one can take $`b=cQ`$. Even if we also require an original negative marking $`c_0 Q`$ to belong to $`S`$, it suffices to have $`c_0\ge c`$. Below we construct the isomorphisms, the full sets of isomorphisms, and the fixed gluing explicitly. Section 4 gives a further example using actual local fields, tensors, regions, hulls, and determinants. Any additional requirement still needs a separate check, in particular the requirement that the output arise from the precise evaluation specified in the original text.
 
-## 2　真正的 prime-strip 同构
+The motivation for this test comes from the temporary suppression of the concrete construction of Θ in [IUT III, p. 182, (xi-b) and (xi-c)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=182), the comparison on the same real line on page 183, and the passage on [page 184, (xi-e) and (xi-f)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=184) from the ability to perform the construction for a fixed input to the assertion that the output range covers the input. If “compatibility” is defined to mean that the same real number satisfies both constraints, then conditions 1–3 above are weaker than that definition. In that case one still needs an independent proof that passage to the quotient preserves the same real number.
 
-依 [I 定义 5.2(iv)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=134)、[II 定义 4.9(viii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf#page=158)，把资料记为
-$$A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v)_v).$$
-其中 $\rho_v$ 是从全局实除子在 $v$ 的射线到局部实化除子射线的拓扑幺半群同构。取 $t>0$，设
-$$D_t A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v/t)_v).$$
-**所有**位置都按同一个 $t$ 调整，包括有限好位。全局用原来的范畴，各局部 $L_v$ 均用原件，特别保留局部基本群、劈裂、单位模和相应 Kummer 结构。
+## 2. Isomorphisms of prime-strips
 
-在 [Frobenioids I 定理 5.2(i) 与命题 5.3](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Geometry%20of%20Frobenioids%20I.pdf#page=100) 的实化模型中，定义
-$$H_t(X,\alpha)=(X,t\alpha),\qquad
- H_t(n,f,D,u)=(n,f,tD,tu).$$
-这里 $n$ 为 Frobenius 次数，$f$ 为底态射，$D$ 为有效零除子，$u$ 在主除子的实线性张成中。箭头条件 $n\alpha+D=f^*\beta+u$ 和复合公式在同乘 $t$ 后严格保持。实线性张成保证 $tu$ 合法，逆为 $H_{1/t}$。素点标号不变。因 $(\rho_v/t)H_t=\rho_v$，得到真正的资料同构
-$$h_{t,A}=(H_t,\mathrm{id}_{L_v}): A\overset{\sim}{\longrightarrow}D_t A.$$
-这也证明定义 5.2(iv)(f) 所需的标准型条件。一般呈现可以搬到模型上做，再搬回。若 $u:A\to A'$ 为任一同构，令 $D_t u=h_{t,A'}u h_{t,A}^{-1}$。这给出函子和自然同构，合成给相应的全部同构集之间的双射。无需在所选范畴呈现中预设任意同构和缩放严格交换。
+Following [IUT I, Definition 5.2(iv)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=134) and [IUT II, Definition 4.9(viii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf#page=158), write the data as
 
-局部坏位原始生成元未变。把它们沿新的 $\rho_v$ 的逆送回全局，各乘了 $t$，故在同一个 $C$ 的同一次数坐标下标记变成 $tQ$。[III 注记 2.4.2(iii)–(vi)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=89) 可直接复核此事，所有局部比值 $r_v^\blacktriangleright$ 不动，$\eta$ 变成 $t\eta$。该注记专门讨论同一个有序 Picard 群上不同负标记的比较。若把次数坐标本身也沿同构推前，则新的函数为 $\deg/t$，读到的仍然是 $Q$。两种比较在这里完全明确。
+```math
+A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v)_v).
+```
 
-[II 推论 4.10(v)，第 160–161 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf#page=160) 对其所讨论的链接给出正实数轨道相容性，其中的正实数作用正是乘算术次数。[Frobenioids I 定理 6.4(ii)–(iv)](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Geometry%20of%20Frobenioids%20I.pdf#page=114) 则区分实化、由完美化而来、由未实化的算术范畴而来的等价。三者容许的倍数依次为正实数、至多正有理数、仅 1。
+Here $`\rho_v`$ is an isomorphism of topological monoids from the ray at $`v`$ in the global real divisor space to the local realified divisor ray. For $`t>0`$, put
 
-## 3　固定胶合和一族输出
+```math
+D_t A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v/t)_v).
+```
 
-固定 $g$，用全部 $t\ge c$。取
-$$r_t=h_{t,A}g=D_t(g)h_{t,T}.$$
-每个 $t$ 都有 $h_{t,A}^{-1}r_t=g$。同样的公式给出对所有代表的等变性，可同时作用于中间对象和已有箭头。若固定一个给出刚化的剧场 $E$，其 q 端为 $A(E)$，则对任一带有满同构到 $A(E)$ 的输入 $X$，可取 $D_t A(E)$ 作输出并保留从 $X$ 到该输出的全部同构。将输入限制到 $X=A(E)$ 后仍是同一输出。这个操作只用已给剧场中的 q 端和上述资料同构。原来的 $g$ 始终固定，局部结构同样如此。两边的构造在所给同构下可交换地写出。这里测试的是限制输入和同构相容的形式要求，参照[作者 2026 年 4 月讲义第 9–11 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Formalization%20of%20IUT%20(2026-04).pdf#page=10) 的第四组三角形。
+Use the same $`t`$ at **every** place, including finite places of good reduction. Keep the original global category and each local object $`L_v`$ unchanged. In particular, the local fundamental groups, splittings, unit modules, and corresponding Kummer structures are preserved.
 
-输出标记在固定实线上的集合为 $\{tQ:t\ge c\}=(-\infty,cQ]$。它不含 $Q$。该构造没有把 $H_t$ 当作固定了所有 $\rho_v$ 的同一个 $A$ 的自同构。若再要求经同构返回后用**返回过的标记**读数，当然读到 $Q$。此时还须证明这个读数在对原区域先取包再取行列式所得的向下闭区间里，这正是原来的任务。
+In the realified model of [The Geometry of Frobenioids I, Theorem 5.2(i) and Proposition 5.3](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Geometry%20of%20Frobenioids%20I.pdf#page=100), define
 
-## 4　在真实局部张量空间上实现输出区间
+```math
+H_t(X,\alpha)=(X,t\alpha),\qquad
+ H_t(n,f,D,u)=(n,f,tD,tu).
+```
 
-取 [RAW.md](RAW.md) 的任一组输入和 $\ell=6000000001$。此处作为显式试验，**指定**一次新的允许像规则，要检验它能否通过上面的定性条件。有限位取 $M_{p,j}=I_p^{\otimes(j+1)}$，其中 $I_p=(2p)^{-1}\log_p O_{K_v}^{\times}$。在坏位选 $\theta_{p,j}$ 为 $\widehat q^{j^2}$，$\widehat q$ 是 Tate 参数的一个 $2\ell$ 次根。好位取 $\theta=1$。令
-$$P_{p,j}=\bigcup_{g M_{p,j}=M_{p,j}}g\left(\theta_{p,j} M_{p,j}\right),$$
-其中乘法只在指定的一槽，$g$ 遍历全部线性保格自同构。也可把标号置换、单位根和不同指定槽的结果一并收入。好位时 $P=M$。由 $O_{K_v}\subseteq I_p$，每处均收入未加歧义的普通整数张量乘 $\theta$。坏位的 $I_p=\mathfrak m^{1-e}$ 是分式理想，故
-$$P_{p,j}=p^{\lfloor\lambda_{p,j}\rfloor}M_{p,j}.$$
-确实，除去右端的 $p$ 幂后，左端剩余格在 $M$ 内且含本原向量，保格群在本原向量上传递，原来的子格又对 $\mathbb Z_p$ 乘法封闭。无穷位取张量内积下半径 $\pi^{j+1}$ 的球。这些原区域都是紧的。除有限多处外是标准整格，按 [SCOPE.md 第 2–3 节](SCOPE.md) 先并后包，再按权取行列式，得次数 $b$，已除去共同的正幂。由 [HULL_ORDER.md 式 (1)](HULL_ORDER.md) 及 RAW.md 第 7 节，
-$$
+Here $`n`$ is the Frobenius degree, $`f`$ is the base morphism, $`D`$ is the effective divisor of zeros, and $`u`$ belongs to the real linear span of the principal divisors. Scaling by $`t`$ preserves the arrow condition $`n\alpha+D=f^*\beta+u`$ and the composition formula exactly. Since the span is real linear, $`tu`$ is admissible. The inverse is $`H_{1/t}`$. The prime labels are unchanged. Since $`(\rho_v/t)H_t=\rho_v`$, we obtain an isomorphism of the data
+
+```math
+h_{t,A}=(H_t,\mathrm{id}_{L_v}): A\overset{\sim}{\longrightarrow}D_t A.
+```
+
+This also establishes the standard form condition required by Definition 5.2(iv)(f). For a general presentation, one can transport the data to the model, carry out the construction, and transport the result back. For any isomorphism $`u:A\to A'`$, set $`D_t u=h_{t,A'}u h_{t,A}^{-1}`$. This defines a functor and a natural isomorphism. Composition induces bijections between the corresponding full sets of isomorphisms. We need not assume that arbitrary isomorphisms commute strictly with scaling in the chosen presentation of the category.
+
+The original local generators at bad places are unchanged. Sending them back to the global object via the inverses of the new maps $`\rho_v`$ multiplies each by $`t`$. Thus the marking in the same degree coordinate of the same $`C`$ becomes $`tQ`$. One can check this directly in [IUT III, Remark 2.4.2(iii)–(vi)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=89). All local ratios $`r_v^\blacktriangleright`$ remain unchanged, and $`\eta`$ becomes $`t\eta`$. That remark specifically discusses the comparison of distinct negative markings on the same ordered Picard group. If we also push the degree coordinate itself forward along the isomorphism, the new function is $`\deg/t`$ and the resulting value remains $`Q`$. Both ways of comparing the values are explicit here.
+
+[IUT II, Corollary 4.10(v), pp. 160–161](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf#page=160) gives compatibility with positive real orbits for the links considered there. The positive real action is precisely multiplication of the arithmetic degree. [The Geometry of Frobenioids I, Theorem 6.4(ii)–(iv)](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Geometry%20of%20Frobenioids%20I.pdf#page=114) distinguishes equivalences at the level of realification, those induced by perfection, and those induced by the arithmetic category before realification. The allowed factors are, respectively, arbitrary positive real numbers, at most positive rational numbers, and only 1.
+
+## 3. A fixed gluing and a family of outputs
+
+Fix $`g`$ and let $`t`$ range over all $`t\ge c`$. Put
+
+```math
+r_t=h_{t,A}g=D_t(g)h_{t,T}.
+```
+
+For every $`t`$ we have $`h_{t,A}^{-1}r_t=g`$. The same formula gives equivariance for all representatives and can be applied simultaneously to intermediate objects and existing arrows. Fix a theater $`E`$ that supplies a rigidification and write $`A(E)`$ for its q-side. For any input $`X`$ equipped with a full poly-isomorphism to $`A(E)`$, we may take $`D_t A(E)`$ as output and retain all isomorphisms from $`X`$ to that output. Restricting the input to $`X=A(E)`$ still gives the same output. This operation uses only the q-side of the given theater and the isomorphism of data above. The original $`g`$ and all local structures remain fixed throughout. The constructions on the two sides form a commutative diagram under the given isomorphisms. We are testing the formal requirements of restricting the input and respecting isomorphisms. Compare the fourth group of triangles in [the author’s April 2026 lecture notes, pp. 9–11](https://www.kurims.kyoto-u.ac.jp/~motizuki/Formalization%20of%20IUT%20(2026-04).pdf#page=10).
+
+The set of output markings on the fixed real line is $`\{tQ:t\ge c\}=(-\infty,cQ]`$. It does not contain $`Q`$. In this construction we never treat $`H_t`$ as an automorphism of the same $`A`$ with every $`\rho_v`$ fixed. If we additionally require transport back along the isomorphism and then take the value of **the marking transported back**, we of course recover $`Q`$. We must then show that this value belongs to the downward-closed interval obtained by taking the hull of the original region and then its determinant. That is precisely the original problem.
+
+## 4. Realizing the output interval in actual local tensor spaces
+
+Use either input from [the numerical consistency test](RAW.md) with $`\ell=6000000001`$. For this explicit test we **specify a new rule** for the admissible images and ask whether it satisfies the qualitative conditions above. At a finite place take $`M_{p,j}=I_p^{\otimes(j+1)}`$, where $`I_p=(2p)^{-1}\log_p O_{K_v}^{\times}`$. At a bad place take $`\theta_{p,j}`$ to be $`\widehat q^{j^2}`$, where $`\widehat q`$ is a $`2\ell`$-th root of the Tate parameter. At a good place take $`\theta=1`$. Set
+
+```math
+P_{p,j}=\bigcup_{g M_{p,j}=M_{p,j}}g\left(\theta_{p,j} M_{p,j}\right),
+```
+
+where multiplication takes place in one specified tensor factor and $`g`$ ranges over all lattice-preserving linear automorphisms. We may also include the results of permuting labels, multiplying by roots of unity, and choosing different tensor factors. At good places $`P=M`$. Since $`O_{K_v}\subseteq I_p`$, the set at each place contains the ordinary tensor product of rings of integers multiplied by $`\theta`$ before introducing any indeterminacies. At a bad place $`I_p=\mathfrak m^{1-e}`$ is a fractional ideal, so
+
+```math
+P_{p,j}=p^{\lfloor\lambda_{p,j}\rfloor}M_{p,j}.
+```
+
+Indeed, after dividing out the power of $`p`$ on the right, the lattice generating the union on the left lies in $`M`$ and contains a primitive vector. The lattice-preserving group acts transitively on primitive vectors, and the original sublattice is closed under multiplication by $`\mathbb Z_p`$. At infinity take the ball of radius $`\pi^{j+1}`$ for the tensor product inner product. These initial regions are all compact and are the standard integral lattices at all but finitely many places. Following [Sections 2–3 of SCOPE.md](SCOPE.md), take the union, form the hull, and then take the weighted determinant. Write $`b`$ for the degree after dividing out the common positive power. By [equation (1) of HULL_ORDER.md](HULL_ORDER.md) and Section 7 of RAW.md,
+
+```math
  c_0Q\ \le b\ \le U+A'\log(2)/2\ <Q<0,\qquad
  c_0=\overline{j^2}=\ell(\ell+1)/12.
-$$
-左侧只用原生各处普通整数张量的分量包，在坏位有次数 $-\lambda_{p,j}\log p$，在好位有次数 0。无穷位至少有单位球的分量包。右侧使用完整保格群的上界，保留额外无穷位误差。若先在固定坐标作[共同上界定理](SCOPE.md)所列的更多操作，保留原输入且末端仍取一次包，上式仍成立。
+```
 
-令有限处不变，全部无穷包的半径同乘 $\exp(-x)$，$x\ge0$。按 [III 命题 3.9](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=115) 的归一化，新次数恰为 $b-x$。这样得到的是真实子包，最大者仍是 $x=0$ 的包。其行列式有向最大者的结构箭头，在 DESCENT.md 第 3 节的标准连通分支中。由同一个全局 $C$ 中同次即同构，将每一个与第 3 节 $t=(b-x)/Q$ 的标记配对即可。若清除了权重分母，则比较相同正幂。$t$ 的范围正是 $[b/Q,\infty)$，而 $b/Q>1$。**这里连全部实际子包的输出次数都不能覆盖 $Q$。** 其中只有最大包被要求收入全部原生输入。
+The lower bound uses only the componentwise hulls of the original ordinary integral tensors at each place. They have degree $`-\lambda_{p,j}\log p`$ at bad places and degree 0 at good places. At infinity the hull contains at least the componentwise hull of the unit ball. The upper bound uses the estimate for the full lattice-preserving group and retains the extra allowance at infinity. The same inequalities hold if we first perform further operations in fixed coordinates as listed in the [common upper bound theorem](SCOPE.md), provided that we retain the original input and still take the hull just once at the end.
 
-此例在刚化的剧场副本中按同一公式重算，改变保格代表不影响取并。这里用全局 Picard 类配对，未声称每处原始除子的系数逐个相等，也未把局部算术环的选择推广成在遗忘算术结构后对任意向量仍然良定义的等式。这个例子允许完全一般的保格群，同时对乘子的插入和取包顺序作了具体选择。若原算法的输出在此范围外，例子没有排除它。
+Leave all finite places unchanged and multiply the radii of all archimedean hulls by $`\exp(-x)`$, with $`x\ge0`$. Under the normalization in [IUT III, Proposition 3.9](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=115), the new degree is exactly $`b-x`$. These are actual subhulls, the largest still being the hull at $`x=0`$. Their determinants have structure arrows to the determinant of the largest hull and lie in the standard connected component of Section 3 of DESCENT.md. In the same global category $`C`$, equal degrees imply isomorphism. We can therefore pair each determinant with the marking in Section 3 for $`t=(b-x)/Q`$. If the denominators of the weights have been cleared, compare equal positive powers. The range of $`t`$ is precisely $`[b/Q,\infty)`$, with $`b/Q>1`$. **Even the output degrees of all the actual subhulls together fail to cover $`Q`$ in this example.** Only the largest hull is required to contain all the original inputs.
 
-## 5　反对意见和精确判据
+The same formulas apply in rigidified copies of the theater. Changing the lattice-preserving representatives leaves the union unchanged. The pairing here uses global Picard classes. We make no claim that the coefficients of the original divisors agree place by place. Nor do we extend the choice of local arithmetic rings to an identity that would remain well defined on arbitrary vectors after forgetting the arithmetic structure. This example allows the full lattice-preserving group but makes specific choices about the insertion of the multiplier and the order of taking hulls. It does not rule out outputs of the original algorithm outside this range.
 
-**原算法有具体来源。** [III 第 160–161 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=160) 要求 IPL 由注记 3.10.2 图中确切的逆箭头、Kummer 及评价复合得到。[第 141–144 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=141) 要求经过规定的取包、竖向校正等步骤后，在形式商的意义下闭合。第 2 节的同构给出了相关范畴内完整的伸缩自由度。第 4 节按规定顺序给出了可比的负读数。两者没有证明这个伸缩就是指定复合的效果，也没有证明上述局部集合穷尽所有 log-Kummer 可能像。第 3 节的共轭保持既有图表，未将新添加的伸缩视为原图表内一条未标出的 Kummer 箭头。[第 164–166 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=164) 和[第 185 页 (xi-h)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=185) 已特别警告，不能用任意高次 Θ 函数替代原有的第一幂。
+## 5. Objections and a precise criterion
 
-**一个有限好位就足够。** 对一条比较同构 $\psi:A\to A'$，取任一有限好位的局部本原元 $1_v$，令
-$$d_v(A)=\deg(\rho_v^{-1}(1_v))>0.$$
-局部除子幺半群 $\mathbb N$ 的同构固定 $1$，故按第 2 节的比例唯一性，所有这些比值
-$$c(\psi)=d_v(A')/d_v(A)$$
-均相同，并等于两端 pilot 标记之比。于是只须有一项真实输出，其中一个好位这个数不增加，即 $c(\psi)\le1$，便有 $Q\le c(\psi)Q\le b$。保住任一这样的数更会强制 $c(\psi)=1$。原结构中确有标准归一化，见 [I 例 3.5(i)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=84)。若比较同构提升成同原有实化交换的未实化算术范畴等价，定理 6.4(iv) 也给出倍数 1。应当检验这个条件在指定复合和固定次数读数下能否成立。第 4 节的每一次重构都违反这一条件。
+**The original algorithm has a specific source.** [Pages 160–161 of IUT III](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=160) require IPL to arise from the composition of the precise inverse arrows, Kummer maps, and evaluation maps in the diagram of Remark 3.10.2. [Pages 141–144](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=141) require the loop to close in the sense of the formal quotient after the prescribed steps of taking hulls, making vertical corrections, and so on. The isomorphisms in Section 2 exhibit the full freedom to scale in the relevant category. Section 4 gives comparable negative values in the specified order of operations. Neither argument shows that the specified composite effects this scaling or that the local sets above exhaust all possible log-Kummer images. The conjugation in Section 3 preserves existing diagrams. We do not treat the additional scaling as an unmarked Kummer arrow in the original diagram. [Pages 164–166](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=164) and [page 185, (xi-h)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=185) specifically warn against replacing the original first power of the Θ-function by an arbitrary higher power.
 
-**同一输入与同一个待定值。** [III 第 188–191 页 (citw)、(fitw)、(etoy)、(ftoy)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=188) 讨论带不同标记的两项陈述如何传到同一实线。在原文的强读法下，若同一变量 $z$ 同时满足 $z=Q$ 与 $z\in S$，结论当然成立。按前面构造，固定同一 $X$，$f(X)=Q$ 和 $r_t(X)\in S$ 可以同时成立，两边都是同一条实线上的次数，仍缺少从两项读数到同一变量的理由。[作者后续论述第 152–155、159–160 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Essential%20Logical%20Structure%20of%20Inter-universal%20Teichmuller%20Theory.pdf#page=152) 的固定胶合与覆盖同样须区分。若在形式商后还能把同一 q 标记送到真正的输出下段，问题就解决了。仅能将两个都属于输出下段的候选识别，则还需证明 q 标记本身有这样的候选。
+**One finite place of good reduction suffices.** For a comparison isomorphism $`\psi:A\to A'`$, take the local primitive element $`1_v`$ at any finite place of good reduction and set
+
+```math
+d_v(A)=\deg(\rho_v^{-1}(1_v))>0.
+```
+
+An isomorphism of the local divisor monoid $`\mathbb N`$ fixes $`1`$. By the uniqueness of the scaling factor in Section 2, the ratios
+
+```math
+c(\psi)=d_v(A')/d_v(A)
+```
+
+are therefore the same at all these places and equal the ratio of the two pilot markings. It suffices to find a single actual output for which this degree does not increase at one good place, so that $`c(\psi)\le1`$. We then have $`Q\le c(\psi)Q\le b`$. Preserving any one of these degrees exactly forces $`c(\psi)=1`$. The original structure does have a standard normalization, as shown in [IUT I, Example 3.5(i)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=84). If the comparison isomorphism lifts to an equivalence of the arithmetic categories before realification that commutes with the original realification, Theorem 6.4(iv) likewise gives a factor of 1. The question is whether this condition can hold for the specified composite when degrees are read in the fixed coordinate. Every reconstruction in Section 4 violates this condition.
+
+**The same input and the same unknown value.** [IUT III, pp. 188–191, (citw), (fitw), (etoy), and (ftoy)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=188) discusses how two statements with different markings are transferred to the same real line. On the strong reading of the text, if the same variable $`z`$ satisfies both $`z=Q`$ and $`z\in S`$, the conclusion follows immediately. In the construction above we can fix the same $`X`$ and have both $`f(X)=Q`$ and $`r_t(X)\in S`$. Both values are degrees on the same real line, but we still need a reason to identify the two values with a single variable. The same distinction between fixed gluing and coverage is needed in [the author’s subsequent discussion, pp. 152–155 and 159–160](https://www.kurims.kyoto-u.ac.jp/~motizuki/Essential%20Logical%20Structure%20of%20Inter-universal%20Teichmuller%20Theory.pdf#page=152). If, after taking the formal quotient, one can still map the same q-marking into the actual downward-closed interval of outputs, the problem is solved. If one can identify only two candidates already in that interval, one must still show that the q-marking itself has such a representative.

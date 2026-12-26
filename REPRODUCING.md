@@ -1,29 +1,31 @@
-# 如何复算
+# Reproducing the calculations
 
-所有命令从仓库根目录执行。使用 Python 3.10 或更新版本，打开断言。请勿使用优化开关或设置 PYTHONOPTIMIZE。主算例的输入和验证代码都在仓库里，运行时无需下载数据库。
+**English** · [简体中文](REPRODUCING.zh-CN.md) · [English index](README.md) · [Research report](REPORT.md)
 
-## 1　核对首页表格
+Run all commands from the repository root with Python 3.10 or later and assertions enabled. Leave `PYTHONOPTIMIZE` unset and avoid Python optimization flags. The repository includes the inputs and verification code for the main examples. No database download is required.
+
+## 1. Check the table in the README
 
 ~~~sh
 python3 -B raw_margin.py
 python3 -B direct.py
 ~~~
 
-[raw_margin.py](raw_margin.py) 逐行输出输入名、两个布尔参数、坏位项、其余项和合计。合计含额外容差。参数与 [RAW.md 第 6、7 节](RAW.md) 的记号关系如下。
+For each parameter combination, [raw_margin.py](raw_margin.py) prints the input label, two Boolean flags, the contribution from the bad places, the remaining terms, and the total. The total includes an extra allowance. The table matches the flags to the notation in [Sections 6 and 7 of RAW.md](RAW.md).
 
-| 输入 | half | tame5 | $f$ | $C_5$ | 合计上界 |
+| Input | half | tame5 | $`f`$ | $`C_5`$ | Upper bound on the total |
 |---|---|---|---:|---:|---:|
-| A | True | False | $1/2$ | $43/12$ | −0.3015477 |
-| B | False | True | $1$ | $2$ | −1.3935311 |
-| B | True | True | $1/2$ | $2$ | −5.1268644 |
+| A | True | False | $`1/2`$ | $`43/12`$ | −0.3015477 |
+| B | False | True | $`1`$ | $`2`$ | −1.3935311 |
+| B | True | True | $`1/2`$ | $`2`$ | −5.1268644 |
 
-程序把上界向上取到七位小数。[报告](REPORT.md)进一步放宽至六位。程序还会输出替代的数域与参数设置。例如 B 组在两个参数都取 False 时得到 +1.1547455，这一估计不足以判断差额的符号。
+The program rounds upper bounds upward to seven decimal places. The [report](REPORT.md) relaxes them further by rounding upward to six places. The output also covers alternative number fields and parameter choices. For example, setting both flags to `False` for B gives +1.1547455. This upper bound leaves the sign of the difference undetermined.
 
-[direct.py](direct.py) 检验的是 [DIRECT.md](DIRECT.md) 给定的像范围。第一组固定素数、未使用较强扭点估计的两行合计为 −0.2985204 和 −0.3255604。两段程序都只检查公式的算术，前提依赖下一节和文中的推导。
+[direct.py](direct.py) checks the range of possible images specified in [DIRECT.md](DIRECT.md). The first pair of rows uses a fixed prime and omits the stronger torsion-point estimate. The totals are −0.2985204 and −0.3255604. Both scripts check only the arithmetic in the formulas. The assumptions behind those formulas require the checks in the next section and the arguments in the research notes.
 
-## 2　从输入核验 A、B
+## 2. Verify A and B from the inputs
 
-使用支持 128 位整数的 C++17 编译器，例如 GCC 或 Clang。先核对 17 个点、局部计算和[四次倍点高度界](HEIGHT_ALT.md)，再编译两套筛程序做对照。
+Use a C++17 compiler with 128-bit integer support, such as GCC or Clang. First check the 17 points, the local computations, and the [height bounds obtained by four successive doublings](HEIGHT_ALT.md). Then compile both sieve implementations and run the controls.
 
 ~~~sh
 python3 -B raw_data.py
@@ -36,22 +38,22 @@ TMPDIR="$PWD/.work" c++ -O3 -Wall -Wextra -std=c++17 independent_support.cpp -o 
 python3 -B raw_controls.py
 ~~~
 
-macOS 上的 Clang 如遇模块缓存问题，可在两条编译命令中加 -fno-modules。四次倍点所得上界应分别为 4404589115 和 10990293576。对照程序应在两套筛中都检出四个预设异常，并对 A、B 各核查 9588 个小素数。控制程序本身应正常退出。
+If Clang on macOS encounters module cache problems, add `-fno-modules` to both compilation commands. The four doublings should yield upper bounds of 4404589115 for A and 10990293576 for B. The control script should confirm that both sieves detect all four deliberately introduced exceptions. It should also check 9588 small primes for each input and exit successfully.
 
-### 全区间筛查
+### Sieve the full interval
 
-以下为长时间计算。两套程序共用输入，各自采用不同的算术实现。请显式指定两组。
+These calculations can take several hours. The two programs share the same inputs and implement the arithmetic independently. Specify both inputs explicitly.
 
 ~~~sh
 python3 -B raw_support.py A B
 python3 -B independent_support.py A B
 ~~~
 
-- 对每个输入，第一套应输出 PASS 100001 60000000011 2524028563，第二套应输出 OK 100001 60000000011 2524028563。组名在行首。两个脚本都应以状态码 0 退出。
-- 这一步核验 [RAW.md 第 4 节](RAW.md) 的支撑条件。此前每个输入每套筛耗时约 1.9 至 2.6 小时。运行记录与区间端点见同文第 9 节。
-- 如需独立检查七次倍点高度，另运行 [raw_height.py](raw_height.py)。可使用 gmpy2 加速。另有一套较早的输入，见 [CERTIFICATE.md](CERTIFICATE.md)，使用的假设和编译目标不同。
+- For each input, the first script should print `PASS 100001 60000000011 2524028563` and the second should print `OK 100001 60000000011 2524028563`, each preceded by the input label on the same line. Both scripts should exit with status 0.
+- This step checks the support condition in [Section 4 of RAW.md](RAW.md). Previous runs took about 1.9 to 2.6 hours per input per sieve. Section 9 of the same document records the runs and the interval endpoints.
+- For an independent height check using seven successive doublings, run [raw_height.py](raw_height.py). The optional `gmpy2` package speeds up this computation. [CERTIFICATE.md](CERTIFICATE.md) describes an earlier set of inputs with different assumptions and build targets.
 
-### 辅助素数区间与替代条件
+### Auxiliary primes and alternative assumptions
 
 ~~~sh
 python3 -B direct.py --sieve
@@ -59,11 +61,11 @@ python3 -B family.py --sieve
 python3 -B pressure.py --sieve
 ~~~
 
-这三条命令重数辅助素数，分别对应[直接估计](DIRECT.md)、[同一曲线的参数族](FAMILY.md)与[单个好位的估计](PRESSURE.md)。省略 --sieve 只核对公式及预置的计数。辅助素数计数与前面的支撑条件是两项独立检查。
+These commands recount the auxiliary primes for the [direct estimate](DIRECT.md), the [parameter family on a fixed curve](FAMILY.md), and the [estimate at a single place of good reduction](PRESSURE.md), respectively. Omitting `--sieve` checks only the formulas and the preset counts. Counting auxiliary primes and checking the support condition above are independent tasks.
 
-## 3　Witt 幂图与单位作用
+## 3. Witt power maps and the action of units
 
-以下脚本使用 Python 标准库。每项只检验程序枚举的有限情形，通用推导请读[幂图阈值](POWERS.md)、[多项式环](POLYNOMIAL.md)、[分歧扩张](RAMIFIED.md)、[单位作用](EQUIVARIANCE.md)和[张量读数](TENSOR.md)。
+These scripts use the Python standard library. Each checks only the finite set of cases it enumerates. For the general arguments, see the [generation threshold](POWERS.md), [polynomial rings](POLYNOMIAL.md), [ramified extensions](RAMIFIED.md), [the action of units](EQUIVARIANCE.md), and [maps on tensor products](TENSOR.md).
 
 ~~~sh
 python3 -B witt_indices.py --check
@@ -76,19 +78,19 @@ python3 -B equivariance.py
 python3 -B tensor_check.py
 ~~~
 
-## 4　其他算例
+## 4. Additional examples
 
-- [GEN50](COMPACT.md) 的独立算术核验仅需 [compact.py](compact.py) 和 gmpy2。安装该依赖后运行下列命令。此例不要求 IV 的额外 Legendre 域条件。
-- [GEN41](ZHOU.md) 给出另一种显式不等式的检验。完整坐标程序 [full_point.py](full_point.py) 需要 gmpy2，耗时和内存占用较大。
-- [有理点搜索](SHARPNESS.md)中用到的部分候选检索程序需要 python-flint、numpy、gmpy2。复核 A、B 不需要运行搜索程序。
+- The standalone arithmetic check for [GEN50](COMPACT.md) requires only [compact.py](compact.py) and `gmpy2`. Install the package before running the command below. This example does not require the additional Legendre field condition in IUT IV.
+- [GEN41](ZHOU.md) tests another explicit inequality. The full coordinate calculation in [full_point.py](full_point.py) requires `gmpy2` and takes substantial time and memory.
+- Some programs used to [search for rational points](SHARPNESS.md) require `python-flint`, `numpy`, and `gmpy2`. You can verify A and B without running the search programs.
 
 ~~~sh
 python3 -B compact.py
 ~~~
 
-### 有理交比和有理 j 不变量
+### Rational cross-ratios and rational $`j`$-invariants
 
-在 Bash 或 Zsh 中运行。以下命令分别对应 [LEGENDRE.md](LEGENDRE.md) 和 [RATIONAL.md](RATIONAL.md)。Python 接收筛程序的标准输出，并检查行数和区间。
+Run these commands in Bash or Zsh. The two pipelines correspond to [LEGENDRE.md](LEGENDRE.md) and [RATIONAL.md](RATIONAL.md), respectively. The Python checkers read the standard output of the sieves and check the row counts and intervals.
 
 ~~~sh
 set -o pipefail
@@ -99,12 +101,12 @@ TMPDIR="$PWD/.work" c++ -std=c++17 -O3 -Wall -Wextra rational_sieve.cpp -o .work
 python3 -B rational_cases.py 1000000000000000 | .work/rational_sieve | python3 -B rational_check.py 73
 ~~~
 
-更大的有理 j 不变量枚举可改用下列参数。
+Use the following parameters for the larger enumeration of rational $`j`$-invariants.
 
 ~~~sh
 python3 -B rational_cases.py 1000000000000000000 | .work/rational_sieve | python3 -B rational_check.py 222
 ~~~
 
-## 5　复核的边界
+## 5. Scope of verification
 
-程序能发现输入、区间、计数或代数运算中的部分错误。它们不能决定 IUT 的原定义是否满足本稿采用的假设。读者可以从 [SCOPE.md](SCOPE.md) 与 [FIELDS.md](FIELDS.md) 开始逐项核查这些前提，再据此评估[主报告](REPORT.md)。
+The programs can catch some errors in inputs, intervals, counts, or algebraic operations. They cannot determine whether the original definitions in IUT satisfy the assumptions used here. Start with [SCOPE.md](SCOPE.md) and [FIELDS.md](FIELDS.md) to review those assumptions one by one before assessing the [main report](REPORT.md).
