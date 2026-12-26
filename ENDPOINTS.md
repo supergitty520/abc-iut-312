@@ -73,7 +73,7 @@
 ```
 若比较失败，又因 $`\Gamma_{\rm full}\ge\tfrac12\log\ell`$ 和 $`\beta<1/6`$，必有
 ```math
- 3\log\ell<U<24\big(C_b+M_b+\tfrac12\log2\big)/n.
+ 3\log\ell< U<24\big(C_b+M_b+\tfrac12\log2\big)/n.
 ```
 这同时界定 $`n,\ell`$。由于中间系数可能无限变化，不能直接从 $`U`$ 有界推出 $`h(x)`$ 有界。此时使用 HEIGHT.md 第 5 节已经得到的定次数上界、定 $`\ell`$ 结论，即可推出有限性。
 

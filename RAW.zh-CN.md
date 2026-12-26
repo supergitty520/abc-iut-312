@@ -38,7 +38,7 @@ $`Q`$ 表示望月新一的 $`-|\log(q)|`$，$`B_\Theta`$ 表示 $`-|\log(\Theta
 ```
 下文 B 组 $`f=1`$ 的一行只需把 (2a) 用于全部分歧位置，其他位置照第 29–30 页。
 
-**必要条件是 $`Q\le U`$。** 这两个端点全由通常的数域和局部域算术确定，已经消去抽象的 $`B_\Theta`$。为允许无穷处的整个 Hermitian 张量球相对于复直和范数有 $`2^{(n-1)/2}`$ 的半径因子，下文还把右端增至 $`U+\frac{A'}2\log 2`$，其中 $`A'=(\ell+1)/4=\operatorname{avg}(n-1)`$。
+**必要条件是 $`Q\le U`$。** 这两个端点全由通常的数域和局部域算术确定，已经消去抽象的 $`B_\Theta`$。为允许无穷处的整个 Hermitian 张量球相对于复直和范数有 $`2^{(n-1)/2}`$ 的半径因子，下文还把右端增至 $`U+\frac{A'}2\log 2`$，其中 $`A'=(\ell+1)/4=\mathrm{avg}(n-1)`$。
 
 这里检验的 (2) 在 IV 证明中出现于多次放宽之前。IV 定理 1.10 **最终陈述**中常数更大。即使 $`Q>U`$ 也不能直接否定那条终式。
 
@@ -49,7 +49,7 @@ $`Q`$ 表示望月新一的 $`-|\log(q)|`$，$`B_\Theta`$ 表示 $`-|\log(\Theta
  P=3305847422693,\quad R=1312719545984323365517,\quad
  D=7^3 PR,\quad B=432D,\quad\ell=6000000001 .
 ```
-三数 $`P,R,\ell`$ 都是素数，$`\ell\equiv1\bmod4`$，$`60\ell+1<P<R`$。有 $`B/16\equiv5\bmod8`$，$`B/27\equiv2\bmod9`$，$`B\equiv6\bmod25`$。$`B`$ 是辅助曲线的常数，与 $`B_\Theta`$ 区别。
+三数 $`P,R,\ell`$ 都是素数，$`\ell\equiv1\bmod4`$，$`60\ell+1< P< R`$。有 $`B/16\equiv5\bmod8`$，$`B/27\equiv2\bmod9`$，$`B\equiv6\bmod25`$。$`B`$ 是辅助曲线的常数，与 $`B_\Theta`$ 区别。
 
 在 $`w^2=t^3+B`$ 上，取下面 17 个有理数分别乘以 4 作为 $`t_i`$，取正的 $`w_i=\sqrt{t_i^3+B}`$。
 ```math
@@ -122,7 +122,7 @@ raw_data.py 对每个 $`p-1`$ 递归核验完整素因子集，再检查一个�
 ```math
  \widehat h\!\left(\sum v_i S_i\right)
  =\sum_i v_i(2v_i-\sum_k v_k)\widehat h(S_i)
- +\sum_{i<j}v_iv_j\widehat h(S_i+S_j),
+ +\sum_{i< j}v_iv_j\widehat h(S_i+S_j),
 ```
 依系数符号取区间上、下端点。raw_height.py 只用约分的整数、分数和带余项的对数估计。正下界排除了无穷远点。
 
@@ -144,7 +144,7 @@ raw_data.py 对每个 $`p-1`$ 递归核验完整素因子集，再检查一个�
 
 raw_support.py 对 $`11\le p\le100000`$ 直接用仿射弦切法，素数共 9588 个。后半段由 wide_support.cpp 运行分段埃氏筛，枚举每个素数，检查 Jacobian 坐标的 $`X,Z`$。取基点加权射影坐标 $`z_i`$ 的公倍数 $`Z_0=12180`$，将各基点换成整数坐标 $`(Z_0^2t_i,Z_0^3w_i)`$。在后半段各素数处这只是曲线同构，保持无穷远点和横坐标零的条件。
 
-第二段所用基数为 $`2^{64}`$，将 $`a`$ 存为 $`a2^{64}\bmod p`$。两数相乘后，求使 $`x+cp`$ 被 $`2^{64}`$ 整除的 $`0\le c<2^{64}`$，取商并按需再减一个 $`p`$。输入 $`x<p2^{64}`$，故中间和小于 $`2p2^{64}<2^{103}`$，用无符号 128 位整数足够。大坐标分成高低两个 64 位字，先逐个约化再相加。带符号二进位展开在使用前反向验证为输入的系数。各分段的高低端点覆盖全部奇数，程序另核实实际素数个数。
+第二段所用基数为 $`2^{64}`$，将 $`a`$ 存为 $`a2^{64}\bmod p`$。两数相乘后，求使 $`x+cp`$ 被 $`2^{64}`$ 整除的 $`0\le c<2^{64}`$，取商并按需再减一个 $`p`$。输入 $`x< p2^{64}`$，故中间和小于 $`2p2^{64}<2^{103}`$，用无符号 128 位整数足够。大坐标分成高低两个 64 位字，先逐个约化再相加。带符号二进位展开在使用前反向验证为输入的系数。各分段的高低端点覆盖全部奇数，程序另核实实际素数个数。
 
 独立的整数计数在所有 $`\lfloor N/i\rfloor`$ 及不超过 $`\sqrt N`$ 的整数上维护 $`c(x)`$，初值 $`x-1`$。按素数 $`p\le\sqrt N`$ 递增，对 $`x\ge p^2`$ 递减更新
 ```math
@@ -156,7 +156,7 @@ raw_support.py 对 $`11\le p\le100000`$ 直接用仿射弦切法，素数共 958
 ```math
 Y^2Z=X^3+B Z^3\pmod p.
 ```
-具体取 $`2^j<p<2^{j+1}`$，$`r=\lceil 2^{64+j}/p\rceil`$，对 $`0\le w<p^2`$ 取 $`q=\lfloor \lfloor w/2^j\rfloor r/2^{64}\rfloor`$。内层取整使未取整的商减少不到 $`2^j/p<1`$，倒数向上取整使之增加不到 $`2p/2^{64}`$。因此 $`-p<w-pq<2p`$，用无符号 64 位回绕区分负值后，加减一次 $`p`$ 即得。两套算法均只用整数作判定，计时用的浮点数不参与判定。
+具体取 $`2^j< p<2^{j+1}`$，$`r=\lceil 2^{64+j}/p\rceil`$，对 $`0\le w< p^2`$ 取 $`q=\lfloor \lfloor w/2^j\rfloor r/2^{64}\rfloor`$。内层取整使未取整的商减少不到 $`2^j/p<1`$，倒数向上取整使之增加不到 $`2p/2^{64}`$。因此 $`-p< w-pq<2p`$，用无符号 64 位回绕区分负值后，加减一次 $`p`$ 即得。两套算法均只用整数作判定，计时用的浮点数不参与判定。
 
 
 ## 5　IUT I 和 IV 的假设
@@ -195,7 +195,7 @@ $`M=F(\sqrt{8\sqrt B})`$ 在 $`\mathbb Q`$ 上正规，因 $`\sqrt B`$ 只变号
 
 在 $`K`$ 上取非零泛函 $`f:E_\lambda[\ell]\to\mathbb F_\ell`$。将乘 $`\ell`$ 的覆盖按 $`\ker f`$ 取中间商，原点上纤维全 $`K`$ 有理，故尖点分解群到这个循环商的像平凡。取原点上方的零作反演中心，再取符号商，以 $`\pm1`$ 的类标记尖点。由 [EtTh，定义 2.1 及命题 2.2，第 33–34 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=33)，得到所需的 $`(1,\ell\text{-tors})^\pm`$ 类型。
 
-在每个坏位先选 $`F`$ 中的提升。改变它到 $`K`$ 的提升时，$`\operatorname{Gal}(K/F)`$ 的作用可以将局部 Tate 商映射按上述泛函对齐，因 $`\mathrm{SL}_2`$ 对非零泛函传递。该局部商的核为 $`\mu_\ell`$，相应覆盖为 $`\mathbb G_m/q^{\ell\mathbb Z}\to\mathbb G_m/q^\mathbb Z`$，尖点按要求对应于 $`\pm1`$。每个坏位剩余特征为奇数，由 $`i\in F`$ 和 Weil 配对有 $`\mu_{12}\subset F`$。用 [EtTh 第 28 页定理 1.10(iii) 及注记 1.10.1(ii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=28) 的标准型所定的符号结构。投到 $`K_v^\times/(K_v^\times)^\ell`$ 时两个符号代表同一类，因为 $`\ell`$ 是奇数。局部使用 [EtTh，定义 2.5(i)，第 36 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=36) 指定的与符号结构相容的局部劈裂。对所有其他位置任选提升。这些选择互不制约，给出 [I 定义 3.1(d)–(f)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=62) 的覆盖、截面及尖点。对这些初始数据再按 [III 定义 3.8](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=112) 使用带不同标记的剧场副本及满链接。数值端点不依赖额外选定的单个同构。
+在每个坏位先选 $`F`$ 中的提升。改变它到 $`K`$ 的提升时，$`\mathrm{Gal}(K/F)`$ 的作用可以将局部 Tate 商映射按上述泛函对齐，因 $`\mathrm{SL}_2`$ 对非零泛函传递。该局部商的核为 $`\mu_\ell`$，相应覆盖为 $`\mathbb G_m/q^{\ell\mathbb Z}\to\mathbb G_m/q^\mathbb Z`$，尖点按要求对应于 $`\pm1`$。每个坏位剩余特征为奇数，由 $`i\in F`$ 和 Weil 配对有 $`\mu_{12}\subset F`$。用 [EtTh 第 28 页定理 1.10(iii) 及注记 1.10.1(ii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=28) 的标准型所定的符号结构。投到 $`K_v^\times/(K_v^\times)^\ell`$ 时两个符号代表同一类，因为 $`\ell`$ 是奇数。局部使用 [EtTh，定义 2.5(i)，第 36 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=36) 指定的与符号结构相容的局部劈裂。对所有其他位置任选提升。这些选择互不制约，给出 [I 定义 3.1(d)–(f)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=62) 的覆盖、截面及尖点。对这些初始数据再按 [III 定义 3.8](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=112) 使用带不同标记的剧场副本及满链接。数值端点不依赖额外选定的单个同构。
 
 这里只用原系列给出的存在性构造。由 [I 定义 3.6](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=87) 对例 3.2–3.5 的模型作组织，分别用例 4.3–4.4、例 6.2–6.3 和定义 5.5、6.11 构造两种桥。由 [I 推论 5.6(iii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=154) 和 [I 推论 6.12(ii) 及注记 6.12.2(ii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=173) 取非空的选择并粘合。取 $`\mathbb Z^2`$ 个带不同标号的副本，参照 [III 注记 3.11.1(vii)–(viii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=164)。[III 命题 1.3](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=42) 给竖边，[II 推论 4.10(iii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf#page=160)、II 定义 4.9(vi)、III 命题 3.7(iii) 和定义 3.8(ii)–(iii) 给横边。按 [III 注记 1.4.1(i)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=46)，无须另要求方块交换。若质疑这些先行构造本身，本文的结论以它们成立为前提，未对整套前置理论另行逐命题证明。
 
@@ -340,7 +340,7 @@ $`A'=(\ell+1)/4`$。以下用横线表示 $`1\le j\le m`$ 上的普通平均。�
 
 两组都已通过 (4)。对上表中任一行，有
 ```math
- U+\tfrac12 A'\log2<Q .
+ U+\tfrac12 A'\log2< Q .
 ```
 于是 $`Q\le B_\Theta`$ 和 (2) 不可能同时成立。这是**一个对两篇论文间推理链的检验**。即使不同意某种对“可能像”的具体解释，仍须回答同一个实数 $`B_\Theta`$ 怎样同时满足两个端点。
 

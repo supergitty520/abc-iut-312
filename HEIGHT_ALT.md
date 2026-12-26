@@ -49,7 +49,7 @@ python3 -B raw_height_alt.py
 ```math
  R_*=\max(|1-8s^3|,4|s(1+s^3)|).
 ```
-上界仍为 9。$`s\le0`$ 时第一项至少 1，$`0<s\le1/4`$ 时第一项至少 $`7/8`$，$`s\ge1/4`$ 时第二项至少 1。
+上界仍为 9。$`s\le0`$ 时第一项至少 1，$`0< s\le1/4`$ 时第一项至少 $`7/8`$，$`s\ge1/4`$ 时第二项至少 1。
 
 记 $`G=\gcd(f,g)>0`$，则有精确等式
 ```math
@@ -99,6 +99,6 @@ $`\sum_{j=r}^{\infty}1/(2\cdot4^{j+1})=1/(6\cdot4^r)`$
 ```math
  \widehat h\left(\sum_i v_i S_i\right)=
  \sum_i v_i(2v_i-s)\widehat h(S_i)
- +\sum_{i<j}v_i v_j\widehat h(S_i+S_j)
+ +\sum_{i< j}v_i v_j\widehat h(S_i+S_j)
 ```
 合并 (6)，各系数为负时交换所乘的区间端点。规范高度上下端分别向外取整。将未取整的上端代入 (3)，再向上取整，即得表中第三列。

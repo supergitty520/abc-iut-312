@@ -14,7 +14,7 @@
 ```math
  t_j(1-1/E)-\lceil a_j\rceil .\tag{1}
 ```
-确实 $`L=\pi^{1-E}O`$，$`1,p^{-\lceil a_j\rceil}\theta_j`$ 都在 $`L`$ 且模 $`pL`$ 非零，故格保持给出上界。该处没有 $`\mu_p`$，由 WILD.md 第 2 节或 GENERATOR.md 第 4、8 节，因 $`m+1<p`$，可用同一个群自同构把全部这些向量送到最低赋值。该纯张量在每个简单分量上都取到同一最低赋值，给出等号。
+确实 $`L=\pi^{1-E}O`$，$`1,p^{-\lceil a_j\rceil}\theta_j`$ 都在 $`L`$ 且模 $`pL`$ 非零，故格保持给出上界。该处没有 $`\mu_p`$，由 WILD.md 第 2 节或 GENERATOR.md 第 4、8 节，因 $`m+1< p`$，可用同一个群自同构把全部这些向量送到最低赋值。该纯张量在每个简单分量上都取到同一最低赋值，给出等号。
 
 在 [IV 命题 1.4(iii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20IV.pdf#page=13) 的容器取 $`I^*=\varnothing`$，$`d_I=t_j(1-1/E)`$，$`a_I=-b_I=t_j/E`$，则 $`\lfloor a_j-d_I-a_I\rfloor-b_I=\lfloor a_j\rfloor-t_j+t_j/E`$。保留取整给出 $`B_U`$ 的系数
 ```math
@@ -54,12 +54,12 @@
 对三元组 $`b^2+2c^6=a^3`$ 取 [OpenAI 的有效 abc](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L120-L150)。给定任意大的正整数 $`N`$，每个 $`\ell`$ 取 $`\varepsilon=\ell^{-N}`$，取 $`c`$ 使 $`a^3`$ 超过相应明确的高度阈值并且 $`\log c\ge \ell^{2N}`$。有
 ```math
  \frac{6\log c+O(1)}{1+\varepsilon}
- \le \log\operatorname{rad}(2abc)
- \le 5\log c+\log\operatorname{rad}(c)+O(1).
+ \le \log\mathrm{rad}(2abc)
+ \le 5\log c+\log\mathrm{rad}(c)+O(1).
 ```
 故
 ```math
- 0\le\log c-\log\operatorname{rad}(c)=O(\ell^{-N}\log c+1).
+ 0\le\log c-\log\mathrm{rad}(c)=O(\ell^{-N}\log c+1).
 ```
 $`v_p(c)\ge2`$ 的所有项即使计重数也至多为右端两倍。因此选中位非空，且
 ```math
@@ -119,7 +119,7 @@ $`p^2\mid c`$ 的未选中位置对 $`B_G/A'`$ 贡献至多 $`\alpha\log p`$，$
 所以需排除的素数至多为 $`(9X)^{\varphi(k)/\ell}`$。总共排除的 $`b`$ 的个数至多
 ```math
  (k+2)\frac{X}{M}\sum_{n>\ell^2}n^{-\ell}
-     +O_\ell(X^{\varphi(k)/\ell})<X/(2M)
+     +O_\ell(X^{\varphi(k)/\ell})< X/(2M)
 ```
 当 $`X`$ 充分大时成立。故有任意大的可用 $`X`$。于是 $`uvz`$ 的每个奇素因子大于 $`\ell^2`$，其指数均素于 $`\ell`$，且 $`v_2(uvz)=1`$。
 
@@ -136,7 +136,7 @@ $`p\parallel z`$ 且 $`p`$ 奇时在 $`\mathbb Q_p`$ 为乘法约化，$`E=15\el
 
 ### 3.3　平均后给出两个不同的首项常数
 
-令 $`R=\log\operatorname{rad}(uvz/2)`$。有
+令 $`R=\log\mathrm{rad}(uvz/2)`$。有
 ```math
  h=6k\log X+O(k),\qquad
  Q_*=2\log(uvz/2)=6k\log X+O(k),\qquad
@@ -144,7 +144,7 @@ $`p\parallel z`$ 且 $`p`$ 奇时在 $`\mathbb Q_p`$ 为乘法约化，$`E=15\el
 ```
 取 $`\log X\gg\ell^3`$，再取 $`u`$ 大于有效 abc 取 $`\varepsilon=1/\ell^2`$ 的阈值。对 $`v+z=u`$ 应用该定理得到
 ```math
- 0\le Z:=\log(z/2)-\log\operatorname{rad}(z/2)
+ 0\le Z:=\log(z/2)-\log\mathrm{rad}(z/2)
  \le \log(ab)+\log(z/u)+\frac{\log u}{\ell^2+1}.
 ```
 因此 $`Z=O(\log X+k\log X/\ell^2)=o(h/\ell)`$，$`R=Q_*/6+o(h/\ell)`$。除奇素数 $`p\parallel z`$ 外，奇极点的**支撑总权**至多为 $`\log(ab)+Z=o(h/\ell)`$。这些位置计重数的极点贡献可能占很大比例，故先对所有素数保留式 (3) 的 $`-A'q_p/6`$，只在其余部分略去对应的小量。

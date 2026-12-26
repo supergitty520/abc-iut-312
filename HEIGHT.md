@@ -54,7 +54,7 @@ B-Q\ \ge\ A\Gamma-\left(C-\frac{1}{2\ell}\right)Q_* .
 本段使用 [OpenAI，Vojta's conjecture and strong Bombieri–Lang，Theorem A](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L238-L252) 作为前提。对有理射影直线标记 $`0,1728,\infty`$，对数典范除子的次数为 1。取任意有理 $`\varepsilon>0`$，则
 ```math
 d(k)+N^{(1)}(J)\ge (1-\varepsilon)h-C_{D,\varepsilon},\qquad
-d(k)=\frac{\log|\operatorname{Disc}(k)|}{[k:\mathbb Q]} .
+d(k)=\frac{\log|\mathrm{Disc}(k)|}{[k:\mathbb Q]} .
 ```
 曲线上有限例外集可通过增大常数吸收。截断计数按 $`k`$ 的素理想各计一次。下文可去掉 $`p\le P_0=12D\ell+1`$。这些素数对截断计数及判别式的贡献有依赖 $`D,\ell`$ 的统一上界。后者可用不同理想指数 $`\le e_u-1+e_u\nu_p(e_u)`$。
 
@@ -120,7 +120,7 @@ B-Q\ge
 
 - 若 $`F_0`$ 在所涉地方分歧，就将至多 1 的损失计入 $`2(1-1/e((F_0)_{u|F_0}/\mathbb Q_p))`$，加权求和至多 $`2d(F_0)`$。
 - 其他地方有 $`e_u\le b`$。在 $`p>12b\ell+1`$ 时即使用 $`1-2/(p-1)`$ 也足够，理由与 (2) 相同。
-- 在 $`3<p\le12b\ell+1`$，若剩余域为 $`\mathbb F_p`$，满 $`6\ell`$ 阶扭点与 Weil 配对给出 $`p=\ell`$ 或 $`6\ell\mid p-1`$。可出现的有理素数至多 $`2b+1`$ 个，损失每个不超过 $`\log p/(p-1)\le1`$。$`2,3`$ 两处单独以 $`\log 6`$ 吸收。
+- 在 $`3< p\le12b\ell+1`$，若剩余域为 $`\mathbb F_p`$，满 $`6\ell`$ 阶扭点与 Weil 配对给出 $`p=\ell`$ 或 $`6\ell\mid p-1`$。可出现的有理素数至多 $`2b+1`$ 个，损失每个不超过 $`\log p/(p-1)\le1`$。$`2,3`$ 两处单独以 $`\log 6`$ 吸收。
 
 所以
 ```math

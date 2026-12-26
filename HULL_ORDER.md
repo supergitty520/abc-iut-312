@@ -19,9 +19,9 @@
 
 只需 $`\Gamma`$ 含一个同步代表 $`\alpha^{\otimes n}`$，其中 $`\alpha(I)=I`$ 且存在 $`z\in O`$ 使 $`v_p(\alpha z)=-d`$。例如可在 $`I`$ 上任选将本原向量 $`1`$ 送到 $`\pi^{1-e}`$ 的基变换。若要求保迹，在 [RAW.zh-CN.md](RAW.zh-CN.md) 的 $`P,R`$ 两处还可以取
 ```math
- \alpha x=x+\frac{\operatorname{Tr}(x)}{[k:\mathbb Q_p]}\pi^{1-e}.
+ \alpha x=x+\frac{\mathrm{Tr}(x)}{[k:\mathbb Q_p]}\pi^{1-e}.
 ```
-两地 $`p\nmid [k:\mathbb Q_p]`$，可选 $`\pi^e=p`$，见 [RAMIFIED.md §6](RAMIFIED.md)。$`\pi^{1-e}`$ 的迹为零，$`\operatorname{Tr}(I)\subseteq\mathbb Z_p`$，故这确为保格的剪切，作用于 1 达到所需赋值。要用实际绝对群的自同构，也可只取 [GALOIS.md §2](GALOIS.md) 中偶数次情形的存在性论证。此处 $`e`$ 为偶数。原文固定标号的全多同构中选择局部代表的依据见 [I 第 33–34、96、119–120 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=33) 和 [III 第 97–99、153–154 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=97)。下列条件性计算无需预设这些代表在所有中间步骤都获准使用。
+两地 $`p\nmid [k:\mathbb Q_p]`$，可选 $`\pi^e=p`$，见 [RAMIFIED.md §6](RAMIFIED.md)。$`\pi^{1-e}`$ 的迹为零，$`\mathrm{Tr}(I)\subseteq\mathbb Z_p`$，故这确为保格的剪切，作用于 1 达到所需赋值。要用实际绝对群的自同构，也可只取 [GALOIS.md §2](GALOIS.md) 中偶数次情形的存在性论证。此处 $`e`$ 为偶数。原文固定标号的全多同构中选择局部代表的依据见 [I 第 33–34、96、119–120 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=33) 和 [III 第 97–99、153–154 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=97)。下列条件性计算无需预设这些代表在所有中间步骤都获准使用。
 
 有
 ```math
@@ -57,7 +57,7 @@
 
 **公式。** $`H(gP_t)=P_{t-D(t)}`$。
 
-**证明。** 本节的驯分歧假设下可以取 $`\pi^e=pu`$，其中 $`u`$ 在最大非分歧子域中为单位。这可通过把任一一致化元的 $`e`$ 次幂除以 $`p`$ 后去掉 Teichmüller 单位，再对剩下的主单位开 $`e`$ 次根得到。取该非分歧子域的整基 $`b_h`$ 及其整迹对偶基 $`b_h^\vee`$。则 $`\{b_h\pi^r:0\le r<e\}`$ 的迹对偶基为 $`\{b_h^\vee\pi^{-r}/e\}`$。因 $`p\nmid e`$，对 $`P_t`$ 的元素用张量基展开时，带指数 $`(r_i)`$ 的系数为该元素与相应对偶向量之积的迹，整数阶至少 $`t-\sum r_i`$。故每项可写成总整数阶至少 $`t`$ 的纯张量，反向包含也成立。
+**证明。** 本节的驯分歧假设下可以取 $`\pi^e=pu`$，其中 $`u`$ 在最大非分歧子域中为单位。这可通过把任一一致化元的 $`e`$ 次幂除以 $`p`$ 后去掉 Teichmüller 单位，再对剩下的主单位开 $`e`$ 次根得到。取该非分歧子域的整基 $`b_h`$ 及其整迹对偶基 $`b_h^\vee`$。则 $`\{b_h\pi^r:0\le r< e\}`$ 的迹对偶基为 $`\{b_h^\vee\pi^{-r}/e\}`$。因 $`p\nmid e`$，对 $`P_t`$ 的元素用张量基展开时，带指数 $`(r_i)`$ 的系数为该元素与相应对偶向量之积的迹，整数阶至少 $`t-\sum r_i`$。故每项可写成总整数阶至少 $`t`$ 的纯张量，反向包含也成立。
 
 在 $`D(t)`$ 中可把条件改为 $`\sum r_i=t`$。要估计总阶大于 $`t`$ 的输入，把各槽的下界适当调低，使和恰为 $`t`$ 即可。于是 $`gP_t`$ 各分量的阶至少 $`t-D(t)`$。反过来，取一组实现最大值的 $`r_i`$，在每槽取一个实现最小值的向量，所得纯张量在每个分量都达到此界。证毕。
 

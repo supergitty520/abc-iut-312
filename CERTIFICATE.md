@@ -133,7 +133,7 @@ cert_data.py 对小素数直接试除，对较大素数 $`p`$ 递归检查 $`p-1
 ```math
  f=X(X^3-8CZ^3),\qquad g=4Z(X^3+CZ^3).
 ```
-有 $`|h(x(2P))-4h(x(P))|\le250`$。证明如下。设 $`H=\max(|X|,|Z|)`$。显然 $`\max(|f|,|g|)\le(8C+1)H^4`$。若 $`|X|\le|Z|`$，则 $`|g|\ge4(C-1)H^4`$。否则，当 $`|f|<H^4/2`$，有 $`1/2<8C(Z/X)^3<3/2`$，从而 $`|g|>4(16C)^{-1/3}H^4`$。合起来可用下界 $`H^4/(4C)`$。又令 $`W=X^3+CZ^3`$，则 $`\gcd(f,Z)=1`$，$`\gcd(f,W)=\gcd(9CXZ^3,W)\mid9C^2`$，故 $`\gcd(f,g)\mid36C^2`$。由 $`\log(144C^3)<250`$ 即得所述误差。
+有 $`|h(x(2P))-4h(x(P))|\le250`$。证明如下。设 $`H=\max(|X|,|Z|)`$。显然 $`\max(|f|,|g|)\le(8C+1)H^4`$。若 $`|X|\le|Z|`$，则 $`|g|\ge4(C-1)H^4`$。否则，当 $`|f|< H^4/2`$，有 $`1/2<8C(Z/X)^3<3/2`$，从而 $`|g|>4(16C)^{-1/3}H^4`$。合起来可用下界 $`H^4/(4C)`$。又令 $`W=X^3+CZ^3`$，则 $`\gcd(f,Z)=1`$，$`\gcd(f,W)=\gcd(9CXZ^3,W)\mid9C^2`$，故 $`\gcd(f,g)\mid36C^2`$。由 $`\log(144C^3)<250`$ 即得所述误差。
 
 按 [Silverman, *The Arithmetic of Elliptic Curves*, VIII.9](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=264) 的规范高度，$`\widehat h(P)=\lim h(x(2^rP))/(2\cdot4^r)`$ 是二次型。上述误差逐项相加给
 ```math
@@ -143,7 +143,7 @@ cert_data.py 对小素数直接试除，对较大素数 $`p`$ 递归检查 $`p-1
 ```math
  \widehat h\left(\sum v_iP_i'\right)=
  \sum_i v_i(2v_i-s)\widehat h(P_i')
- +\sum_{i<j}v_iv_j\widehat h(P_i'+P_j').
+ +\sum_{i< j}v_iv_j\widehat h(P_i'+P_j').
 ```
 cert_height.py 按各系数符号选区间端点。对大整数只取最高 50 位和移位的上下界，调用 legendre_check.py 中有显式余项界的对数级数。得到规范高度介于 $`768489394`$ 和 $`777506194`$ 之间，正性也排除无穷远点。取 $`r=0`$ 得 $`\log c\le h(x)/2\le\widehat h+250/6<777506236`$。
 
@@ -217,7 +217,7 @@ $`E_0`$ 在 2 的模型中 $`a_1=1`$，模 2 的 Frobenius 迹是奇数。直接
 
 将绝对 Galois 群限制到 $`F(\sqrt\delta)`$ 后，像的指数与 $`\ell`$ 互素。群中所有 $`\ell`$ 阶元在这些陪集上的每一轨道大小为 1 或 $`\ell`$，故每个都有不动陪集。更直接地，$`F(\sqrt\delta)/\mathbb Q`$ 正规，因为 $`\delta`$ 只变号且 $`i\in F`$。所以限制后的像是正规子群，商的阶与 $`\ell`$ 互素，原有全部 $`\ell`$ 阶元仍在其中。两曲线在此域同构，故 $`E_F[\ell]`$ 的像含所需的特殊线性群。
 
-取 $`X_F=E_F-\{0\}`$。对照 [I 定义 3.1(a)–(f)，第 61–63 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=61)，还需核与局部尖点。$`J`$ 的分母含 $`P_1`$，避开 [Explicit Estimates 命题 2.1，第 21 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Explicit%20estimates%20in%20IUTeich.pdf#page=21) 列出的四个例外。按 [EtTh 第 2 节，定义 2.1 与 2.5](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=33)，在 $`K`$ 上选非零的循环商映射 $`f_0:E_F[\ell]\to\mathbb F_\ell`$，将 $`[\ell]`$ 覆盖按 $`\ker f_0`$ 取中间商。以原点上方的零为反演中心，按符号取商并标记 $`\pm1`$ 对应的尖点。局部 Tate 商映射的核为 $`\mu_\ell`$，对应覆盖为 $`\mathbb G_m/q^ {\ell\mathbb Z}\to \mathbb G_m/q^\mathbb Z`$。对每个选中坏位，先选 $`F`$ 上方的一个位置，再在 $`K`$ 中选提升。改变后一选择可按 $`\operatorname{Gal}(K/F)`$ 的作用改变 Tate 循环商的标记。$`\mathrm{SL}_2`$ 对非零线性泛函传递，故可使其等于所选全局商映射，尖点对应 $`\pm1`$。各位置的选择彼此独立。其余位置任选提升即得所需截面。这里 2 点全有理，满足局部的分裂要求。取相同初始资料的带独立标号的剧场副本，按 [III 定义 3.8](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=112) 考虑满链接格。第 2 节的数值测试不依赖在这些标号中再挑选特殊同构。
+取 $`X_F=E_F-\{0\}`$。对照 [I 定义 3.1(a)–(f)，第 61–63 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=61)，还需核与局部尖点。$`J`$ 的分母含 $`P_1`$，避开 [Explicit Estimates 命题 2.1，第 21 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Explicit%20estimates%20in%20IUTeich.pdf#page=21) 列出的四个例外。按 [EtTh 第 2 节，定义 2.1 与 2.5](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=33)，在 $`K`$ 上选非零的循环商映射 $`f_0:E_F[\ell]\to\mathbb F_\ell`$，将 $`[\ell]`$ 覆盖按 $`\ker f_0`$ 取中间商。以原点上方的零为反演中心，按符号取商并标记 $`\pm1`$ 对应的尖点。局部 Tate 商映射的核为 $`\mu_\ell`$，对应覆盖为 $`\mathbb G_m/q^ {\ell\mathbb Z}\to \mathbb G_m/q^\mathbb Z`$。对每个选中坏位，先选 $`F`$ 上方的一个位置，再在 $`K`$ 中选提升。改变后一选择可按 $`\mathrm{Gal}(K/F)`$ 的作用改变 Tate 循环商的标记。$`\mathrm{SL}_2`$ 对非零线性泛函传递，故可使其等于所选全局商映射，尖点对应 $`\pm1`$。各位置的选择彼此独立。其余位置任选提升即得所需截面。这里 2 点全有理，满足局部的分裂要求。取相同初始资料的带独立标号的剧场副本，按 [III 定义 3.8](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=112) 考虑满链接格。第 2 节的数值测试不依赖在这些标号中再挑选特殊同构。
 
 **域等式的读法。** 本文明确使用 (6)。若另加条件，要求存在一个定义在 $`\mathbb Q`$ 的模型 $`E'`$，使 $`F`$ 也恰等于实际的 $`\mathbb Q(i,E'[30])`$，本例不满足这个更强的条件。事实上第 6 节的 $`P_1`$ 处，(6) 给 $`e(F/\mathbb Q)=12`$。有理模型均为 $`E_0`$ 的二次扭曲，那里 2 扭点惯性阶 2，15 扭点惯性阶至多 6，二者的合成仍至多 6。IV 的等式符号带有定义标志并紧随对右端的文字说明。若采用更强读法，关于 IV 的适用性应随之收窄。III 的定义未加这种条件。
 
@@ -234,11 +234,11 @@ $`E_0`$ 在 2 的模型中 $`a_1=1`$，模 2 的 Frobenius 迹是奇数。直接
 ```math
  e_{P_1}\le12\ell,\qquad e_{P_2}\le60\ell.
 ```
-$`12\ell=2194800108<P_1-1`$，$`60\ell<P_2-1`$。其余极点有 $`p>10\ell+1`$。故各极点均有 $`e\le p-2`$，均为驯分歧。要核对上一节的较强域解释，注意 $`P_1`$ 处 $`f`$ 有一个简单根和一个二重根模 $`P_1`$，共轭两根必为相碰的那对。$`\delta`$ 在 $`T`$ 的整数赋值为 25。由此引入相对二次分歧，且 15 扭点的非扭曲部分的相对惯性为阶 3 的幺幂，在扭曲后再乘阶 2 的负单位，故 $`e(F/\mathbb Q)=2\cdot 2\cdot3=12`$。
+$`12\ell=2194800108< P_1-1`$，$`60\ell< P_2-1`$。其余极点有 $`p>10\ell+1`$。故各极点均有 $`e\le p-2`$，均为驯分歧。要核对上一节的较强域解释，注意 $`P_1`$ 处 $`f`$ 有一个简单根和一个二重根模 $`P_1`$，共轭两根必为相碰的那对。$`\delta`$ 在 $`T`$ 的整数赋值为 25。由此引入相对二次分歧，且 15 扭点的非扭曲部分的相对惯性为阶 3 的幺幂，在扭曲后再乘阶 2 的负单位，故 $`e(F/\mathbb Q)=2\cdot 2\cdot3=12`$。
 
 **其余好位。** 若 $`p\nmid 30\ell`$ 也非极点，$`T`$ 非分歧，$`f`$ 的根差是单位，扭曲按非分歧扩张即分裂。好约化的素于 $`p`$ 的扭点不分歧，故 $`K`$ 不分歧。
 
-**位置 2。** $`-D\equiv5\bmod8`$，因此 $`T`$ 在 2 是非分歧二次扩张。上节 $`f`$ 的两个根是整的，第三根赋值 $`-2`$。例如看 $`4f`$ 的牛顿多边形，最高两项的赋值分别为 2 和 0，低次项的赋值至少 2。唯一非整根为有理根。$`\operatorname{disc}(f)=\Delta/16`$ 的赋值 $`-4`$，故整根之差的赋值为 2。于是 $`KN\subset N(i,\sqrt{\delta/4})`$，因 $`E_0`$ 在 2 好且 $`15\ell`$ 为奇数。两个根号均为单位的平方根，$`e\le4`$。每层不同指数按 $`v_2(2)=1`$ 计至多 1，由 $`X^2-\eta`$ 在根处的导数即可，故 $`d\le2`$。用 $`b_*\le1`$，得 $`d+\alpha+b_*\le5`$。
+**位置 2。** $`-D\equiv5\bmod8`$，因此 $`T`$ 在 2 是非分歧二次扩张。上节 $`f`$ 的两个根是整的，第三根赋值 $`-2`$。例如看 $`4f`$ 的牛顿多边形，最高两项的赋值分别为 2 和 0，低次项的赋值至少 2。唯一非整根为有理根。$`\mathrm{disc}(f)=\Delta/16`$ 的赋值 $`-4`$，故整根之差的赋值为 2。于是 $`KN\subset N(i,\sqrt{\delta/4})`$，因 $`E_0`$ 在 2 好且 $`15\ell`$ 为奇数。两个根号均为单位的平方根，$`e\le4`$。每层不同指数按 $`v_2(2)=1`$ 计至多 1，由 $`X^2-\eta`$ 在根处的导数即可，故 $`d\le2`$。用 $`b_*\le1`$，得 $`d+\alpha+b_*\le5`$。
 
 更精确地，整个双二次扩张的每个二次子域由一个单位的平方根生成，判别式指数不超过 2。由局部导子判别式公式，双二次时总判别式指数至多 6。化到没有非平凡非分歧部分后，$`d\le6/4=3/2`$。次数降为 2 或 1 时同样有此界。于是 $`d+\alpha+b_*\le9/2`$，而 $`b\le 3-1/4=11/4`$ 给 $`d+\alpha+b\le25/4`$。第一个粗检验不需要这项精化。
 
@@ -264,7 +264,7 @@ $`12\ell=2194800108<P_1-1`$，$`60\ell<P_2-1`$。其余极点有 $`p>10\ell+1`$�
 ```math
  g(X)=X^4-6aX^2-8bX-3a^2 .
 ```
-在 $`N'=N(\zeta_3)`$ 中令 $`u_h=a+3\gamma\zeta_3^h c^2`$，$`h=0,1,2`$。$`a\equiv1\bmod3`$，故 $`u_h`$ 都有平方根 $`w_h`$。$`\prod u_h=a^3+27Dc^6=b^2`$，可调符号使 $`\prod w_h=b`$。把 $`\sum\pm w_h`$ 中负号数为偶数的四个值代入即得 $`g`$ 的四根。也可用 $`\sum u_h=3a`$、$`\sum_{h<k}u_hu_k=3a^2`$ 直接展开核验。$`g\bmod3`$ 有简单根 $`0`$，对应的 $`Y^2`$ 为单位，故在 $`N'`$ 中有一个非零 3 点。绝对群固定所有 3 点的四条直线，因而按标量作用，又固定一个非零向量，所以在 $`N'`$ 上的作用平凡。$`3s`$ 在 $`N'`$ 成平方，Legendre 的单位扭曲也已分裂。故 $`e\le2`$，结合 (7) 得等号。此处 $`d=1/2`$，$`\alpha=1`$，$`b_*=-1/2`$，$`b=1/2`$。这就给出精化后的常数 1 和照用原 $`b`$ 的常数 2。
+在 $`N'=N(\zeta_3)`$ 中令 $`u_h=a+3\gamma\zeta_3^h c^2`$，$`h=0,1,2`$。$`a\equiv1\bmod3`$，故 $`u_h`$ 都有平方根 $`w_h`$。$`\prod u_h=a^3+27Dc^6=b^2`$，可调符号使 $`\prod w_h=b`$。把 $`\sum\pm w_h`$ 中负号数为偶数的四个值代入即得 $`g`$ 的四根。也可用 $`\sum u_h=3a`$、$`\sum_{h< k}u_hu_k=3a^2`$ 直接展开核验。$`g\bmod3`$ 有简单根 $`0`$，对应的 $`Y^2`$ 为单位，故在 $`N'`$ 中有一个非零 3 点。绝对群固定所有 3 点的四条直线，因而按标量作用，又固定一个非零向量，所以在 $`N'`$ 上的作用平凡。$`3s`$ 在 $`N'`$ 成平方，Legendre 的单位扭曲也已分裂。故 $`e\le2`$，结合 (7) 得等号。此处 $`d=1/2`$，$`\alpha=1`$，$`b_*=-1/2`$，$`b=1/2`$。这就给出精化后的常数 1 和照用原 $`b`$ 的常数 2。
 
 这里“只精化 $`\ell`$ 处”专指从 IV 局部格到分式理想时，只有 $`\ell`$ 处把 $`b`$ 换成直接由对数级数得到的界。仍然可以精确计算其他处的 $`e,d`$ 和取整项。
 

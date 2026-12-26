@@ -6,7 +6,7 @@ GAP.md 末节讨论固定 $`G`$ 且与该群等变的单位自同构。在这里
 ```math
  L=(2p)^{-1}\log O^\times.
 ```
-局部互反把 $`G`$ 的野惯性在交换化的像识别为主单位。模有限扭子再经 $`(2p)^{-1}\log`$ 即得 $`L`$。每个连续 $`\alpha\in\operatorname{Aut}(G)`$ 在 $`L`$ 上诱导一个 $`\mathbb Z_p`$ 线性自同构，仍记为 $`\alpha`$，经有理化作用于 $`K`$ 的加法群。内自同构作用平凡。
+局部互反把 $`G`$ 的野惯性在交换化的像识别为主单位。模有限扭子再经 $`(2p)^{-1}\log`$ 即得 $`L`$。每个连续 $`\alpha\in\mathrm{Aut}(G)`$ 在 $`L`$ 上诱导一个 $`\mathbb Z_p`$ 线性自同构，仍记为 $`\alpha`$，经有理化作用于 $`K`$ 的加法群。内自同构作用平凡。
 
 这个操作与 [IUT III 定理 3.11(i) (Ind1) 与 (Ind2)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=154) 中的前一项有关。坏处的群范畴、各项同构和 procession 的定义见 [IUT I 第 33–34 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=34)、[例 3.2(i)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=70)、[定义 4.10](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=119) 与 [命题 6.9(ii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=169)。群自同构对有限传递 $`G`$ 集取拉回给出局部范畴的自等价。固定标签的全体多同构中可用这些作为代表。各个代表未必对应不同的 procession 态射。壳的恢复见 [AbsTop III 命题 5.8](https://www.kurims.kyoto-u.ac.jp/~motizuki/Topics%20in%20Absolute%20Anabelian%20Geometry%20III.pdf#page=139)。以下定理针对实际局部群的作用，不预设每个代表组合在整个算法中独立可取，尤其不假设 (Ind3) 已经给出了任意缩放前的集合。
 
@@ -14,19 +14,19 @@ GAP.md 末节讨论固定 $`G`$ 且与该群等变的单位自同构。在这里
 
 **命题。** 设 $`e\le p-2`$。若 $`d`$ 偶，或 $`f\ge2`$，或 $`e=1`$，则
 ```math
- \sum_{\alpha\in\operatorname{Aut}(G)}\alpha(O)=L=\pi^{1-e}O .
+ \sum_{\alpha\in\mathrm{Aut}(G)}\alpha(O)=L=\pi^{1-e}O .
  \tag{1}
 ```
 因而存在同一组 $`\alpha,z`$，$`z\in O`$，使得 $`v_K(\alpha z)=1-e`$。
 
-**证明。** 由 $`e<p-1`$ 得主单位的对数把主单位群同构到 $`\mathfrak m`$，且 $`\mu_p\not\subset K`$。$`e=1`$ 的结论直接成立。下设 $`e\ge2`$。使用 [Kondo 定理 1.1 和 1.3，第 8–11 页](https://arxiv.org/pdf/2512.09231#page=8) 中的 Jannsen–Wingberg 呈示与迹核描述，另见 [Hoshi 引理 1.3 与 2.3](https://www.kurims.kyoto-u.ac.jp/~yuichiro/rims1931revised.pdf#page=5)。将 $`x_i`$ 在 $`L`$ 中的像记为 $`y_i`$。$`y_0,\ldots,y_d`$ 给出格生成系，交换化在主单位的 pro-$`p`$ 部分仅给出形如 $`H y_0+p^s y_1=0`$ 的一条关系，其中 $`s\ge1`$。这是把呈示的 $`x_0`$ 关系交换化所得，$`\tau`$ 的 pro-$`p`$ 交换化为零，Frobenius 对应的自由生成元另列。这个商无 $`p`$ 扭子，所以 $`H`$ 必为单位，否则唯一关系不本原。故 $`y_1,\ldots,y_d`$ 是整基。迹的有理核为
+**证明。** 由 $`e< p-1`$ 得主单位的对数把主单位群同构到 $`\mathfrak m`$，且 $`\mu_p\not\subset K`$。$`e=1`$ 的结论直接成立。下设 $`e\ge2`$。使用 [Kondo 定理 1.1 和 1.3，第 8–11 页](https://arxiv.org/pdf/2512.09231#page=8) 中的 Jannsen–Wingberg 呈示与迹核描述，另见 [Hoshi 引理 1.3 与 2.3](https://www.kurims.kyoto-u.ac.jp/~yuichiro/rims1931revised.pdf#page=5)。将 $`x_i`$ 在 $`L`$ 中的像记为 $`y_i`$。$`y_0,\ldots,y_d`$ 给出格生成系，交换化在主单位的 pro-$`p`$ 部分仅给出形如 $`H y_0+p^s y_1=0`$ 的一条关系，其中 $`s\ge1`$。这是把呈示的 $`x_0`$ 关系交换化所得，$`\tau`$ 的 pro-$`p`$ 交换化为零，Frobenius 对应的自由生成元另列。这个商无 $`p`$ 扭子，所以 $`H`$ 必为单位，否则唯一关系不本原。故 $`y_1,\ldots,y_d`$ 是整基。迹的有理核为
 ```math
  \begin{cases}
  \langle y_1,y_3,\ldots,y_d\rangle_{\mathbb Q_p} &d\ \text{偶},\\
  \langle y_2,y_3,\ldots,y_d\rangle_{\mathbb Q_p} &d\ \text{奇}.
  \end{cases}
 ```
-由于 $`K`$ 驯分歧，逆不同理想为 $`\pi^{1-e}O=L`$，故迹将 $`L`$ 送入 $`\mathbb Z_p`$。而 $`\operatorname{Tr}(O)=\mathbb Z_p`$，因为剩余域迹满且 $`e`$ 为单位。故对格模 $`p`$ 后，迹核仍为上述相同基向量的张成，记作 $`D`$。$`O`$ 的模 $`pL`$ 像含有非零迹向量。
+由于 $`K`$ 驯分歧，逆不同理想为 $`\pi^{1-e}O=L`$，故迹将 $`L`$ 送入 $`\mathbb Z_p`$。而 $`\mathrm{Tr}(O)=\mathbb Z_p`$，因为剩余域迹满且 $`e`$ 为单位。故对格模 $`p`$ 后，迹核仍为上述相同基向量的张成，记作 $`D`$。$`O`$ 的模 $`pL`$ 像含有非零迹向量。
 
 在呈示中，尾部交换子对为偶数情形的 $`(x_3,x_4),\ldots,(x_{d-1},x_d)`$ 或奇数情形的 $`(x_2,x_3),\ldots,(x_{d-1},x_d)`$。采用 $`[a,b]=aba^{-1}b^{-1}`$。每一对可分别作 $`a\mapsto ab`$ 或 $`b\mapsto ba`$，其余不动。相邻两对 $`A,B`$ 可作 $`(A,B)\mapsto(B,C^{-1}AC)`$，$`C`$ 为第二对的交换子，共轭逐项施行。这些可逆代换保持交换子乘积和其余关系，也保持野惯性的 pro-$`p`$ 条件。不同交换子约定可先整体反演相关生成元。模 $`p`$ 后，对任一非零的尾部向量，取剪切前后之差，得到一个非零的单基向量倍数。同一对另一方向的剪切和对交换给出尾部全部基向量。
 

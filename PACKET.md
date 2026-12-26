@@ -16,7 +16,7 @@
 ```math
  V=k^{\otimes n}\simeq\prod_{\gamma\in G^{n-1}} k,\quad
  R=O^{\otimes_{\mathbb Z_p} n},\quad
- R^\nu=\prod_{\gamma\in G^{n-1}} O,\qquad G=\operatorname{Gal}(k/\mathbb Q_p).
+ R^\nu=\prod_{\gamma\in G^{n-1}} O,\qquad G=\mathrm{Gal}(k/\mathbb Q_p).
 ```
 有理张量以 $`\mathbb Q_p`$ 为底。$`\mu`$ 是以 $`R^\nu`$ 为零点、乘 $`p`$ 后减去 $`\log p`$ 的归一化对数体积。设 $`L\subset V`$ 是任意满 $`\mathbb Z_p`$ 格，$`RL\subseteq L`$。记
 ```math
@@ -79,4 +79,4 @@ $`p^{-\lceil (n-1)d/2+t\rceil}R^\nu`$，再放入相应 $`M`$ 的倍数。故最
 | B | −4.2943284 | 250,000,000 | −0.5418241 |
 | B，用 $`e_5=4`$ | −6.8908068 | 400,000,000 | −0.8868000 |
 
-这进一步限制了用全秩格的不同实现来弥合差额的可能。$`R`$ 稳定性只用于初值，后续包含任意保 $`M`$ 的同构。独立槽的 Galois 不变性是保证 $`\omega=0`$ 的一种充分条件，不能将作用于代数闭包的 $`G_{K_v}`$ 与置换 $`k`$ 的 $`\operatorname{Gal}(k/\mathbb Q_p)`$ 当作同一群。对所有原文可能像的穷尽性，本篇没有增加一条未经验证的公理。
+这进一步限制了用全秩格的不同实现来弥合差额的可能。$`R`$ 稳定性只用于初值，后续包含任意保 $`M`$ 的同构。独立槽的 Galois 不变性是保证 $`\omega=0`$ 的一种充分条件，不能将作用于代数闭包的 $`G_{K_v}`$ 与置换 $`k`$ 的 $`\mathrm{Gal}(k/\mathbb Q_p)`$ 当作同一群。对所有原文可能像的穷尽性，本篇没有增加一条未经验证的公理。

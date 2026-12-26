@@ -7,7 +7,7 @@
 设 $`K/\mathbb Q_p`$ 为有限扩张，$`A`$ 为其整数环，$`\pi`$ 为一致化元，$`e=v_\pi(p)`$，$`k=\mathbb F_q`$，$`q=p^d`$，$`O=W(k)`$。记 $`s\ge1,\ n=s-1`$，
 ```math
  M=wW_s(A),\quad [x]=\tau(x)=(x,x^p,\ldots,x^{p^n}),\quad
- B=\operatorname{span}_{\mathbb Z_p}\{[x]:x\in A\},\quad
+ B=\mathrm{span}_{\mathbb Z_p}\{[x]:x\in A\},\quad
  \bar Q=M/(B+pM),\quad R=A/pA.
 ```
 把 Witt 向量和它的鬼像等同。按 [EQUIVARIANCE.md 第 1–2 节](EQUIVARIANCE.md)，$`\bar Q`$ 是 $`R`$ 模。令 $`r`$ 为使 $`\pi^r\bar Q=0`$ 的最小非负整数。写
@@ -50,7 +50,7 @@
 
 写 $`W=M/pM`$，$`I=\ker(W\xrightarrow{w_0}R)`$，$`\bar B`$ 为 $`B`$ 在 $`W`$ 的像。令
 ```math
- C=\operatorname{span}_{\mathbb F_p}\{[u]:u\in A^\times\}\subseteq\bar B,\qquad
+ C=\mathrm{span}_{\mathbb F_p}\{[u]:u\in A^\times\}\subseteq\bar B,\qquad
  J=C\cap I,\qquad N=W/C,\qquad D=\bar B/C .
 ```
 这里 $`N,D`$ 是加性商。$`C`$ 是子环且满射到 $`R`$，因为局部环中任一非单位都是两个单位之差。$`I`$ 是 $`M^+`$ 的像，且 $`I^2=0`$，因为 $`V(x)V(y)=pV(xy)`$。由 $`W=C+I`$ 可知 $`J`$ 是 $`W`$ 的理想。于是 $`C/J=R`$ 给出截面，作为 $`R`$ 模有
@@ -67,7 +67,7 @@
 ```math
  D\simeq R/(\pi^\beta),\qquad N\simeq D\oplus\bar Q,\tag{4}
 ```
-第二式可使原来的 $`D`$ 恰为第一个直和项。$`0\le r\le\beta\le e`$ 由两个阈值和 $`D_i<ep/(p-1)\le 1+\sum_{j=1}^e q^j`$ 得到。第 4–7 节证明 (4)。
+第二式可使原来的 $`D`$ 恰为第一个直和项。$`0\le r\le\beta\le e`$ 由两个阈值和 $`D_i< ep/(p-1)\le 1+\sum_{j=1}^e q^j`$ 得到。第 4–7 节证明 (4)。
 
 先用它证明定理。设 $`\mathbf1=[1]`$，取
 ```math
@@ -105,7 +105,7 @@
 ```
 得到。把 $`F`$ 换成 $`EF`$ 时，上式的差商模 $`p`$ 为 $`t^{ep}(\phi F-F^p)/p-u^p f^p`$。移位后从第 $`i+1`$ 行起的 $`z`$ 坐标就是未移位的正下标 $`z`$ 坐标。若 $`i\ge1`$ 且 $`p=2`$，换元额外产生的第 $`i+j`$ 行项为 $`(t^e f)^{2^j}`$，也在这里的误差阶内。
 
-因此对 $`i\ge1`$，$`y_i`$ 中次数 $`\ge D_i`$ 的单项式全为零类。确实从 $`i=n`$ 逆推，取 $`F`$ 的约化为 $`\lambda t^{c-e}`$，$`c\ge D_i`$。若 $`i<n`$，第 $`i+1`$ 行阶至少 $`\min(ep,p(c-e))\ge D_{i+1}`$，更高行早已超过截断，因为 $`D_l<ep/(p-1)\le ep`$。这也说明核关系在截断后只保留相邻的两行。若 $`i=n`$，无须保留第二行。
+因此对 $`i\ge1`$，$`y_i`$ 中次数 $`\ge D_i`$ 的单项式全为零类。确实从 $`i=n`$ 逆推，取 $`F`$ 的约化为 $`\lambda t^{c-e}`$，$`c\ge D_i`$。若 $`i< n`$，第 $`i+1`$ 行阶至少 $`\min(ep,p(c-e))\ge D_{i+1}`$，更高行早已超过截断，因为 $`D_l< ep/(p-1)\le ep`$。这也说明核关系在截断后只保留相邻的两行。若 $`i=n`$，无须保留第二行。
 
 对 $`\rho\in\mathbb Z/d\mathbb Z`$、$`c\ge0`$，记 $`P_{\rho,c}`$ 为在所有 $`1\le i\le n,\ i\equiv\rho\bmod d`$ 的行同时放 $`y_i=t^c`$、其余为零的向量在 $`N`$ 中的类。我们将用
 ```math
@@ -146,7 +146,7 @@
  g_i(t^{p^i}y)=Xg_i(y),\qquad g_i(t^c)=0\quad(c\ge D_i).\tag{8}
 ```
 
-固定 $`\rho`$ 及 $`1\le\alpha<p`$，先处理次数 $`c=\alpha+pl`$。该组前 $`\beta`$ 行写为 $`i_j=i_0+jd`$，$`1\le i_0\le d`$，$`0\le j<\beta`$。由 (3)，$`\beta d\le n`$，故这些行全在。记
+固定 $`\rho`$ 及 $`1\le\alpha< p`$，先处理次数 $`c=\alpha+pl`$。该组前 $`\beta`$ 行写为 $`i_j=i_0+jd`$，$`1\le i_0\le d`$，$`0\le j<\beta`$。由 (3)，$`\beta d\le n`$，故这些行全在。记
 ```math
  b_j=p^{i_j-1},\qquad Y_j=z^{b_j},\qquad
  H_j=\left\lceil(D_{i_j}-\alpha)/p\right\rceil,\qquad
@@ -199,9 +199,9 @@ $`H_j\ge0`$。把第 $`i_j`$ 行的 $`\lambda t^{\alpha+pl}`$ 写成 $`\sigma^{-
 
 ## 8　归一化与适用范围
 
-若以非零分式理想 $`\mathfrak a=\operatorname{Hull}(L(B^h))`$ 为比较起点，并要求每一槽的交换误差在 $`\pi^b\mathfrak a`$ 内，则除以 $`\mathfrak a`$ 的任一生成元，(2) 立即给出相对对数体积增量的精确上界 $`\max(0,r-b)\log(p)/e`$。第 3 节等号构造已使 $`\mathfrak a=A`$。若只控制绝对误差，不能省去这个归一化条件。例如取整值 Smith 投影 $`T`$，使 $`T(M)=O,\ T(B)=p^aO`$，再取 $`L=\prod_j T(y_j)`$。它的交换误差整，两个像的全纯包之比仍有 $`ha`$ 层 $`p`$ 分母。相关投影见 [LINEAR.md 第 2 节](LINEAR.md)。
+若以非零分式理想 $`\mathfrak a=\mathrm{Hull}(L(B^h))`$ 为比较起点，并要求每一槽的交换误差在 $`\pi^b\mathfrak a`$ 内，则除以 $`\mathfrak a`$ 的任一生成元，(2) 立即给出相对对数体积增量的精确上界 $`\max(0,r-b)\log(p)/e`$。第 3 节等号构造已使 $`\mathfrak a=A`$。若只控制绝对误差，不能省去这个归一化条件。例如取整值 Smith 投影 $`T`$，使 $`T(M)=O,\ T(B)=p^aO`$，再取 $`L=\prod_j T(y_j)`$。它的交换误差整，两个像的全纯包之比仍有 $`ha`$ 层 $`p`$ 分母。相关投影见 [LINEAR.md 第 2 节](LINEAR.md)。
 
-若 $`P(y)=L(y,\ldots,y)`$ 且 $`L`$ 对称、$`h<p`$，则由 $`P(B)\subseteq A`$ 可推出 $`L(B^h)\subseteq A`$，只需用极化公式并除以单位 $`h!`$。此时仍需另证多线性形式满足逐槽误差条件。只给对角上的单位作用，或把多个单槽读数的值独立相乘，都没有自动给出 (1)。
+若 $`P(y)=L(y,\ldots,y)`$ 且 $`L`$ 对称、$`h< p`$，则由 $`P(B)\subseteq A`$ 可推出 $`L(B^h)\subseteq A`$，只需用极化公式并除以单位 $`h!`$。此时仍需另证多线性形式满足逐槽误差条件。只给对角上的单位作用，或把多个单槽读数的值独立相乘，都没有自动给出 (1)。
 
 在 [EQUIVARIANCE.md 第 7 节](EQUIVARIANCE.md) 的坏位模型中，若使用一个按 (1) 逐槽相容的混合读数作为单一乘子，则 $`b=0`$ 时只损失至多 $`1/e`$ 的赋值，$`b\ge1`$ 时没有损失。这一结论不判定原 IUT 允许哪些读数，也不取代该节对每槽独立乘入读数时的估计。
 
@@ -212,11 +212,11 @@ $`H_j\ge0`$。把第 $`i_j`$ 行的 $`\lambda t^{\alpha+pl}`$ 写成 $`\sigma^{-
  P(B)\subseteq A,\qquad
  P([u]y)-u^h P(y)\in A\quad(u\in A^\times,\ y\in M).\tag{11}
 ```
-若 $`h<p`$，则总有 $`p^hP(M)\subseteq A`$。这个统一界即使在未分歧域上也能取到。以下证明完全在混合特征的鬼坐标格上进行。
+若 $`h< p`$，则总有 $`p^hP(M)\subseteq A`$。这个统一界即使在未分歧域上也能取到。以下证明完全在混合特征的鬼坐标格上进行。
 
 ### 9.1　对角作用的上界
 
-设 $`h<p`$。可逆的 $`h!`$ 允许极化为对称多线性形式 $`L`$。于是 $`L(B^h)\subseteq A`$，且同时给每一槽乘 $`[u]`$ 后的值与 $`u^h L`$ 相差整值。取 $`u=1+p`$，写 $`U`$ 为乘 $`[u]`$ 的算子，$`T=U^{\otimes h}-u^h`$，从而 $`L(T M^{\otimes h})\subseteq A`$。
+设 $`h< p`$。可逆的 $`h!`$ 允许极化为对称多线性形式 $`L`$。于是 $`L(B^h)\subseteq A`$，且同时给每一槽乘 $`[u]`$ 后的值与 $`u^h L`$ 相差整值。取 $`u=1+p`$，写 $`U`$ 为乘 $`[u]`$ 的算子，$`T=U^{\otimes h}-u^h`$，从而 $`L(T M^{\otimes h})\subseteq A`$。
 
 在 $`M^{\otimes h}`$ 中，令 $`\mathcal F_j`$ 由至少 $`j`$ 槽在 $`M^+`$ 中的纯张量张成。$`\mathcal F_{h+1}=0`$。因 $`M\to A`$ 在 $`\mathbb Z_p`$ 模上可分裂，$`\mathcal F_j/\mathcal F_{j+1}`$ 是选取 $`j`$ 个 $`M^+`$ 因子，其余取 $`A`$ 的各张量积之直和。$`U`$ 在 $`A`$ 上为乘 $`u`$，在 $`M^+`$ 上则经 $`V`$ 识别为乘 $`[u^p]=1+p\eta`$，且 $`\eta\bmod p`$ 平方为零。确实 $`[u]-1`$ 在模 $`p`$ 的第零槽为零，故其平方为零，取 $`p`$ 次幂可知 $`[u]^p\equiv1\bmod p`$。再看 $`w_0(\eta)=(u^p-1)/p\in pA`$ 即可。当 $`M^+=0`$ 时结论直接成立。
 
@@ -228,7 +228,7 @@ $`H_j\ge0`$。把第 $`i_j`$ 行的 $`\lambda t^{\alpha+pl}`$ 写成 $`\sigma^{-
 
 ### 9.2　达到 $`h`$ 层分母的显式多项式
 
-取任意 $`p\ge5`$、$`d\ge1`$、$`h\ge2`$，这里的例子本身不要求 $`h<p`$。令 $`A=O=W(\mathbb F_{p^d})`$，$`K=\operatorname{Frac}(O)`$，$`\pi=p`$，$`s=h+d+1`$，$`\sigma`$ 是 $`O`$ 上的 Frobenius 自同构。此时第 1 节的 $`r=1`$。
+取任意 $`p\ge5`$、$`d\ge1`$、$`h\ge2`$，这里的例子本身不要求 $`h< p`$。令 $`A=O=W(\mathbb F_{p^d})`$，$`K=\mathrm{Frac}(O)`$，$`\pi=p`$，$`s=h+d+1`$，$`\sigma`$ 是 $`O`$ 上的 Frobenius 自同构。此时第 1 节的 $`r=1`$。
 
 对 $`y\in M`$，记 $`w_j(y)`$ 为第 $`j`$ 个鬼坐标。若原 Witt 坐标是 $`x_i`$，则 $`w_j=\sum_{i=0}^j p^i x_i^{p^{j-i}}`$。本节专用下列解扭坐标，差分的符号也一并固定，
 ```math
@@ -264,9 +264,9 @@ $`H_j\ge0`$。把第 $`i_j`$ 行的 $`\lambda t^{\alpha+pl}`$ 写成 $`\sigma^{-
 ```
 这里 $`a-c`$ 和 $`u-\chi`$ 都在 $`pO`$ 内。等式是多项式恒等式，也适用于 $`c=0`$。两式相乘证明 (11)。
 
-**精确取值和归一化。** 在 $`y=\mathbf1+V^h[1]`$ 上，$`C_j=1`$ 对 $`j<h`$，此后均为 $`1+p^h`$。所以 $`F=-1,\ H=1,\ P(y)=-p^{-h}`$。另一方面，取 $`Z=[1+p]-\mathbf1`$，则 $`v_p(C_j(Z))=j+1`$，由二项式逐次展开可知。因此 $`v_p(z_j(Z^2))=j`$。在 $`y_0=\mathbf1+Z^2\in B`$ 上，$`F`$ 的赋值恰为 $`h`$，$`H`$ 为单位，故 $`\operatorname{Hull}(P(B))=O`$。
+**精确取值和归一化。** 在 $`y=\mathbf1+V^h[1]`$ 上，$`C_j=1`$ 对 $`j< h`$，此后均为 $`1+p^h`$。所以 $`F=-1,\ H=1,\ P(y)=-p^{-h}`$。另一方面，取 $`Z=[1+p]-\mathbf1`$，则 $`v_p(C_j(Z))=j+1`$，由二项式逐次展开可知。因此 $`v_p(z_j(Z^2))=j`$。在 $`y_0=\mathbf1+Z^2\in B`$ 上，$`F`$ 的赋值恰为 $`h`$，$`H`$ 为单位，故 $`\mathrm{Hull}(P(B))=O`$。
 
-还可直接看到逐槽条件在哪一步失效。设 $`2\le h<p`$，取 (12) 的对称极化 $`L`$，令 $`v=V^h[1]`$。在 $`(v,\mathbf1,\ldots,\mathbf1)`$ 上，只有 $`F`$ 取第一槽的项有贡献，因为 $`F(\mathbf1)=0`$。给第一槽单独乘 $`[u]`$，交换误差为
+还可直接看到逐槽条件在哪一步失效。设 $`2\le h< p`$，取 (12) 的对称极化 $`L`$，令 $`v=V^h[1]`$。在 $`(v,\mathbf1,\ldots,\mathbf1)`$ 上，只有 $`F`$ 取第一槽的项有贡献，因为 $`F(\mathbf1)=0`$。给第一槽单独乘 $`[u]`$，交换误差为
 ```math
  \frac{F([u]v)-uF(v)}{h p^h}
  \equiv\frac{u-\chi}{h p^h}\pmod O .
@@ -275,7 +275,7 @@ $`H_j\ge0`$。把第 $`i_j`$ 行的 $`\lambda t^{\alpha+pl}`$ 写成 $`\sigma^{-
 
 若希望在对角上按一次权 $`u`$ 变换，可令 $`m=1+(q-1)p^{h-1}`$，取 $`w_0^{m-h}P`$。因为 $`u^{m-1}\equiv1\bmod p^h`$，该多项式在单位作用下模整按 $`u`$ 变换。上述两个取值点的 $`w_0`$ 均为单位，故同样达到 $`h`$ 层分母并保持归一化。此处多项式次数已经改为 $`m`$。
 
-**小素数。** 若允许向后多取两行，任意素数和任意 $`h\ge1`$ 也能达到 $`h`$ 层。取 $`l=h+2,\ s=l+d+1`$，将 (12) 的 $`F,c`$ 换成 $`z_l-z_{l+d},C_{l-1}`$，保留 $`H`$ 的次数 $`h-1`$，改取 $`P=w_0^h+p^{-h}FH`$。上面两处用到的估计分别成为 $`l(j-1)-v_p(j)\ge h`$ 对 $`j\ge2`$ 成立，以及 $`p^{l-1}-l\ge h`$。因此同样满足 (11)。此时 $`P(\mathbf1)=1`$ 且 $`P(\mathbf1+V^l[1])=1-p^{-h}`$。这也补全了第 9.1 节在所有 $`h<p`$ 情形的尖锐性。
+**小素数。** 若允许向后多取两行，任意素数和任意 $`h\ge1`$ 也能达到 $`h`$ 层。取 $`l=h+2,\ s=l+d+1`$，将 (12) 的 $`F,c`$ 换成 $`z_l-z_{l+d},C_{l-1}`$，保留 $`H`$ 的次数 $`h-1`$，改取 $`P=w_0^h+p^{-h}FH`$。上面两处用到的估计分别成为 $`l(j-1)-v_p(j)\ge h`$ 对 $`j\ge2`$ 成立，以及 $`p^{l-1}-l\ge h`$。因此同样满足 (11)。此时 $`P(\mathbf1)=1`$ 且 $`P(\mathbf1+V^l[1])=1-p^{-h}`$。这也补全了第 9.1 节在所有 $`h< p`$ 情形的尖锐性。
 
 ### 9.3　独立的小规模核对
 
@@ -285,7 +285,7 @@ $`H_j\ge0`$。把第 $`i_j`$ 行的 $`\lambda t^{\alpha+pl}`$ 写成 $`\sigma^{-
 
 ## 10　低分歧时对角相容的加强
 
-若 $`e\le p-1`$，在 (11) 及 $`1\le h<p`$ 下，总有
+若 $`e\le p-1`$，在 (11) 及 $`1\le h< p`$ 下，总有
 ```math
  v_p P(y)\ge-\min\left\{h,\frac{h(h+1)}{2e}\right\} .\tag{13}
 ```

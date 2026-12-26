@@ -76,7 +76,7 @@
 
 给定两个中心的两个常数。对每个整数 $`r\ge0`$ 先构造 $`g_r`$，使它在两中心都与指定常数相差阶至少 $`p(r+1)`$，并且
 ```math
- \deg_Y g_r\le r,\qquad \deg_w g_r<r w_++2p . \tag{2}
+ \deg_Y g_r\le r,\qquad \deg_w g_r< r w_++2p . \tag{2}
 ```
 先在 $`\mathbb F_p[X]`$ 内对互素的 $`X^{p(r+1)},(X-1)^{p(r+1)}`$ 用中国剩余定理插入两个常数。若当前权次数 $`D\ge r w_++2p`$，考虑
 ```math
@@ -115,11 +115,11 @@
 
 若 $`g`$ 仅依赖 $`X`$，取整除所有正的 $`X`$ 指数的最大 $`p`$ 幂 $`u`$。则 $`u\le P_p`$，且 $`\partial_X^{[u]}g\ne0`$，因为 $`(1+V)^{mu}=(1+V^u)^m`$，某个 $`m`$ 非 $`p`$ 倍数。此导数在 0、1 的普通阶均至少 $`J_0+1-u`$。故 $`D\ge 2(J_0+1)-u`$，已经足够。
 
-若 $`g`$ 含 $`Y`$，令 $`u`$ 为整除全部正的 $`Y`$ 指数的最大 $`p`$ 幂。由 $`p\deg_Y g\le D<p^s`$ 得 $`pu\le P_p`$。同理
+若 $`g`$ 含 $`Y`$，令 $`u`$ 为整除全部正的 $`Y`$ 指数的最大 $`p`$ 幂。由 $`p\deg_Y g\le D< p^s`$ 得 $`pu\le P_p`$。同理
 ```math
  H=\partial_Y^{[u]}g\ne0,\qquad
  \deg_w H\le D-pu,\qquad
- \operatorname{ord}_0H,\operatorname{ord}_1H\ge J_0+1-pu . \tag{3}
+ \mathrm{ord}_0H,\mathrm{ord}_1H\ge J_0+1-pu . \tag{3}
 ```
 这里第二槽作普通加法增量，与中心 1 的 $`Y\mapsto Y-\lambda(x)`$ 交换。
 
@@ -127,7 +127,7 @@
 
 设 $`\deg_Y g\le L`$，只须讨论 $`g`$ 含 $`Y`$ 的情形。令 $`m=L-u\ge0`$，则 (3) 的 $`H`$ 满足
 ```math
- \deg_Y H\le m,\qquad \operatorname{ord}_0H,\operatorname{ord}_1H\ge pm .
+ \deg_Y H\le m,\qquad \mathrm{ord}_0H,\mathrm{ord}_1H\ge pm .
 ```
 我们证明它在 $`R`$ 上可写成
 ```math
@@ -148,7 +148,7 @@
 以下取 $`k=\overline{\mathbb F}_p`$，$`R_2=k[X,Y]`$。对任意两个互素的非常数多项式 $`F,G`$，写
 ```math
  d=\deg_w F,\quad e=\deg_w G,\quad I=(F,G),\quad
- a_i=\operatorname{ord}_i F,\quad b_i=\operatorname{ord}_i G
+ a_i=\mathrm{ord}_i F,\quad b_i=\mathrm{ord}_i G
  \quad (i=0,1).
 ```
 我们将用到两个初等界
@@ -195,7 +195,7 @@
 ```
 在第二个中心的增量坐标 $`x=X-1,y=Y-\lambda(x)`$ 下，它仍是 $`\partial_x-x^{p-1}\partial_y`$，因为 $`\lambda'(x)=x^{p-1}-(1+x)^{p-1}`$。故它使权次数至少降低 1，使两处的阶各至多降低 1。又有 $`\partial^p=\partial_Y`$。事实上特征 $`p`$ 下 $`\partial^p`$ 仍为导子，它在 $`X`$ 上为零，在 $`Y`$ 上为 $`-((p-1)!)=1`$，最后一个等号由非零剩余类按逆元配对得到。
 
-若 $`F`$ 是 $`R_2`$ 中任一不可约非常数多项式，则 $`\partial F\ne0`$。否则 $`\partial_Y F=\partial^pF=0`$，进而 $`\partial_X F=0`$，使 $`F`$ 为 $`p`$ 次幂。因权次数严格下降，$`F,\partial F`$ 互素。置 $`\delta=\deg_w F`$、$`a=\operatorname{ord}_0F`$、$`b=\operatorname{ord}_1F`$，由 (5) 得
+若 $`F`$ 是 $`R_2`$ 中任一不可约非常数多项式，则 $`\partial F\ne0`$。否则 $`\partial_Y F=\partial^pF=0`$，进而 $`\partial_X F=0`$，使 $`F`$ 为 $`p`$ 次幂。因权次数严格下降，$`F,\partial F`$ 互素。置 $`\delta=\deg_w F`$、$`a=\mathrm{ord}_0F`$、$`b=\mathrm{ord}_1F`$，由 (5) 得
 ```math
  a(a-1)+b(b-1)\le \delta(\delta-1).
 ```
@@ -203,11 +203,11 @@
 ```math
  a+b\le 1+\sqrt{1+2\delta(\delta-1)}\le 1+\sqrt2\,\delta .
 ```
-当 $`\delta\ge p`$，右端不超过 $`(\sqrt2+1/p)\delta`$。当 $`\delta<p`$，多项式仅依赖 $`X`$，从而 $`a+b\le\delta`$。
+当 $`\delta\ge p`$，右端不超过 $`(\sqrt2+1/p)\delta`$。当 $`\delta< p`$，多项式仅依赖 $`X`$，从而 $`a+b\le\delta`$。
 
 对任意非零多项式 $`H`$，令 $`U(H)`$ 为其所有权次数小于 $`p`$ 的不可约因子的权次数之和，按重数计入。次数及两中心的阶在乘法下均相加，所以
 ```math
- \operatorname{ord}_0H+\operatorname{ord}_1H
+ \mathrm{ord}_0H+\mathrm{ord}_1H
  \le (\sqrt2+1/p)\deg_w H-(\sqrt2-1+1/p)U(H). \tag{7}
 ```
 将此式用于第 5 节 (3)，得到
@@ -242,7 +242,7 @@
 现在给两个中心指定两个常数。对每个 $`r\ge0`$ 先用普通 $`X`$ 的中国剩余定理插入常数到阶 $`(r+1)V-1`$，再模 $`(F,G)^{r+1}`$ 取 (6) 给出的代表 $`g_r`$。该理想的每项在两中心都有阶至少 $`(r+1)V`$，因此
 ```math
  \deg_w g_r\le (r+2)D_0-2,\qquad
- \operatorname{ord}_i(g_r-\text{中心 } i\text{ 的常数})\ge(r+1)V .
+ \mathrm{ord}_i(g_r-\text{中心 } i\text{ 的常数})\ge(r+1)V .
 ```
 到这里允许在代数闭包上计算。若指定的常数在 $`\mathbb F_p`$ 内，上述次数范围中的 jet 条件是 $`\mathbb F_p`$ 上的有限线性方程组，扩域后有解便在 $`\mathbb F_p`$ 上有解。
 

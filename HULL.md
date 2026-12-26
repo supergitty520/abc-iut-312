@@ -28,7 +28,7 @@
 这里 $`\varphi(P)=H_P`$，而 $`\mu(P)=1`$。任何子包为 $`p^a\mathbb Z_p\times p^b\mathbb Z_p`$，其中 $`a\ge-1,\ b\ge0`$。等体积要求 $`a+b=0`$。只有 $`(0,0)`$ 和 $`(-1,1)`$ 两解。因此
 ```math
  H_{\Xi(P)}=H_0\cup H_1,\quad
- 1=\mu(P)<\mu(H_{\Xi(P)})=2-1/p<p=\mu(H_P).
+ 1=\mu(P)<\mu(H_{\Xi(P)})=2-1/p< p=\mu(H_P).
 ```
 点 $`(p^{-1},1)`$ 明确不在前两个包里。即使把 $`P`$ 换成紧开直积 $`(p^{-1}+\mathbb Z_p)\times\mathbb Z_p`$ 也一样。
 

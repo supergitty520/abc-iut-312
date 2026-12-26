@@ -36,7 +36,7 @@ python3 -B compact.py
 
 | 检验 | 结果 |
 |---|---|
-| $`P,R,\ell`$ | 素数，$`6\ell+2<P<R`$，$`D\equiv3\bmod8`$ |
+| $`P,R,\ell`$ | 素数，$`6\ell+2< P< R`$，$`D\equiv3\bmod8`$ |
 | $`b_0^2=a_0^3+27Dc^6`$，$`\gcd(a_0b_0,c)=1`$ | 成立，$`c>0`$ |
 | $`\lvert a_0\rvert,\lvert b_0\rvert,c`$ 的二进制位数 | $`12212022,\ 18318035,\ 6105993`$ |
 | $`v_2(c),v_3(c),v_P(c),v_R(c)`$ | $`1,0,5,0`$ |
@@ -97,7 +97,7 @@ python3 -B compact.py
  \quad(C_2,C_3,C_\ell)=(3,4,2.001).
  \end{aligned}
 ```
-这就给出 (1)。脚本用 $`\log x=2\operatorname{arctanh}((x-1)/(x+1))`$ 和几何级数尾界计算。全程不需分解 $`c`$ 中的大素因子，不需素数分布假设，也不需把任何差当作渐近误差。
+这就给出 (1)。脚本用 $`\log x=2\mathrm{arctanh}((x-1)/(x+1))`$ 和几何级数尾界计算。全程不需分解 $`c`$ 中的大素因子，不需素数分布假设，也不需把任何差当作渐近误差。
 
 
 ## 5　Zhou 的显式数值命题
@@ -110,7 +110,7 @@ python3 -B compact.py
 
 结论是按 Zhou 的定义，对 GEN50 有
 ```math
- \frac{B_Z-Q}{A'}\le\beta\,(\operatorname{RHS}_{1.9}-\operatorname{LHS}_{1.9})<-0.6412798.
+ \frac{B_Z-Q}{A'}\le\beta\,(\mathrm{RHS}_{1.9}-\mathrm{LHS}_{1.9})<-0.6412798.
 ```
 这对该预印本的 (1.7)、(1.9) 都给出反例。也可对 [Zhou II 第二版第 4 页](https://arxiv.org/pdf/2510.05448v2#page=4) 取 $`M=N=D(c/2)^6,\ N'_\ell=N`$，依据同文命题 2.1(b) 与 2.2 的式 (3) 作相同检验。与 [ZHOU.md](ZHOU.md) 的 GEN41 相互独立之处为系数向量、辅助素数、完整坐标规模以及是否需要普通性，所用基点和局部理论有共同部分。
 

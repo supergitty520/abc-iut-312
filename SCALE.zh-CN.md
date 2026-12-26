@@ -20,11 +20,11 @@
 
 依 [I 定义 5.2(iv)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=134)、[II 定义 4.9(viii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf#page=158)，把资料记为
 ```math
-A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v)_v).
+A=(C,\mathrm{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v)_v).
 ```
 其中 $`\rho_v`$ 是从全局实除子在 $`v`$ 的射线到局部实化除子射线的拓扑幺半群同构。取 $`t>0`$，设
 ```math
-D_t A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v/t)_v).
+D_t A=(C,\mathrm{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v/t)_v).
 ```
 **所有**位置都按同一个 $`t`$ 调整，包括有限好位。全局用原来的范畴，各局部 $`L_v`$ 均用原件，特别保留局部基本群、劈裂、单位模和相应 Kummer 结构。
 
@@ -65,7 +65,7 @@ P_{p,j}=p^{\lfloor\lambda_{p,j}\rfloor}M_{p,j}.
 ```
 确实，除去右端的 $`p`$ 幂后，左端剩余格在 $`M`$ 内且含本原向量，保格群在本原向量上传递，原来的子格又对 $`\mathbb Z_p`$ 乘法封闭。无穷位取张量内积下半径 $`\pi^{j+1}`$ 的球。这些原区域都是紧的。除有限多处外是标准整格，按 [SCOPE.md 第 2–3 节](SCOPE.md) 先并后包，再按权取行列式，得次数 $`b`$，已除去共同的正幂。由 [HULL_ORDER.md 式 (1)](HULL_ORDER.md) 及 RAW.zh-CN.md 第 7 节，
 ```math
- c_0Q\ \le b\ \le U+A'\log(2)/2\ <Q<0,\qquad
+ c_0Q\ \le b\ \le U+A'\log(2)/2\ < Q<0,\qquad
  c_0=\overline{j^2}=\ell(\ell+1)/12.
 ```
 左侧只用原生各处普通整数张量的分量包，在坏位有次数 $`-\lambda_{p,j}\log p`$，在好位有次数 0。无穷位至少有单位球的分量包。右侧使用完整保格群的上界，保留额外无穷位误差。若先在固定坐标作[共同上界定理](SCOPE.md)所列的更多操作，保留原输入且末端仍取一次包，上式仍成立。

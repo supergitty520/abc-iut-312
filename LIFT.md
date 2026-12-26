@@ -7,17 +7,17 @@
 设 $`p`$ 奇，$`K/\mathbb Q_p`$ 有限，$`d=[K:\mathbb Q_p]`$，$`G=G_K`$，$`\mu_p\not\subset K`$。置
 ```math
  M=\log\mathcal O_K^\times,\quad L=(2p)^{-1}M,\quad
- t=\operatorname{Tr}_{K/\mathbb Q_p}/c,\qquad \operatorname{Tr}(L)=c\mathbb Z_p .
+ t=\mathrm{Tr}_{K/\mathbb Q_p}/c,\qquad \mathrm{Tr}(L)=c\mathbb Z_p .
 ```
 把 $`t`$ 看成 $`L`$ 上本原的 $`\mathbb Z_p`$ 线性函数。局部互反和对数给出 $`G`$ 的自同构在 $`L`$ 上的作用。
 
-**命题。** 该作用模 $`p`$ 的像等于 $`\operatorname{Stab}_{\mathrm{GL}(L/pL)}(\bar t)`$。特别地当绝对分歧指数 $`e\le p-2`$ 时，$`L=\pi^{1-e}\mathcal O_K`$，无论 $`d`$ 奇偶、剩余次数 $`f`$ 为何，
+**命题。** 该作用模 $`p`$ 的像等于 $`\mathrm{Stab}_{\mathrm{GL}(L/pL)}(\bar t)`$。特别地当绝对分歧指数 $`e\le p-2`$ 时，$`L=\pi^{1-e}\mathcal O_K`$，无论 $`d`$ 奇偶、剩余次数 $`f`$ 为何，
 ```math
- \sum_{\alpha\in\operatorname{Aut}(G)}\alpha(\mathcal O_K)=L .
+ \sum_{\alpha\in\mathrm{Aut}(G)}\alpha(\mathcal O_K)=L .
  \tag{1}
 ```
 
-所有作用保持迹，这可直接由 [局部 Tate 对偶，定理 5.1.1(iii)](https://webusers.imj-prg.fr/~pierre.colmez/tsinghua.pdf#page=99) 验证。对 $`G`$ 的自同构拉回 $`\mu_{p^a}`$ 得循环模 $`N`$，$`H^2(G,N)`$ 的阶仍为 $`p^a`$，故 $`\operatorname{Hom}_G(N,\mu_{p^a})`$ 有同样的阶，即两个作用相同。让 $`a`$ 变化得到圆分特征不变。它在主单位上的对数按互反约定为 $`\pm\operatorname{Tr}\circ\log`$。这也处理 $`d=1`$。
+所有作用保持迹，这可直接由 [局部 Tate 对偶，定理 5.1.1(iii)](https://webusers.imj-prg.fr/~pierre.colmez/tsinghua.pdf#page=99) 验证。对 $`G`$ 的自同构拉回 $`\mu_{p^a}`$ 得循环模 $`N`$，$`H^2(G,N)`$ 的阶仍为 $`p^a`$，故 $`\mathrm{Hom}_G(N,\mu_{p^a})`$ 有同样的阶，即两个作用相同。让 $`a`$ 变化得到圆分特征不变。它在主单位上的对数按互反约定为 $`\pm\mathrm{Tr}\circ\log`$。这也处理 $`d=1`$。
 
 取 [JW 第 74–76 页 §1.2、定理 2、§1.4(a)](https://epub.uni-regensburg.de/26689/1/jannsen17.pdf#page=4) 中的生成元 $`\sigma,\tau,x_0,\ldots,x_d`$。野惯性 $`P`$ 是各 $`x_i`$ 正规生成的 pro-$`p`$ 群，驯商由 $`\sigma,\tau`$ 分裂，$`\sigma\tau\sigma^{-1}=\tau^{p^f}`$。令 $`q=p^s`$ 为 $`K`$ 的最大驯扩张中 $`p`$ 幂单位根的数目。$`s\ge1`$，因为加 $`\mu_p`$ 驯分歧，且 $`s`$ 有界，因为 $`p^{s-1}\mid e`$。特别地 $`e\le p-2`$ 时 $`s=1`$。置 $`R=\mathbb Z/q`$，$`\chi`$ 为模 $`q`$ 圆分特征。野关系用左作用写为
 ```math
@@ -45,7 +45,7 @@
 ```math
  T w=(\sigma-\chi(\sigma)e_{\chi,I})w .
 ```
-事实上 $`\langle x_0,\tau\rangle`$ 的定义为 $`\big(\prod_{j=0}^{p-2}x_0^{h^{p-1-j}}\tau\big)^{\varpi/(p-1)}`$，$`h\bmod q=\chi(\tau)`$，$`\varpi\in\widehat{\mathbb Z}`$ 只有 $`p`$ 分量为 1。括号内的线性增量是 $`\sum_{j=0}^{p-2}\chi(\tau)^{-j}\tau^j w`$，外幂可用模 $`q`$ 同余于 $`(p-1)^{-1}`$ 且被 $`\operatorname{ord}(\tau^{p-1})`$ 整除的整数逼近。故须再施行 $`\langle\tau^{p-1}\rangle`$ 平均并除以 $`p-1`$，正得 $`e_{\chi,I}w`$。这里用到 $`\chi(\tau)^{p-1}=1`$，且 $`W`$ 与 $`D`$ 在此层交换。参见 [JW §2.3](https://epub.uni-regensburg.de/26689/1/jannsen17.pdf#page=9)。
+事实上 $`\langle x_0,\tau\rangle`$ 的定义为 $`\big(\prod_{j=0}^{p-2}x_0^{h^{p-1-j}}\tau\big)^{\varpi/(p-1)}`$，$`h\bmod q=\chi(\tau)`$，$`\varpi\in\widehat{\mathbb Z}`$ 只有 $`p`$ 分量为 1。括号内的线性增量是 $`\sum_{j=0}^{p-2}\chi(\tau)^{-j}\tau^j w`$，外幂可用模 $`q`$ 同余于 $`(p-1)^{-1}`$ 且被 $`\mathrm{ord}(\tau^{p-1})`$ 整除的整数逼近。故须再施行 $`\langle\tau^{p-1}\rangle`$ 平均并除以 $`p-1`$，正得 $`e_{\chi,I}w`$。这里用到 $`\chi(\tau)^{p-1}=1`$，且 $`W`$ 与 $`D`$ 在此层交换。参见 [JW §2.3](https://epub.uni-regensburg.de/26689/1/jannsen17.pdf#page=9)。
 
 在 $`(1-e_{\chi,I})W`$ 上 $`T`$ 可逆，在 $`e_{\chi,I}W`$ 上取余商恰剩下 Frobenius 的特征关系。因而
 ```math
@@ -101,7 +101,7 @@
 ```
 该函数非零，因为 $`F`$ 不含 $`\mu_{pq}`$。若 $`a`$ 映至 $`x\bmod D_i`$，则等变性给出 $`\psi([x,z])=q c(a)\lambda_i(z)`$，$`z\in D_i`$。对 $`1\le j\le i`$ 定义 $`\lambda_j(u)=\lambda_i(u^{q^{i-j}})`$，$`u\in D_j`$。各函数都通过 $`D_j/D_{j+1}`$ 加性分解，因为 $`q`$ 次幂在相邻分次商间加性。用式 (5)，再把 $`\psi`$ 值中的因子 $`q`$ 除掉，得到
 ```math
- \lambda_{j+1}([x,u])=c(a)\lambda_j(u),\qquad 1\le j<i.
+ \lambda_{j+1}([x,u])=c(a)\lambda_j(u),\qquad 1\le j< i.
 ```
 取 $`c(a)\ne0`$，先令 $`j=1,u=x`$，得 $`\lambda_1(x)=0`$。再把 $`x`$ 与任意 $`u`$ 对换，利用交替性及每个 $`u`$ 都有相应原像，得 $`\lambda_1=0`$。逐级看 $`q`$ 次幂和交换子两种生成元，便有 $`\lambda_i=0`$，矛盾。
 
@@ -120,7 +120,7 @@ $`G`$ 有限生成，所以对各有限目标保持这些坐标的连续满射�
  \bigcup_{\alpha}\alpha(\mathcal O_K)=
  \begin{cases}
  L,& f\ge2,\\
- pL\cup\{z\in L:\operatorname{Tr}(z)\in\mathbb Z_p^\times\},& f=1 .
+ pL\cup\{z\in L:\mathrm{Tr}(z)\in\mathbb Z_p^\times\},& f=1 .
  \end{cases}
 ```
 第二种情形两项相加就能得到 $`L`$。这比式 (1) 稍强。
@@ -128,10 +128,10 @@ $`G`$ 有限生成，所以对各有限目标保持这些坐标的连续满射�
 
 ## 6　允许域中有 p 次单位根，给出整轨道
 
-本节取任意奇素数 $`p`$ 及有限扩张 $`K/\mathbb Q_p`$，不再排除 $`\mu_p\subset K`$。保留 $`O=\mathcal O_K`$ 和上述 $`\operatorname{Tr},L,t`$。有下述比模 $`p`$ 张成稍强的等式
+本节取任意奇素数 $`p`$ 及有限扩张 $`K/\mathbb Q_p`$，不再排除 $`\mu_p\subset K`$。保留 $`O=\mathcal O_K`$ 和上述 $`\mathrm{Tr},L,t`$。有下述比模 $`p`$ 张成稍强的等式
 ```math
- \boxed{\ \sum_{\alpha\in\operatorname{Aut}(G_K)}\alpha(O)
- =\{z\in L:\operatorname{Tr}(z)\in\operatorname{Tr}(O)\}\ .}
+ \boxed{\ \sum_{\alpha\in\mathrm{Aut}(G_K)}\alpha(O)
+ =\{z\in L:\mathrm{Tr}(z)\in\mathrm{Tr}(O)\}\ .}
  \tag{6}
 ```
 在 $`O\subseteq L`$ 中，左边含 $`O`$，右边等于 $`O+\ker t`$。所有作用保持迹，故只要证明用轨道中的差能张满迹核。由于 $`t`$ 本原，$`\ker t/p\ker t`$ 单射到 $`L/pL`$，所以只需证明这些差模 $`p`$ 的张成包含 $`\ker\bar t`$。记全部轨道之和为 $`N`$。**以下取差时允许从 $`N`$ 中任意向量起步**，因为 $`N`$ 稳定，且差必然落在 $`N\cap\ker t`$。
@@ -155,9 +155,9 @@ $`\psi([x,u^{q^{i-j}}])=\psi([x,u]^{q^{i-j}})=q\lambda_{j+1}([x,u])\bmod pq`$，
 
 $`O`$ 在 $`L/pL`$ 中的像至少二维。令 $`|\mu_{p^\infty}(K)|=p^w`$，把加性 Haar 体积归一为 $`\mu(O)=1`$。对充分大的 $`h`$，对数把 $`U^h`$ 同构到 $`\mathfrak m^h`$，故 $`[M:\mathfrak m^h]=p^{f(h-1)-w}`$，$`\mu(M)=p^{-f-w}`$。于是 $`[O:O\cap pL]\ge p^{f+w}\ge p^2`$。在 $`L`$ 中，$`z_0,z_1`$ 共同张成一个直和因子，秩恰为一，因为主单位有唯一的关系 $`H z_0+qz_1=0`$，去除扭子即把该关系本原化。其余 $`z_2,\ldots,z_d`$ 自由。故 $`N`$ 中存在某个向量在 $`z_2,\ldots,z_d`$ 的至少一个方向上系数模 $`p`$ 非零。
 
-用 GALOIS.md 第 2 节的交换子对剪切和交换取差，即得整个尾部 $`z_3,\ldots,z_d`$。若起先只有 $`z_2`$ 的系数非零，先作同节的跨对代换取差即得 $`z_3`$。再由 $`z_4`$ 及式 (7) 取差得 $`z_0`$，由 $`z_4`$ 及跨对代换取差得 $`z_1`$。以上所得均为模 $`p`$ 的像，共张成 $`d-1`$ 维，恰是 $`\ker\bar t`$。当 $`d=2`$ 时，已有 $`p^2`$ 的指数下界直接给出 $`N=L`$，且由 $`\operatorname{Tr}(N)=\operatorname{Tr}(O)`$ 可知式 (6)。这完成证明。
+用 GALOIS.md 第 2 节的交换子对剪切和交换取差，即得整个尾部 $`z_3,\ldots,z_d`$。若起先只有 $`z_2`$ 的系数非零，先作同节的跨对代换取差即得 $`z_3`$。再由 $`z_4`$ 及式 (7) 取差得 $`z_0`$，由 $`z_4`$ 及跨对代换取差得 $`z_1`$。以上所得均为模 $`p`$ 的像，共张成 $`d-1`$ 维，恰是 $`\ker\bar t`$。当 $`d=2`$ 时，已有 $`p^2`$ 的指数下界直接给出 $`N=L`$，且由 $`\mathrm{Tr}(N)=\mathrm{Tr}(O)`$ 可知式 (6)。这完成证明。
 
-特别地，$`\operatorname{Tr} L\subseteq\mathbb Z_p`$ 是因为单位的范数仍为单位。若 $`p\nmid e`$，剩余域迹满给出 $`\operatorname{Tr} O=\mathbb Z_p`$，故 $`N=L`$。在野分歧处，若不同理想为 $`\mathfrak m^b`$，则 $`\operatorname{Tr}(O)=p^{\lfloor b/e\rfloor}\mathbb Z_p`$，这是把 $`p^{-j}O`$ 与逆不同理想比较得到的。式 (6) 因而也给出一个不必枚举群自同构的整轨道描述。它只断言加性张成，不能替代对单个自同构的整格等式，更没有给出全局拼接。
+特别地，$`\mathrm{Tr} L\subseteq\mathbb Z_p`$ 是因为单位的范数仍为单位。若 $`p\nmid e`$，剩余域迹满给出 $`\mathrm{Tr} O=\mathbb Z_p`$，故 $`N=L`$。在野分歧处，若不同理想为 $`\mathfrak m^b`$，则 $`\mathrm{Tr}(O)=p^{\lfloor b/e\rfloor}\mathbb Z_p`$，这是把 $`p^{-j}O`$ 与逆不同理想比较得到的。式 (6) 因而也给出一个不必枚举群自同构的整轨道描述。它只断言加性张成，不能替代对单个自同构的整格等式，更没有给出全局拼接。
 
 
 ## 7　主单位为特征子群的依据
@@ -175,8 +175,8 @@ $`O`$ 在 $`L/pL`$ 中的像至少二维。令 $`|\mu_{p^\infty}(K)|=p^w`$，把
 
 本节是原命题模 $`p`$ 版的加强，使用同一 $`q=p^s`$ 分次，$`p`$ 为奇数且 $`\mu_p\not\subset K`$。给 $`L`$ 赋 $`p`$ 进拓扑，则
 ```math
- \operatorname{im}\big(\operatorname{Aut}(G_K)\to\mathrm{GL}(L)\big)
-   =\operatorname{Stab}(t).
+ \mathrm{im}\big(\mathrm{Aut}(G_K)\to\mathrm{GL}(L)\big)
+   =\mathrm{Stab}(t).
  \tag{8}
 ```
 
@@ -193,6 +193,6 @@ $`O`$ 在 $`L/pL`$ 中的像至少二维。令 $`|\mu_{p^\infty}(K)|=p^w`$，把
 ```
 上式按分次商的加法记号书写，中间等号用第 4 节式 (5)，末等号用星号相伴，$`P_p`$ 与 $`A`$ 作用相容。若 $`a=1`$，幂项另有 $`y_a^p`$，来自 $`e_0`$ 部分，特征余商中为零。这里 $`(x_1 y_a)^p=x_1^p y_a^p\bmod D_4`$，因 $`[x_1,y_a]`$ 在此层中心且 $`\binom p2`$ 被 $`p`$ 整除。故更改 $`x_0`$ 在 $`D_3/D_4`$ 的提升可得满射。以 $`i=3`$ 启动第 4 节，保留到 $`X/D_3`$。取单位坐标模 $`p^2`$ 可经这一层分解，故极限中得到所需的模 $`p^2`$ 作用。这个做法未假定 $`X/D_4`$ 上的提升也被全部更高层保持。
 
-**闭群论证。** 连续作用的像闭，因为有限生成 profinite 群的自同构群为紧群。例如取各给定上界以下指数的开正规子群的交作特征邻域基，就可在有限商的自同构群中按相容性取逆极限。模 $`p`$ 的像为完整的迹稳定子，故将上述 $`E_{aa}`$ 作共轭，在一阶余商中可得全部核内秩一投影的张成，即 $`\operatorname{End}(\ker\bar t)`$。标准对角投影和一行中另含单个非对角 1 的投影之差给出矩阵单位。再由稳定子中的平移共轭，可得任意从迹坐标到迹核的增量。因此一阶余商上的像为全部 $`\bar t\,N=0`$ 的矩阵。若某矩阵为 $`1+p^i N\bmod p^{i+1}`$，取 $`p`$ 次幂得到 $`1+p^{i+1}N\bmod p^{i+2}`$，因为 $`p`$ 奇、$`i\ge1`$。逐层即得全部同余子群，式 (8) 成立。$`d=1`$ 时右侧平凡。
+**闭群论证。** 连续作用的像闭，因为有限生成 profinite 群的自同构群为紧群。例如取各给定上界以下指数的开正规子群的交作特征邻域基，就可在有限商的自同构群中按相容性取逆极限。模 $`p`$ 的像为完整的迹稳定子，故将上述 $`E_{aa}`$ 作共轭，在一阶余商中可得全部核内秩一投影的张成，即 $`\mathrm{End}(\ker\bar t)`$。标准对角投影和一行中另含单个非对角 1 的投影之差给出矩阵单位。再由稳定子中的平移共轭，可得任意从迹坐标到迹核的增量。因此一阶余商上的像为全部 $`\bar t\,N=0`$ 的矩阵。若某矩阵为 $`1+p^i N\bmod p^{i+1}`$，取 $`p`$ 次幂得到 $`1+p^{i+1}N\bmod p^{i+2}`$，因为 $`p`$ 奇、$`i\ge1`$。逐层即得全部同余子群，式 (8) 成立。$`d=1`$ 时右侧平凡。
 
 此结论与 WILD.md 第 5 节相容，并补足无 $`\mu_p`$ 时的二次扩张。此时单个非零向量的轨道完全由 $`h(x)`$ 与 $`t(x)`$ 决定。除去其 $`p`$ 幂因子后，若迹为单位，用迹方向到核的平移，若迹不是单位，则核部分本原，利用核上的一般线性群。

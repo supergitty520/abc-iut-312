@@ -125,7 +125,7 @@ $`\mathbb E e^{-Y_i^2/12}\le1-1/12+3/288\le e^{-7/96}`$。利用独立性和 Mar
 **对极化论证的逐项替换。** [原等变极化引理](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1902-L1964) 规定方向矩阵的二阶矩为恒等倍数，四阶矩有上界。改用 (3) 并无理由保留原来对任意 $`\ell^2`$ 权重的删除结论。实际需要的仅是下列两项。
 
 1. [低位的独立性](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L2166-L2207) 只要求删至多 $`cn`$ 行后仍满列秩。剩余矩阵的 Gram 矩阵至少为 $`7n/20`$ 倍恒等阵，故在实数域成立。只有有限多种行集，去掉有限多个素数以后在素域上一并成立。
-2. [最高位的交换子](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L2211-L2304) 取 $`0\le d_i<q`$、$`\sum d_i\le cnq`$。对任意 $`v`$，$`\sum_i(d_i/q)(a_iv)^2`$ 不超过最大的 $`cn`$ 项 $`(a_iv)^2`$ 之和，因为系数均在 $`[0,1]`$ 且总和至多 $`cn`$。据 (3)，该和至多 $`n\|v\|^2/20`$。对剩余行集 $`I`$ 因而有
+2. [最高位的交换子](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L2211-L2304) 取 $`0\le d_i< q`$、$`\sum d_i\le cnq`$。对任意 $`v`$，$`\sum_i(d_i/q)(a_iv)^2`$ 不超过最大的 $`cn`$ 项 $`(a_iv)^2`$ 之和，因为系数均在 $`[0,1]`$ 且总和至多 $`cn`$。据 (3)，该和至多 $`n\|v\|^2/20`$。对剩余行集 $`I`$ 因而有
 ```math
  \sum_{i\in I}(q-1-2d_i)a_i^\top a_i
  \succeq n\left(\frac7{20}(q-1)-\frac{2q}{20}\right)\mathrm{id}\succ0\qquad(q\ge2).

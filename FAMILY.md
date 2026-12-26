@@ -23,8 +23,8 @@
 ```math
 M=F(\sqrt{8\sqrt B}).
 ```
-这里根号内的 $`B`$ 是辅助 Mordell 方程的常数。$`M/\mathbb Q`$ 正规。$`\operatorname{Gal}(M/T)`$ 嵌入
-$`\mathrm{GL}_2(\mathbb F_3)\times\mathrm{GL}_2(\mathbb F_5)\times C_2^2`$，由两个扭点域及两个二次扩张得到。对角化或 Jordan 分解给出前两群的指数分别整除 24 和 120。又 $`[T:\mathbb Q]=2`$，故 $`\operatorname{Gal}(M/\mathbb Q)`$ 的指数整除 240，次数与 $`\ell`$ 互素。事实上 $`M`$ 也可由 $`E_0[3],E_0[5]`$ 和 $`X^4-64B`$ 的分裂域生成，因两模型在后一域同构，故 120 亦足够。以下取 240。
+这里根号内的 $`B`$ 是辅助 Mordell 方程的常数。$`M/\mathbb Q`$ 正规。$`\mathrm{Gal}(M/T)`$ 嵌入
+$`\mathrm{GL}_2(\mathbb F_3)\times\mathrm{GL}_2(\mathbb F_5)\times C_2^2`$，由两个扭点域及两个二次扩张得到。对角化或 Jordan 分解给出前两群的指数分别整除 24 和 120。又 $`[T:\mathbb Q]=2`$，故 $`\mathrm{Gal}(M/\mathbb Q)`$ 的指数整除 240，次数与 $`\ell`$ 互素。事实上 $`M`$ 也可由 $`E_0[3],E_0[5]`$ 和 $`X^4-64B`$ 的分裂域生成，因两模型在后一域同构，故 120 亦足够。以下取 240。
 
 反设有理模型 $`E_0[\ell]`$ 可约，取其两个一维构成因子。支撑检验保证 $`\ell`$ 处 $`B`$ 是单位且 $`t`$ 是单位，$`w`$ 整，$`B-w^2`$ 是单位，方程 $`Y^2=(BX^2-1)(BX-w)`$ 在 $`\ell`$ 处有好约化。这两个因子中至少有一个特征 $`\chi`$ 在 $`\ell`$ 处不分歧。下面给出理由。
 

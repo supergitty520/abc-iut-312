@@ -21,13 +21,13 @@ The motivation for this test comes from the temporary suppression of the concret
 Following [IUT I, Definition 5.2(iv)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=134) and [IUT II, Definition 4.9(viii)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf#page=158), write the data as
 
 ```math
-A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v)_v).
+A=(C,\mathrm{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v)_v).
 ```
 
 Here $`\rho_v`$ is an isomorphism of topological monoids from the ray at $`v`$ in the global real divisor space to the local realified divisor ray. For $`t>0`$, put
 
 ```math
-D_t A=(C,\operatorname{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v/t)_v).
+D_t A=(C,\mathrm{Prime}(C)\simeq\mathbb V,(L_v)_v,(\rho_v/t)_v).
 ```
 
 Use the same $`t`$ at **every** place, including finite places of good reduction. Keep the original global category and each local object $`L_v`$ unchanged. In particular, the local fundamental groups, splittings, unit modules, and corresponding Kummer structures are preserved.
@@ -80,7 +80,7 @@ P_{p,j}=p^{\lfloor\lambda_{p,j}\rfloor}M_{p,j}.
 Indeed, after dividing out the power of $`p`$ on the right, the lattice generating the union on the left lies in $`M`$ and contains a primitive vector. The lattice-preserving group acts transitively on primitive vectors, and the original sublattice is closed under multiplication by $`\mathbb Z_p`$. At infinity take the ball of radius $`\pi^{j+1}`$ for the tensor product inner product. These initial regions are all compact and are the standard integral lattices at all but finitely many places. Following [Sections 2–3 of SCOPE.md](SCOPE.md), take the union, form the hull, and then take the weighted determinant. Write $`b`$ for the degree after dividing out the common positive power. By [equation (1) of HULL_ORDER.md](HULL_ORDER.md) and Section 7 of RAW.md,
 
 ```math
- c_0Q\ \le b\ \le U+A'\log(2)/2\ <Q<0,\qquad
+ c_0Q\ \le b\ \le U+A'\log(2)/2\ < Q<0,\qquad
  c_0=\overline{j^2}=\ell(\ell+1)/12.
 ```
 

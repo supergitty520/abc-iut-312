@@ -48,7 +48,7 @@ At the remaining finite places set $`W_{p,j}=0`$, and at infinity set $`W_{\inft
 
 For the row with $`f=1`$ for input B below, it suffices to use (2a) at all ramified places and to follow pages 29–30 at the other places.
 
-**A necessary condition is $`Q\le U`$.** Ordinary number field and local field arithmetic determine both endpoints. The abstract quantity $`B_\Theta`$ has been eliminated. At infinity we allow a factor of $`2^{(n-1)/2}`$ in the radius of the entire Hermitian tensor product ball relative to the complex direct sum norm. To accommodate it we further increase the right-hand side to $`U+\frac{A'}2\log 2`$, where $`A'=(\ell+1)/4=\operatorname{avg}(n-1)`$.
+**A necessary condition is $`Q\le U`$.** Ordinary number field and local field arithmetic determine both endpoints. The abstract quantity $`B_\Theta`$ has been eliminated. At infinity we allow a factor of $`2^{(n-1)/2}`$ in the radius of the entire Hermitian tensor product ball relative to the complex direct sum norm. To accommodate it we further increase the right-hand side to $`U+\frac{A'}2\log 2`$, where $`A'=(\ell+1)/4=\mathrm{avg}(n-1)`$.
 
 The bound (2) tested here occurs in the proof in IUT IV before several relaxations. The **final statement** of Theorem 1.10 of IUT IV has larger constants. Even $`Q>U`$ would not directly refute that final inequality.
 
@@ -61,7 +61,7 @@ Let
  D=7^3 PR,\quad B=432D,\quad\ell=6000000001 .
 ```
 
-The three numbers $`P,R,\ell`$ are prime, $`\ell\equiv1\bmod4`$, and $`60\ell+1<P<R`$. We have $`B/16\equiv5\bmod8`$, $`B/27\equiv2\bmod9`$, and $`B\equiv6\bmod25`$. Here $`B`$ is the constant in the equation of the auxiliary curve and is distinct from $`B_\Theta`$.
+The three numbers $`P,R,\ell`$ are prime, $`\ell\equiv1\bmod4`$, and $`60\ell+1< P< R`$. We have $`B/16\equiv5\bmod8`$, $`B/27\equiv2\bmod9`$, and $`B\equiv6\bmod25`$. Here $`B`$ is the constant in the equation of the auxiliary curve and is distinct from $`B_\Theta`$.
 
 On $`w^2=t^3+B`$, take $`t_i`$ to be four times the respective entries in the following list of 17 rational numbers. Choose the positive square roots $`w_i=\sqrt{t_i^3+B}`$.
 
@@ -148,7 +148,7 @@ Take $`r=7`$ for the 17 points and their 136 pairwise sums. Using the identity
 ```math
  \widehat h\!\left(\sum v_i S_i\right)
  =\sum_i v_i(2v_i-\sum_k v_k)\widehat h(S_i)
- +\sum_{i<j}v_iv_j\widehat h(S_i+S_j),
+ +\sum_{i< j}v_iv_j\widehat h(S_i+S_j),
 ```
 
 we choose the upper or lower endpoint of each interval according to the sign of its coefficient. The script raw_height.py uses only reduced integer coordinates, rational numbers, and logarithm estimates with remainder bounds. A positive lower bound rules out the point at infinity.
@@ -173,7 +173,7 @@ None of these primes divides $`6B`$. The auxiliary curve has smooth reduction at
 
 For $`11\le p\le100000`$, raw_support.py applies the affine chord-and-tangent law directly to all 9588 primes. For the second interval, wide_support.cpp uses a segmented sieve of Eratosthenes to enumerate every prime and checks the Jacobian coordinates $`X,Z`$. Take a common multiple $`Z_0=12180`$ of the weighted projective coordinates $`z_i`$ of the base points and change each base point to the integral coordinates $`(Z_0^2t_i,Z_0^3w_i)`$. At every prime in the second interval this change is an isomorphism of curves. It preserves the point at infinity and the condition that the horizontal coordinate vanishes.
 
-The second interval uses radix $`2^{64}`$ and stores $`a`$ as $`a2^{64}\bmod p`$. After multiplying two such numbers to obtain $`x`$, find $`0\le c<2^{64}`$ such that $`x+cp`$ is divisible by $`2^{64}`$. Take the quotient and, if needed, subtract $`p`$ once. The input satisfies $`x<p2^{64}`$, so the intermediate sum is less than $`2p2^{64}<2^{103}`$ and unsigned 128-bit arithmetic suffices. Large coordinates are split into high and low 64-bit words, reduced separately, and then added. Before using the signed binary expansions, the program reconstructs the input coefficients from them as a check. The segment endpoints cover all odd integers in the interval, and the program also verifies the actual prime count.
+The second interval uses radix $`2^{64}`$ and stores $`a`$ as $`a2^{64}\bmod p`$. After multiplying two such numbers to obtain $`x`$, find $`0\le c<2^{64}`$ such that $`x+cp`$ is divisible by $`2^{64}`$. Take the quotient and, if needed, subtract $`p`$ once. The input satisfies $`x< p2^{64}`$, so the intermediate sum is less than $`2p2^{64}<2^{103}`$ and unsigned 128-bit arithmetic suffices. Large coordinates are split into high and low 64-bit words, reduced separately, and then added. Before using the signed binary expansions, the program reconstructs the input coefficients from them as a check. The segment endpoints cover all odd integers in the interval, and the program also verifies the actual prime count.
 
 An independent integer calculation maintains a count $`c(x)`$ for every $`\lfloor N/i\rfloor`$ and every positive integer up to $`\sqrt N`$, initialized to $`x-1`$. Process the primes $`p\le\sqrt N`$ in increasing order. For each prime, update the values for $`x\ge p^2`$ in decreasing order by
 
@@ -189,7 +189,7 @@ A separate implementation, independent_support.cpp, reduces the original fractio
 Y^2Z=X^3+B Z^3\pmod p.
 ```
 
-Specifically, take $`2^j<p<2^{j+1}`$ and $`r=\lceil 2^{64+j}/p\rceil`$. For $`0\le w<p^2`$, set $`q=\lfloor \lfloor w/2^j\rfloor r/2^{64}\rfloor`$. The inner floor decreases the unrounded quotient by less than $`2^j/p<1`$, and rounding the reciprocal upward increases it by less than $`2p/2^{64}`$. Hence $`-p<w-pq<2p`$. After detecting negative values by unsigned 64-bit wraparound, at most one addition or subtraction of $`p`$ suffices. Both algorithms use integer arithmetic for all decisions. Floating-point numbers enter only in the timing measurements.
+Specifically, take $`2^j< p<2^{j+1}`$ and $`r=\lceil 2^{64+j}/p\rceil`$. For $`0\le w< p^2`$, set $`q=\lfloor \lfloor w/2^j\rfloor r/2^{64}\rfloor`$. The inner floor decreases the unrounded quotient by less than $`2^j/p<1`$, and rounding the reciprocal upward increases it by less than $`2p/2^{64}`$. Hence $`-p< w-pq<2p`$. After detecting negative values by unsigned 64-bit wraparound, at most one addition or subtraction of $`p`$ suffices. Both algorithms use integer arithmetic for all decisions. Floating-point numbers enter only in the timing measurements.
 
 ## 5. Hypotheses of IUT I and IV
 
@@ -229,7 +229,7 @@ There is also a direct check that when the core exists it is the sign quotient. 
 
 Over $`K`$ choose a nonzero linear functional $`f:E_\lambda[\ell]\to\mathbb F_\ell`$. Take the intermediate quotient of the multiplication-by-$`\ell`$ cover by $`\ker f`$. All points of the fiber over the origin are rational over $`K`$, so the cuspidal decomposition group has trivial image in this cyclic quotient. Choose the zero above the origin as the center of inversion, then take the sign quotient and mark the cusp by the class of $`\pm1`$. By [EtTh, Definition 2.1 and Proposition 2.2, pp. 33–34](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=33), this yields the required type $`(1,\ell\text{-tors})^\pm`$.
 
-At each bad place first choose a lift to $`F`$. By varying its lift to $`K`$, the action of $`\operatorname{Gal}(K/F)`$ lets us identify the local Tate quotient map with the functional chosen above, since $`\mathrm{SL}_2`$ acts transitively on nonzero functionals. The local quotient map has kernel $`\mu_\ell`$. The corresponding cover is $`\mathbb G_m/q^{\ell\mathbb Z}\to\mathbb G_m/q^\mathbb Z`$, with the cusp corresponding to $`\pm1`$ as required. Every bad place has odd residue characteristic. By $`i\in F`$ and the Weil pairing we have $`\mu_{12}\subset F`$.
+At each bad place first choose a lift to $`F`$. By varying its lift to $`K`$, the action of $`\mathrm{Gal}(K/F)`$ lets us identify the local Tate quotient map with the functional chosen above, since $`\mathrm{SL}_2`$ acts transitively on nonzero functionals. The local quotient map has kernel $`\mu_\ell`$. The corresponding cover is $`\mathbb G_m/q^{\ell\mathbb Z}\to\mathbb G_m/q^\mathbb Z`$, with the cusp corresponding to $`\pm1`$ as required. Every bad place has odd residue characteristic. By $`i\in F`$ and the Weil pairing we have $`\mu_{12}\subset F`$.
 
 Use the sign structure determined by the standard form in [EtTh, Theorem 1.10(iii) and Remark 1.10.1(ii), p. 28](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=28). Upon projection to $`K_v^\times/(K_v^\times)^\ell`$ the two signs give the same class because $`\ell`$ is odd. At each such place use the local splitting compatible with the sign structure specified in [EtTh, Definition 2.5(i), p. 36](https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Etale%20Theta%20Function%20and%20its%20Frobenioid-theoretic%20Manifestations.pdf#page=36). At all other places choose arbitrary lifts. These choices are independent and provide the cover, section, and cusp of [IUT I, Definition 3.1(d)–(f)](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf#page=62). For these initial data we then use distinctly labeled copies of the Hodge theaters and full links as in [IUT III, Definition 3.8](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=112). The numerical endpoints are independent of any additional choice of a single isomorphism.
 
@@ -376,7 +376,7 @@ We evaluate logarithms using rational interval arithmetic. First rescale the arg
 
 Both inputs passed the check in (4). For every row in the table above,
 ```math
- U+\tfrac12 A'\log2<Q .
+ U+\tfrac12 A'\log2< Q .
 ```
 Thus $`Q\le B_\Theta`$ and (2) cannot both hold. This **tests the chain of reasoning linking the two papers**. Even if one disputes a particular interpretation of “possible images,” the question remains how the same real number $`B_\Theta`$ could satisfy both endpoint bounds.
 

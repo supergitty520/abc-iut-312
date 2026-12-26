@@ -24,13 +24,13 @@ H\left(\bigcup_{g\in G}g(xL)\right)=p^k H(L).
 ```
 若 $`d_r=[K_r:\mathbb Q_p]`$，行列式的赋值为 $`d_r a`$，而所有矩阵条目都属于 $`p^k\mathbb Z_p`$，故 $`k\le a`$。这给出
 ```math
-\operatorname{ind2Term}=(a-k)\log p\ \ge \{a\}\log p.
+\mathrm{ind2Term}=(a-k)\log p\ \ge \{a\}\log p.
 ```
 若 $`L_r`$ 是分式理想，则 $`k=\lfloor a\rfloor`$。对一般格只用不等式。即使进一步容许保持整个 $`L`$ 的任意线性自同构，(A) 不变，因为 $`p^k L`$ 仍给出上界。若容许标签置换且先取并再取包，(A) 中 $`k`$ 要换成允许位置的最小值。
 
 ## 三　整体严格正性和显式下界
 
-用 [Gap.lean 的定义和加权恒等式](https://github.com/lana-agents/iut/blob/f1d9708eefeb26de1c79638a944c658bce1b605a/Iut/WallEquiv/Gap.lean#L747-L773) 令 $`\Delta`$ 等于固定标签模型的 RHS 减去 $`\log\operatorname{vol}(\mathrm{LGP}\cdot H(\mathrm{VC}(I)))`$。无穷位差为零，有限位按各标号、各元组的正权平均后相加。固定的一个标号 $`j`$ 满足 $`1\le j\le m=(\ell-1)/2`$。在选中坏位 $`w`$（在 $`F`$ 上），设 $`m_w`$ 为 Tate 参数的正整数阶，$`e_w,f_w`$ 为绝对分歧指数和剩余次数。缩放指数为
+用 [Gap.lean 的定义和加权恒等式](https://github.com/lana-agents/iut/blob/f1d9708eefeb26de1c79638a944c658bce1b605a/Iut/WallEquiv/Gap.lean#L747-L773) 令 $`\Delta`$ 等于固定标签模型的 RHS 减去 $`\log\mathrm{vol}(\mathrm{LGP}\cdot H(\mathrm{VC}(I)))`$。无穷位差为零，有限位按各标号、各元组的正权平均后相加。固定的一个标号 $`j`$ 满足 $`1\le j\le m=(\ell-1)/2`$。在选中坏位 $`w`$（在 $`F`$ 上），设 $`m_w`$ 为 Tate 参数的正整数阶，$`e_w,f_w`$ 为绝对分歧指数和剩余次数。缩放指数为
 ```math
 a_j=\frac{j^2m_w}{2\ell e_w}.
 ```

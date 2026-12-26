@@ -64,7 +64,7 @@
 ```math
  p\mid E\quad\Longrightarrow\quad M\ge\ell(p-1).
 ```
-当 $`h_1=0`$ 时后式由 $`p\ell\mid E`$ 得到。$`\mu_p\subset K`$ 时 $`\bar w(1)`$ 非例外，因 $`e_u<p-1`$。若 $`E\ge p-1`$，对每个整数 $`b\ge1`$ 都有
+当 $`h_1=0`$ 时后式由 $`p\ell\mid E`$ 得到。$`\mu_p\subset K`$ 时 $`\bar w(1)`$ 非例外，因 $`e_u< p-1`$。若 $`E\ge p-1`$，对每个整数 $`b\ge1`$ 都有
 ```math
  P_u\ge b-4p^b/M . \tag{4}
 ```
@@ -72,7 +72,7 @@
 ```math
  P_u\ge 1-p/E . \tag{5}
 ```
-用 $`G_1\le p-E`$ 为阈值。因 $`p\nmid E,\ E>p`$，首层不并列。余维至少 $`f`$。当 $`f=1`$ 时 $`\operatorname{Tr}(1)=E`$ 为单位，故普通输入也能避开这一子空间。其余标号按同一方法处理，得式 (5)。
+用 $`G_1\le p-E`$ 为阈值。因 $`p\nmid E,\ E>p`$，首层不并列。余维至少 $`f`$。当 $`f=1`$ 时 $`\mathrm{Tr}(1)=E`$ 为单位，故普通输入也能避开这一子空间。其余标号按同一方法处理，得式 (5)。
 
 固定 $`\eta>0`$。结合式 (2)、(4)、(5)，可得
 ```math
@@ -85,7 +85,7 @@
 ```math
  P_u\log p\ge(b-1/2)\log p\ge\tfrac14\log(\ell/8).
 ```
-对任意固定 $`0<\eta<1`$，以式 (6) 处理 $`\ell/8<p\le(1-\eta)\ell`$。因每个出现的 $`n_u\ge1/D`$，得到
+对任意固定 $`0<\eta<1`$，以式 (6) 处理 $`\ell/8< p\le(1-\eta)\ell`$。因每个出现的 $`n_u\ge1/D`$，得到
 ```math
  \boxed{\#\{p\le(1-\eta)\ell:\ \text{存在选中位}\}\cdot\log\ell=o(h).} \tag{7}
 ```
@@ -118,7 +118,7 @@
 **证明。** 取 $`N=2e\ell`$，$`e_N(t)=\exp(2\pi i t/N)`$。离散函数 $`F(a)=\{a/N+z\}`$ 在 $`a\bmod N`$ 上的平均值是 $`1/2+O(1/N)`$，周期总变差至多 2。记其归一化 Fourier 系数为 $`\widehat F(r)`$，对差分取 Fourier 变换给
 ```math
  |\widehat F(r)|\le\frac2{N|1-e_N(r)|}
- \le \frac1{2\min(r,N-r)}\qquad (0<r<N).
+ \le \frac1{2\min(r,N-r)}\qquad (0< r< N).
 ```
 区间示性函数 $`\mathbf1_{[1,m]}`$ 也有同一非零频率界。对任意 $`\ell\nmid r`$，平方展开完全和、令两个指标的差为 $`h`$、再对另一指标求和，可得
 ```math
@@ -156,7 +156,7 @@
 
 **第三种，$`E>p`$ 且 $`p\mid E`$ 或 $`E\ge3p/2`$。** 对前者用式 (4) 的 $`b=1`$，对 $`p\nmid E`$ 的后者用式 (5)。这两式均直接给 $`L_u-1`$ 相同的下界，因而余量充分。$`E=p`$ 由 $`\ell\mid E,\ \ell\ne p`$ 排除。
 
-**第四种，$`p<E<3p/2`$。** 无 $`\mu_p`$，因为 $`p-1\nmid E`$。又 $`p\nmid E`$，$`h(1)=0`$。对每个本原输入 $`w(1),w(\theta_j)`$ 均可把 $`v(2p\alpha w)`$ 送到 $`G_1=p-E`$。理由是 $`\mathcal B(G_1)`$ 为真子空间，余维至少 $`f`$，若 $`f=1`$，它含有迹为单位的 1，故不含整个迹核。每次失败的概率至多 $`1/p`$，而 $`m+1<p`$ 因为 $`\ell\le E<3p/2`$。所以可同时达到。普通因子收益为 $`2-p/E`$，末标号由对数格深度的定义给出
+**第四种，$`p< E<3p/2`$。** 无 $`\mu_p`$，因为 $`p-1\nmid E`$。又 $`p\nmid E`$，$`h(1)=0`$。对每个本原输入 $`w(1),w(\theta_j)`$ 均可把 $`v(2p\alpha w)`$ 送到 $`G_1=p-E`$。理由是 $`\mathcal B(G_1)`$ 为真子空间，余维至少 $`f`$，若 $`f=1`$，它含有迹为单位的 1，故不含整个迹核。每次失败的概率至多 $`1/p`$，而 $`m+1< p`$ 因为 $`\ell\le E<3p/2`$。所以可同时达到。普通因子收益为 $`2-p/E`$，末标号由对数格深度的定义给出
 ```math
  a_j-\nu_p(\alpha\theta_j)=\frac{c_j-G_1}{E}
  \ge\left\{a_j-\frac{G_1}{E}\right\},
@@ -202,7 +202,7 @@
 **证明。** $`S`$ 的基数为 $`m`$ 且乘以 4 后不变。将其和减去 $`1+\cdots+m`$，得
 ```math
  \sum_{\substack{1\le i\le m\\ i\notin S}}(\ell/2-i)
- +\sum_{\substack{m<j<\ell\\j\in S}}(j-\ell/2).
+ +\sum_{\substack{m< j<\ell\\j\in S}}(j-\ell/2).
 ```
 任取 $`1\le i\le m`$ 使 $`j=4i\bmod\ell>m`$，则上式至少包含两项之一，且各 $`i`$ 所用的项彼此不重。令
 ```math
@@ -232,7 +232,7 @@ excess_check.py 检查该式以及两个陪集的等号，另作至 5000 的冗�
  \ge\frac{g\ell}{21E}.
 ```
 这里用到了 $`3\mid M_0`$。例外情况下将 $`(A'+1)`$ 改为 $`2(A'+1)`$，但 $`3\mid g`$，故 $`g A'-2(A'+1)+M_0/3\ge A'-1>0`$，同一结论仍成立。
-2. 若 $`p<E<3p/2`$，第 6 节末段给出的各分数部分是网格 $`1/N`$ 上的共同平移，且互异，故平均至少为 $`(m-1)/(2N)\ge(\ell-3)/(8e_u\ell)\ge1/(20e_u)`$。这里 $`L_u`$ 的普通因子部分已经超过 1。
+2. 若 $`p< E<3p/2`$，第 6 节末段给出的各分数部分是网格 $`1/N`$ 上的共同平移，且互异，故平均至少为 $`(m-1)/(2N)\ge(\ell-3)/(8e_u\ell)\ge1/(20e_u)`$。这里 $`L_u`$ 的普通因子部分已经超过 1。
 3. 若 $`E\ge3p/2`$ 且 $`p\nmid E`$，式 (5) 给 $`P_u\ge1/3`$。若 $`p\mid E`$，则 $`P_u\ge 1-4p/(\ell(p-1))\ge3/25`$。均强于所需。证毕。
 
 
@@ -286,20 +286,20 @@ excess_check.py 检查该式以及两个陪集的等号，另作至 5000 的冗�
 把 $`J/1728=r/s`$ 写为既约分数。$`|r|,|s|,|s-r|`$ 中最大的等于另两个之和，故把它们重排成互素正整数 $`a,b,c`$，$`a+b=c`$。这里对 $`J`$ 的符号没有附加限制。直接有
 ```math
  \log c\ge h-\log1728,\qquad
- \log\operatorname{rad}(abc)\le[b]+\log210.
+ \log\mathrm{rad}(abc)\le[b]+\log210.
 ```
 右端 $`[b]`$ 表示本文的截断计数，与三元组中的整数 $`b`$ 不同。原因是 $`p>7`$ 时 $`J/1728`$ 与三标记的接触恰好检验 $`p\mid rs(s-r)`$，小素数最多只用 $`2,3,5,7`$。
 
-若 $`B<Q`$，式 (14) 得
+若 $`B< Q`$，式 (14) 得
 ```math
- \log\operatorname{rad}(abc)
+ \log\mathrm{rad}(abc)
  < (1-1/N_\ell)\log c+\tfrac12\log3456+\log210+\log1728
  < (1-1/N_\ell)\log c+17.
 ```
 因此对任意 $`L\ge\ell`$，取 $`N_L=63L+69`$，有严格推论
 ```math
- B<Q,\quad\log c\ge34N_L\quad\Longrightarrow\quad
- \log\operatorname{rad}(abc)<(1-1/(2N_L))\log c .\tag{15}
+ B< Q,\quad\log c\ge34N_L\quad\Longrightarrow\quad
+ \log\mathrm{rad}(abc)<(1-1/(2N_L))\log c .\tag{15}
 ```
 这里 $`L`$ 为整数。若希望只用 $`J`$ 表示充分大的条件，$`h\ge34N_L+\log1728`$ 足够。
 
@@ -309,10 +309,10 @@ excess_check.py 检查该式以及两个陪集的等号，另作至 5000 的冗�
 ```
 这是对高度区间的计数，没有限制最远的区间在哪里。JETS.md 的代换可在相应权重范围内等价检验论文定理 2.1(iii) 的增量恒等式。这里没有把 IUT 的 $`j`$ 标号直接作为该定理所需的插值样本。
 
-**有效截断高度方法。** 用 [同文 Effective abc，第 120–150 行](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L120-L150) 取 $`\varepsilon=1/(2N_L-1)`$，则 $`1+\lceil1/\varepsilon\rceil=2N_L`$。令 $`\operatorname{tow}_0(t)=t`$，$`\operatorname{tow}_{i+1}(t)=2^{\operatorname{tow}_i(t)}`$。式 (15) 排除 $`c\le\operatorname{rad}(abc)^{1+\varepsilon}`$，故
+**有效截断高度方法。** 用 [同文 Effective abc，第 120–150 行](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L120-L150) 取 $`\varepsilon=1/(2N_L-1)`$，则 $`1+\lceil1/\varepsilon\rceil=2N_L`$。令 $`\mathrm{tow}_0(t)=t`$，$`\mathrm{tow}_{i+1}(t)=2^{\mathrm{tow}_i(t)}`$。式 (15) 排除 $`c\le\mathrm{rad}(abc)^{1+\varepsilon}`$，故
 ```math
- \boxed{ B<Q,\quad\ell\le L,\quad J\in\mathbb Q\quad\Longrightarrow\quad
- h(J)\le\log1728+\log\operatorname{tow}_6(2\cdot10^{15} N_L). }\tag{16}
+ \boxed{ B< Q,\quad\ell\le L,\quad J\in\mathbb Q\quad\Longrightarrow\quad
+ h(J)\le\log1728+\log\mathrm{tow}_6(2\cdot10^{15} N_L). }\tag{16}
 ```
 $`\log c<34N_L`$ 时也显然满足此界。与前文所有结论相同，这一推论以 (G) 和规定的归一化为条件。式 (15) 是两种方法都能实际接受的输入。式 (16) 虽为具体数值界，仍极其巨大，远不能枚举全部例外；式 (15) 对单一小高度输入也不给出矛盾。
 
@@ -350,7 +350,7 @@ excess_check.py 逐一核查了这些素数的所有模 $`2\ell`$ 可逆元。
 
 若 $`\ell=7`$ 且 $`n\le e`$，模 7 陪集均值至少 $`7/3`$，需分子至少 $`7/10`$。当 $`c=1,g\ge2`$ 或 $`g=1,t\ge6`$ 时已足。$`c=g=1,t=3`$ 时用非平方陪集均值 $`14/3`$。$`c=2`$ 时 $`3\mid g`$，若 $`g\ge6`$ 或 $`t\ge2`$ 时也够。余下 $`c=2,g=3,t=1`$ 时 $`E=p-1`$ 为偶数，故 $`n`$ 为偶数，仍可用式 (17) 第二条。
 
-若 $`p<E<3p/2`$，第 6 节的平移量为 $`x=1-p/E`$。当 $`x\ge1/(n\ell)`$，只看 $`A'x`$ 已得至少 $`1/(8e)`$。当 $`x<1/(n\ell)`$ 时没有任何分数跨过 1，未平移的 $`m`$ 个互异非零剩余平均至少为 $`A'/(n\ell)`$，同样足够。其他情况已由第 9 节第 3 项满足。故对全部选中位 $`p>P_0`$
+若 $`p< E<3p/2`$，第 6 节的平移量为 $`x=1-p/E`$。当 $`x\ge1/(n\ell)`$，只看 $`A'x`$ 已得至少 $`1/(8e)`$。当 $`x<1/(n\ell)`$ 时没有任何分数跨过 1，未平移的 $`m`$ 个互异非零剩余平均至少为 $`A'/(n\ell)`$，同样足够。其他情况已由第 9 节第 3 项满足。故对全部选中位 $`p>P_0`$
 ```math
  \boxed{ A'P_u\ge1/(10e_u). }\tag{18}
 ```

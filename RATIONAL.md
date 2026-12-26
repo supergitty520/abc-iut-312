@@ -6,7 +6,7 @@
 
 写 $`J/1728=u/t`$，$`u`$ 为非零整数，$`t`$ 为正整数，$`\gcd(u,t)=1`$。令
 ```math
- r=|u|,\quad s=|t-u|,\quad H=\max(r,s,t),\quad R=\operatorname{rad}(rst).
+ r=|u|,\quad s=|t-u|,\quad H=\max(r,s,t),\quad R=\mathrm{rad}(rst).
 ```
 排除 $`J=0,1728`$。$`r,s,t`$ 中最大者等于另两数之和。令
 ```math
@@ -22,7 +22,7 @@
  +\frac{1-\beta}{6}\log t
  +\frac{\log\ell}{32}.} \tag{1}
 ```
-特别地，若 $`B<Q`$，则必有
+特别地，若 $`B< Q`$，则必有
 ```math
  \boxed{
  \log R<\left(1-\frac1{63\ell+69}\right)\log H
@@ -54,7 +54,7 @@
 ```
 这里 $`P_u`$ 正是除去 $`1-\beta q_p/6`$ 后的局部余量。
 
-若 $`p=5,7`$ 且选中，令 $`E,f`$ 为完备域绝对分歧指数与剩余次数。因 $`\mu_\ell`$ 在其中，$`f\ge2`$，因 $`\ell\nmid p-1`$，不存在 $`\ell`$ 阶惯性在例外线上非平凡作用的问题。若 $`E\le p-1`$，仅可能 $`p=7,\ell=5,E=5`$，此时 $`m+1<p`$，$`L=\pi^{1-E}O`$。EXCESS.md 第 9 节第一种计算原样成立，无需 $`p>7`$。若 $`E>p`$ 且 $`p\nmid E`$，则 $`h(1)=0`$，$`G_1\le p-E`$，首层无并列，普通输入的轨道可避开余维至少为 $`f`$ 的坏子空间。由 WILD.md 式 (3) 与第 8 节，同时使末标号无损，得普通因子收益至少 $`2-p/E\ge1+1/(p+1)>1+\gamma`$。若 $`p\mid E`$，则 $`M=E/p^{h(1)}\ge\ell(p-1)`$，见 LEGENDRE.md 第 2 节。普通输入改用前两层的阈值，收益至少 $`2-2p/M>1+\gamma`$，其余同样。$`E=p`$ 不可能。这样完成所有选中位 $`p\ge5`$。
+若 $`p=5,7`$ 且选中，令 $`E,f`$ 为完备域绝对分歧指数与剩余次数。因 $`\mu_\ell`$ 在其中，$`f\ge2`$，因 $`\ell\nmid p-1`$，不存在 $`\ell`$ 阶惯性在例外线上非平凡作用的问题。若 $`E\le p-1`$，仅可能 $`p=7,\ell=5,E=5`$，此时 $`m+1< p`$，$`L=\pi^{1-E}O`$。EXCESS.md 第 9 节第一种计算原样成立，无需 $`p>7`$。若 $`E>p`$ 且 $`p\nmid E`$，则 $`h(1)=0`$，$`G_1\le p-E`$，首层无并列，普通输入的轨道可避开余维至少为 $`f`$ 的坏子空间。由 WILD.md 式 (3) 与第 8 节，同时使末标号无损，得普通因子收益至少 $`2-p/E\ge1+1/(p+1)>1+\gamma`$。若 $`p\mid E`$，则 $`M=E/p^{h(1)}\ge\ell(p-1)`$，见 LEGENDRE.md 第 2 节。普通输入改用前两层的阈值，收益至少 $`2-2p/M>1+\gamma`$，其余同样。$`E=p`$ 不可能。这样完成所有选中位 $`p\ge5`$。
 
 未选中且 $`p\mid t`$ 时，满扭点条件给 $`6\ell\mid E c_p`$。若 $`\ell\nmid c_p`$，则 $`\ell\mid E`$，LEGENDRE.md 第 2 节的证明给 $`\alpha g_1\ge1`$，只需把 Tate 阶 $`2n_p`$ 写成 $`c_p`$。而 $`\gamma<\beta/6`$，故足够。若 $`\ell\mid c_p`$ 且 $`c_p\ge2\ell`$，已有 $`Y_p<0`$。若 $`c_p=\ell`$，则 $`6\mid E`$，$`g_1\ge1/2`$，故也足够，因为 $`1+\gamma-\beta\ell/6<1/2`$。下段一并说明这个 $`g_1`$ 下界。
 
@@ -100,11 +100,11 @@ $`p=2`$ 只能未选中，取零下界，至多损失 $`1+\gamma-\beta/6`$。$`p
  -(1+\gamma-\beta/6-\alpha/2)\log3>0 .\tag{3}
  \end{aligned}
 ```
-$`\ell\ge256`$ 时 $`\beta\ge0.99,\ \gamma\le0.001,\ \alpha g_\ell^*\ge1`$，只须用 $`\log\ell\ge8\log2`$。$`5\le\ell<256`$ 的 52 个素数可用 rational_check.py 的有理上下界验证。最小值在 $`\ell=13`$，仍严格大于 $`0.00036`$。由此得式 (1)、(2)。这个证明只给充分下界，对 $`B<Q`$ 时给必要条件。
+$`\ell\ge256`$ 时 $`\beta\ge0.99,\ \gamma\le0.001,\ \alpha g_\ell^*\ge1`$，只须用 $`\log\ell\ge8\log2`$。$`5\le\ell<256`$ 的 52 个素数可用 rational_check.py 的有理上下界验证。最小值在 $`\ell=13`$，仍严格大于 $`0.00036`$。由此得式 (1)、(2)。这个证明只给充分下界，对 $`B< Q`$ 时给必要条件。
 
-**与 OpenAI 接口。** 固定任意 $`L\ge5`$，若 $`\ell\le L`$ 且 $`B<Q`$，把 $`r,s,t`$ 重排为三元组后，在所有高度上都有 $`\log R<(1-1/(63L+69))\log H`$。于是 [OpenAI 的异常区间结论](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L252-L272) 直接给出区间数上界 $`\exp(\exp(\exp(10^{12}(63L+69))))`$。[同文有效界](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L120-L150) 则给出
+**与 OpenAI 接口。** 固定任意 $`L\ge5`$，若 $`\ell\le L`$ 且 $`B< Q`$，把 $`r,s,t`$ 重排为三元组后，在所有高度上都有 $`\log R<(1-1/(63L+69))\log H`$。于是 [OpenAI 的异常区间结论](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L252-L272) 直接给出区间数上界 $`\exp(\exp(\exp(10^{12}(63L+69))))`$。[同文有效界](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L120-L150) 则给出
 ```math
- H\le\operatorname{tow}_6(10^{15}(63L+69)).
+ H\le\mathrm{tow}_6(10^{15}(63L+69)).
 ```
 这里的 $`H`$ 是最大整数，区别于对数高度。这个有限上界依然极大。两处结论均不依赖对交比的次数另作假设。
 
@@ -132,7 +132,7 @@ $`\ell\ge256`$ 时 $`\beta\ge0.99,\ \gamma\le0.001,\ \alpha g_\ell^*\ge1`$，只
 ```math
  135 D^6 X^4 Y^3\le t\le H. \tag{5}
 ```
-式 (4) 比仅用 $`\operatorname{rad}(rst)`$ 的必要条件更便于枚举。
+式 (4) 比仅用 $`\mathrm{rad}(rst)`$ 的必要条件更便于枚举。
 
 ## 5　最后一轮的局部系数
 
@@ -144,14 +144,14 @@ $`\ell\ge256`$ 时 $`\beta\ge0.99,\ \gamma\le0.001,\ \alpha g_\ell^*\ge1`$，只
 4. 剩下的极点有 $`\ell\nmid n`$。设
 ```math
  T=\begin{cases}\ell\cdot 6/\gcd(n,6)&p\ge5,\\2\ell&p=3,\end{cases}
- \quad D_p=\max\big(\{0\}\cup\{1+b-p^b/T:\ b\in\mathbb Z_{\ge1},\ p^b<T\}\big).
+ \quad D_p=\max\big(\{0\}\cup\{1+b-p^b/T:\ b\in\mathbb Z_{\ge1},\ p^b< T\}\big).
 ```
 取
 ```math
  \max\left(1-\frac{\beta n}{6},\ D_p-\frac{\beta' n}{6}\right),\qquad
  \beta'=1-\frac{12}{\ell(\ell+1)}.\tag{6}
 ```
-第一项在选中时由 WILD.md 式 (1) 得到。未选中时有 $`\alpha g_1\ge1`$。第二项作如下核验。因 $`p\nmid T`$ 且 $`T\mid E`$，有 $`T\mid M=E/p^{h_1}`$。若 $`p^b<T`$，则 $`f\ge2`$，否则 $`p\ge5`$ 且 $`6\ell\mid p-1`$，与 $`p<T\le6\ell`$ 矛盾。主单位对数首层 $`G_1`$ 不会并列，因为并列意味着 $`E=(p-1)p^i`$，与 $`T\mid E,\ T>p`$ 矛盾。因此坏子空间余维至少 $`f`$。由于基域为 $`\mathbb Q_p`$，普通向量非例外，从而可使
+第一项在选中时由 WILD.md 式 (1) 得到。未选中时有 $`\alpha g_1\ge1`$。第二项作如下核验。因 $`p\nmid T`$ 且 $`T\mid E`$，有 $`T\mid M=E/p^{h_1}`$。若 $`p^b< T`$，则 $`f\ge2`$，否则 $`p\ge5`$ 且 $`6\ell\mid p-1`$，与 $`p< T\le6\ell`$ 矛盾。主单位对数首层 $`G_1`$ 不会并列，因为并列意味着 $`E=(p-1)p^i`$，与 $`T\mid E,\ T>p`$ 矛盾。因此坏子空间余维至少 $`f`$。由于基域为 $`\mathbb Q_p`$，普通向量非例外，从而可使
 ```math
  \nu_p(\alpha 1)\le h_1-1+G_1/E
  \le -1-b+p^b/M .

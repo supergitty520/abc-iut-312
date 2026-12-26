@@ -13,7 +13,7 @@
 ```math
  R(x,y)=2h-h([1:J:J']).
 ```
-它等于在同一个数域中逐处取 $`\log^+|J|_v`$ 和 $`\log^+|J'|_v`$ 较小值的加权和，故 $`0\le R\le h`$。以 $`N_L(x)`$ 记 $`x`$ 接触 $`D_0`$ 的截断计数，归一为每个素点只计一次 $`\log\#\kappa(v)/[L:\mathbb Q]`$。写 $`d(L)=\log|\operatorname{Disc}(L)|/[L:\mathbb Q]`$。
+它等于在同一个数域中逐处取 $`\log^+|J|_v`$ 和 $`\log^+|J'|_v`$ 较小值的加权和，故 $`0\le R\le h`$。以 $`N_L(x)`$ 记 $`x`$ 接触 $`D_0`$ 的截断计数，归一为每个素点只计一次 $`\log\#\kappa(v)/[L:\mathbb Q]`$。写 $`d(L)=\log|\mathrm{Disc}(L)|/[L:\mathbb Q]`$。
 
 **命题。** 以 [OpenAI《Vojta's conjecture and strong Bombieri–Lang》Theorem A](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L214-L274) 为前提，给定正整数 $`D`$，存在 $`\eta_D>0`$ 和 $`C_D`$ 使得对所有这样的二元组，只要 $`[L:\mathbb Q]\le D`$，就有
 ```math
@@ -33,7 +33,7 @@
  \tag{2}
 ```
 
-考虑 $`\mathbb P^1\times\mathbb P^1`$ 上两组坐标边界的并 $`D_2=\operatorname{pr}_1^*D_0+\operatorname{pr}_2^*D_0`$。它为简单正规交叉，$`K+D_2`$ 对应 $`\mathcal O(1,1)`$。记 $`N_L(x,y)`$ 为这个并的截断计数。原文第 227 行的关键约定是，**在交点也只计一次**。在 $`p\ne2`$ 处，$`y`$ 接触标记当且仅当 $`J'`$ 有极点。若仅 $`y`$ 接触而 $`x`$ 不接触，则 $`J'`$ 正的极点阶至少为 2，因为 $`(j)_\infty=2D_0`$ 且 $`p\ne2`$。该处计数可用 $`\log^+|J'|_v-\min(\log^+|J|_v,\log^+|J'|_v)`$ 的一半覆盖。所以
+考虑 $`\mathbb P^1\times\mathbb P^1`$ 上两组坐标边界的并 $`D_2=\mathrm{pr}_1^*D_0+\mathrm{pr}_2^*D_0`$。它为简单正规交叉，$`K+D_2`$ 对应 $`\mathcal O(1,1)`$。记 $`N_L(x,y)`$ 为这个并的截断计数。原文第 227 行的关键约定是，**在交点也只计一次**。在 $`p\ne2`$ 处，$`y`$ 接触标记当且仅当 $`J'`$ 有极点。若仅 $`y`$ 接触而 $`x`$ 不接触，则 $`J'`$ 正的极点阶至少为 2，因为 $`(j)_\infty=2D_0`$ 且 $`p\ne2`$。该处计数可用 $`\log^+|J'|_v-\min(\log^+|J|_v,\log^+|J'|_v)`$ 的一半覆盖。所以
 ```math
  N_L(x,y)\le N_L(x)+(h-R)/2+\log2.
  \tag{3}
@@ -120,7 +120,7 @@
  A=(\ell+5)/4,\quad C=(\ell+1)/24.
  \tag{5}
 ```
-若 $`B<Q<0`$，且 $`\ell\to\infty`$，则
+若 $`B< Q<0`$，且 $`\ell\to\infty`$，则
 ```math
  \Gamma_{\rm full}\le R_*/6+O_d(h/\ell^3).
  \tag{6}
@@ -155,6 +155,6 @@
 
 另一条直接的定量观察不要求无额外分歧。若 $`f^*D_0=g^*D_0`$，记标记以外的分歧除子为 $`E_f,E_g`$。第三节的三次微分之比的除子为 $`3(E_f-E_g)`$。若
 ```math
- 3\deg(E_f-E_g)_+<\operatorname{gon}(C),
+ 3\deg(E_f-E_g)_+<\mathrm{gon}(C),
 ```
-其中 $`\operatorname{gon}(C)`$ 为从 $`C`$ 到射影直线的非常数映射的最小次数，则比值必为常数，第三节余下的证明照用。这个观察并未给出只依赖 $`\delta`$ 的一般正比例界。
+其中 $`\mathrm{gon}(C)`$ 为从 $`C`$ 到射影直线的非常数映射的最小次数，则比值必为常数，第三节余下的证明照用。这个观察并未给出只依赖 $`\delta`$ 的一般正比例界。

@@ -33,7 +33,7 @@
 
 一个线性变换 $`T`$ 的位移在变换为 $`gTg^{-1}`$ 后不变，不要求 $`g`$ 为环同构。因而更改同一个作用的加性标识不影响 (2)。置换等权的位置，或同步重标记带权的各直和因子，亦保留总和。单位根不影响位移。只要仍考察同一个乘子在一对区域 $`(P,TP)`$ 上的作用，换任意不同的允许输入区域也不影响 (2)。[III 第 155–156 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=155) 分开叙述乘子的 Kummer 相容性、壳的上半相容性及竖方向的体积相容性。
 
-这说明若要让 q、Θ 两个**带有原生乘法作用**的系统在取平均后通过保体积的线性共轭相同，将直接违反 $`cQ<Q`$。但第 154–155 页的水平置换送一柱的 Θ 表示到另一柱的 Θ 表示，第 156–159 页的相容并未明说给出 Θ 作用与 q 作用之间的这种线性共轭。且在把一族输出只保留为它们共同的包之后，原来的成对区域已经丢失。不能把 (3) 用成 $`B=cQ`$。
+这说明若要让 q、Θ 两个**带有原生乘法作用**的系统在取平均后通过保体积的线性共轭相同，将直接违反 $`cQ< Q`$。但第 154–155 页的水平置换送一柱的 Θ 表示到另一柱的 Θ 表示，第 156–159 页的相容并未明说给出 Θ 作用与 q 作用之间的这种线性共轭。且在把一族输出只保留为它们共同的包之后，原来的成对区域已经丢失。不能把 (3) 用成 $`B=cQ`$。
 
 进一步，给平凡整结构记对数体积零。按 (Ob3) 清除公共分母时，输入与输出读数同乘某个正整数 $`M`$，并按参考结构层的行列式校正。因而 $`M\eta/(MQ)=c`$。改变 $`M`$ 不会令这个比值变成 1。若直接改成 $`a'(y)=m^{-1}\sum_j y_j/j^2`$，则 $`a'D_\Theta=\mathrm{id}`$，但 $`a'D_q\ne\mathrm{id}`$；更一般地，正权重和为 1 时，$`j>1`$ 的总权重只要非零，其平方加权均值就大于 1。参看 [III 第 120 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=120)。
 
@@ -66,7 +66,7 @@
 
 ## 5　什么意义下的相容才足够
 
-将 $`\lambda<0`$ 的平移记为 $`T_\lambda[x]=[x+\lambda]`$。在 $`C_B`$ 上此映射有定义，因为它把被压平的下段送入自身。由于 $`\eta<Q`$，逐项可验
+将 $`\lambda<0`$ 的平移记为 $`T_\lambda[x]=[x+\lambda]`$。在 $`C_B`$ 上此映射有定义，因为它把被压平的下段送入自身。由于 $`\eta< Q`$，逐项可验
 ```math
  T_\eta[x]=T_Q[x]\quad\Longleftrightarrow\quad x+Q\le B .
 ```
@@ -84,7 +84,7 @@
 
 **原始竖向同构的实例。** 取奇素数 $`p`$ 和 $`k=\mathbb Q_p`$，以 $`\mu(\mathbb Z_p)=1`$ 归一加性 Haar 测度。$`S=1+p\mathbb Z_p`$ 上对数单射，$`\log S=p\mathbb Z_p=\log\mathbb Z_p^\times`$。原文第 123 页的保质量同构将 $`\mathbf1_{\mathbb Z_p^\times}`$ 的类送到 $`(p-1)\mathbf1_{p\mathbb Z_p}`$ 的类。后者没有支于 $`p\mathbb Z_p`$ 的示性函数代表，因为 $`1-1/p>1/p`$。一般 $`k`$ 由对数核的单位根数得到对应倍数。作者 [第 145 页注记 3.9.6](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf#page=145) 也将集合意义的等体积条件限制在足够小的区域，故该检验不反驳原文保质量同构本身。
 
-在正质量坐标中，$`C_B`$ 型商压平 $`(0,b]`$，其中 $`b>0`$。不能将它直接看成完整的 $`\mathrm{Rss}`$ 等变半群商。若要求缩放等变，把任意两点同时缩入 $`(0,b]`$ 后放回，就会识别所有正点。若只要求加法合同，取 $`0<u<v\le b`$，有 $`x\sim x+(v-u)`$ 对 $`x\ge u`$ 成立，逐步减去 $`v-u`$ 回到 $`(0,b]`$，仍然全被识别。此处检验的是一种加强解释，原文第 129 页说明采用集合商。
+在正质量坐标中，$`C_B`$ 型商压平 $`(0,b]`$，其中 $`b>0`$。不能将它直接看成完整的 $`\mathrm{Rss}`$ 等变半群商。若要求缩放等变，把任意两点同时缩入 $`(0,b]`$ 后放回，就会识别所有正点。若只要求加法合同，取 $`0< u< v\le b`$，有 $`x\sim x+(v-u)`$ 对 $`x\ge u`$ 成立，逐步减去 $`v-u`$ 回到 $`(0,b]`$，仍然全被识别。此处检验的是一种加强解释，原文第 129 页说明采用集合商。
 
 ## 7　上半相容与固定乘子的次序
 
@@ -109,7 +109,7 @@
 
 [作者 ESS 第 113–116 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Essential%20Logical%20Structure%20of%20Inter-universal%20Teichmuller%20Theory.pdf#page=113) 将在固定环境中加入可能性和按同构忘记标号分开，参看 (ExtInd1)、(ExtInd2)。[第 151–155 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Essential%20Logical%20Structure%20of%20Inter-universal%20Teichmuller%20Theory.pdf#page=151) 的 (Stp7)、(Stp8) 同步所有从 $`(1,m)`$ 到 $`(1,m+1)`$ 的斜箭头，强调在 (FxGl) 固定一个输入和一条胶合，(Englf) 才是希望证明的包含。[第 162–164 页](https://www.kurims.kyoto-u.ac.jp/~motizuki/Essential%20Logical%20Structure%20of%20Inter-universal%20Teichmuller%20Theory.pdf#page=162) 的 (FrgInv)、(GluDt) 还要求从唯一胶合的抽象数据可以在不确定性内反演遗忘。
 
-可以在有序 Picard 实线层单独检验这些**形式**性质。令 $`x<0`$，$`1<k<c`$，$`c`$ 是式 (1) 的实际倍数。所有 $`m\in\mathbb Z`$ 的竖箭头在实线上用恒等，斜箭头用
+可以在有序 Picard 实线层单独检验这些**形式**性质。令 $`x<0`$，$`1< k< c`$，$`c`$ 是式 (1) 的实际倍数。所有 $`m\in\mathbb Z`$ 的竖箭头在实线上用恒等，斜箭头用
 ```math
  d_{s,m}(x)=s x,\qquad s\in[k,\infty).
 ```
